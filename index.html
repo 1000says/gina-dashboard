@@ -365,6 +365,30 @@
     .care-head-r { display: flex; align-items: center; gap: 8px; }
     /* T-442: ホームの手動更新（右寄せの 1 行・帯の上） */
     .home-refresh { justify-content: flex-end; margin: 0 0 8px; }
+    /* ---- T-457: タブレット（横置き 1000px 以上）と「つけたまま」 ---- */
+    .keep-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 700; }
+    .keep-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .keep-btn .kb-ray { display: none; }
+    /* uiux U3-2: 押した状態はアプリの他のトグル（.seg・選択中のタブ）と同じ「塗り」で示す。白と --badge-accent は .seg と同じ AA の組 */
+    .keep-btn[aria-pressed="true"] { background: var(--badge-accent); color: #fff; border-color: var(--badge-accent); }
+    .keep-btn[aria-pressed="true"] .kb-ray { display: inline; }
+    @media (prefers-color-scheme: dark) {
+      .keep-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }   /* ダークは選択中のタブと同じ組（uiux 再確認 U4） */
+    }   /* 押した時は光の線を出す（形でも状態を示す・uiux U9-1） */
+    .keep-note:empty { display: none; }
+    /* uiux U3-1: <p> なので header.page p（13px・margin 0）に負けないよう header.page で詳細度を上げる */
+    header.page .stand-clock { margin: 0 auto 0 0; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: .02em; color: var(--ink); }
+    .home-col { min-width: 0; }
+    @media (min-width: 1000px) {
+      body .wrap { max-width: 1280px; padding-left: 24px; padding-right: 24px; }   /* 後ろの .wrap（880px）より強くする */
+      .home-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+      .home-col > :first-child { margin-top: 0; }   /* 2 列の頭をそろえる（uiux U5-1） */
+      header.page .stand-clock { font-size: 44px; }
+    }
+    @media (max-width: 720px) {
+      /* スマホは置いておく用途ではない＝ボタンと時計を出さず、見出しの幅を空ける（スマホでは見出し 1 行を優先） */
+      .keep-btn, .stand-clock, .keep-note { display: none !important; }
+    }
     /* T-443: 体重の推移（1 指標 1 スケール・線と点だけ。良否の色や目標線は引かない） */
     .intake-chart { margin: 10px 0 0; padding: 12px 12px 6px; background: var(--card); border: 1px solid var(--line);
       border-radius: var(--r-md); }
@@ -765,10 +789,17 @@
   <div class="wrap" id="app" hidden>
     <header class="page">
       <div class="page-title">
-        <h1>育児ログ評価</h1>
+        <h1 id="pageTitle">育児ログ評価</h1>
         <p>今日の記録と、ジーナ式の目安・評価</p>
       </div>
+      <!-- T-457: タブレットに置いておくとき用の大きな時計（画面をつけたままのときだけ出す） -->
+      <p id="standClock" class="stand-clock u-tnum" aria-hidden="true" hidden></p>
       <div class="page-account">
+        <!-- T-457: 画面をつけたまま（Wake Lock）＋ こまめな取り直し。タブレットに置いておく用 -->
+        <span id="keepNote" class="keep-note" role="status"></span>
+        <button type="button" id="keepAwake" class="eye-btn keep-btn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/><path class="kb-ray" d="M3 8v8M21 8v8"/></svg><span>画面をつけたまま</span>
+        </button>
         <span id="authStatus" class="auth-status" role="status"></span>
         <span id="whoami" class="whoami"></span>
         <button type="button" id="signOut" class="link-btn">ログアウト</button>
@@ -806,6 +837,9 @@
         <span id="homeFresh" class="care-fresh"><!-- JS で描画 --></span>
         <button id="homeRefresh" class="eye-btn" type="button">最新に更新</button>
       </div>
+      <!-- T-457: 広い画面（タブレット横置き 1000px 以上）では 2 列に並べる。狭い画面では 2 つの列が縦に続く（並び順は従来のまま）。 -->
+      <div class="home-cols">
+      <div class="home-col">
       <section id="todayBand" class="band-card" aria-label="今日の帯"><!-- JS で描画（renderTodayBand） --></section>
       <div id="nextChips" class="next-chips"><!-- JS で描画（renderNextChips） --></div>
       <h2 class="sec">今日の数字</h2>
@@ -814,6 +848,8 @@
       <p id="evalAsOf" class="asof-note"><!-- JS で描画（renderEvalAsOf） --></p>
       <section id="summary" class="summary" aria-live="polite"><!-- JS で描画 --></section>
       <p class="home-go"><button type="button" class="eye-btn" data-trend-open>点数の推移を見る（日・週・月）</button></p>
+      </div>
+      <div class="home-col">
       <!-- T-442/DEC-076: 今日の評価（決まったものから）。データフィードの記録から、時刻が来て決まった軸だけ点を出す。
            総合点は出さない（夜間授乳・就寝・ラストミルクが決まる翌朝に「最新の評価」として出る）。 -->
       <h2 class="sec" id="todayEvalHead">今日のとちゅう（決まった項目だけ）</h2>
@@ -822,6 +858,8 @@
       <div id="homeGina" class="plan-card"><!-- JS で描画（renderHomeGina） --></div>
       <h2 class="sec">近い予定とメモ</h2>
       <div id="homePlan" class="plan-card"><!-- JS で描画（renderHomePlan・予定・メモの読込後） --></div>
+      </div>
+      </div>
       <!-- T-422/DEC-059: 運用イベントは LINE へ送らなくなった検知結果が現れる唯一の面。T-439 で畳んだが、
            要約の 1 行（ぴよログ連携の状態）は閉じたままでも見える。 -->
       <details id="sysDetails" class="sys-details">
@@ -2403,6 +2441,7 @@
                 invalid_url: 'URL の形式が不正です（https://… を空白なしで入力。空で解除）。',
                 invalid_feed_url: 'ぴよログのフィード URL の形式ではありません（アプリの設定で発行された URL をそのまま貼り付けてください。空で解除）。',
                 invalid_feed_paused: '1（停止）または 0（通常）を入力してください。',
+                invalid_title: '30 文字以内で、記号の < > を使わずに入力してください（空で既定の名前に戻ります）。',
                 rate_limited: '短時間に保存が集中しました。しばらく待ってからお試しください。'
               };
               var r = (res && res.reason) || 'unknown';
@@ -4677,6 +4716,92 @@
       watchTheme();
       try { watchFonts(); } catch (e) { /* 書体の読み込み後の作り直し（グラフの軸の文字幅） */ }
       try { setupLiveRefresh(); } catch (e) { /* 画面へ戻ったときの取り直し（T-439） */ }
+      try { setupKeepAwake(); } catch (e) { /* 画面をつけたまま（T-457） */ }
+    }
+
+    // ---- T-457: ダッシュボードの名前（Script Properties の DASHBOARD_TITLE・ログイン後の payload でだけ届く） ----
+    // 子の呼び名を含みうるので HTML へ直書きしない（pii.md P-01）。空なら既定の見出しのまま。textContent で入れる。
+    var DASH_TITLE = '';
+    var DASH_TITLE_DEFAULT = '育児ログ評価';
+    function applyDashTitle_() {
+      var t = DASH_TITLE || DASH_TITLE_DEFAULT;
+      var h = el('pageTitle'); if (h) h.textContent = t;
+      document.title = DASH_TITLE ? DASH_TITLE : 'ジーナ式 育児ログ評価';
+    }
+
+    // ---- T-457: タブレットに置いておく（画面をつけたまま・自動の取り直し・時計） ----
+    // 【なぜ】PO の指示（2026-12-01）「タブレットで常時おいておく」。開いたままでは端末が消灯し、記録も古いまま残る。
+    //   ①Screen Wake Lock で消灯を止める（対応しない端末は案内だけ出す）②5 分ごとに今日の記録を取り直す（取込の頻度と同じ）
+    //   ③1 時間ごとに評価を含む全体を読み直す（評価のバッチが 1 時間ごと）④大きな時計を出す。
+    //   選んだ状態は端末に覚えさせる（localStorage）。画面が隠れると Wake Lock は外れるので、戻ったら取り直す。
+    var KEEP_STORE_KEY = 'gina.keepAwake';
+    var KEEP = { on: false, lock: null, timer: null, lastFull: 0 };
+    function keepSupported_() { return !!(navigator && navigator.wakeLock && navigator.wakeLock.request); }
+    // uiux U3-3: 消灯を止められないことは title ではなく画面の 1 行（role=status）で知らせる（タッチでは title が出ない）
+    var KEEP_NOTE_NG = 'この端末は自動の消灯を止められません（取り込みは続けます）';
+    function setKeepNote_(t) { var n = el('keepNote'); if (n) n.textContent = t || ''; }
+    function requestWakeLock_() {
+      if (!KEEP.on || document.hidden || KEEP.lock) return;
+      if (!keepSupported_()) { setKeepNote_(KEEP_NOTE_NG); return; }
+      navigator.wakeLock.request('screen').then(function (lock) {
+        KEEP.lock = lock;
+        setKeepNote_('');
+        lock.addEventListener('release', function () { KEEP.lock = null; });
+      }, function () { KEEP.lock = null; if (KEEP.on) setKeepNote_(KEEP_NOTE_NG); });
+    }
+    function renderStandClock_() {
+      var c = el('standClock'); if (!c) return;
+      c.hidden = !KEEP.on;
+      if (KEEP.on) c.textContent = nowHHMM_();
+    }
+    function reloadDashboard_() {
+      KEEP.lastFull = Date.now();
+      if (!window.GinaGate || !GinaGate.call) return;
+      GinaGate.call('dashboard', []).then(function (p) {
+        applyPayload(p);
+        // 評価・推移・状態をまとめて描き直す（startDashboard の描画部分と同じ顔ぶれ。配線はし直さない）
+        [renderTodayBand, renderNextChips, renderTodayNumbers, renderEvalAsOf, renderHomeGina, renderDayBand,
+          renderSummary, renderTodayEval, renderWeekKpi, renderDiagnostics, renderCare, renderIntake, renderSysSummary,
+          renderNotifLog].forEach(function (f) { try { f(); } catch (e) { /* 1 つの面の失敗で他を止めない */ } });
+        try { renderOpsEvents(DIAG || {}); } catch (e2) { /* noop */ }
+      }, function () { /* 失敗しても前の表示のまま（騒がない） */ });
+    }
+    function setKeepAwake_(on) {
+      KEEP.on = !!on;
+      try { window.localStorage.setItem(KEEP_STORE_KEY, KEEP.on ? '1' : '0'); } catch (e) { /* noop */ }
+      var b = el('keepAwake');
+      if (b) b.setAttribute('aria-pressed', KEEP.on ? 'true' : 'false');
+      if (!KEEP.on) setKeepNote_('');
+      document.documentElement.classList.toggle('standby', KEEP.on);
+      if (KEEP.on) {
+        requestWakeLock_();
+        if (!KEEP.lastFull) KEEP.lastFull = Date.now();
+        if (!KEEP.timer && window.setInterval) {
+          KEEP.timer = window.setInterval(function () {
+            renderStandClock_();
+            if (document.hidden) return;
+            if (Date.now() - KEEP.lastFull >= 3600000) { reloadDashboard_(); return; }
+            if (Date.now() - LAST_REFRESH_AT >= 290000) { try { refreshNow('standby'); } catch (e3) { /* noop */ } }
+          }, 20000);
+        }
+      } else {
+        if (KEEP.lock) { try { KEEP.lock.release(); } catch (e4) { /* noop */ } KEEP.lock = null; }
+        if (KEEP.timer) { window.clearInterval(KEEP.timer); KEEP.timer = null; }
+      }
+      renderStandClock_();
+    }
+    function setupKeepAwake() {
+      var b = el('keepAwake'); if (!b) return;
+      b.addEventListener('click', function () { setKeepAwake_(!KEEP.on); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden || !KEEP.on) return;
+        requestWakeLock_();   // 隠れると外れる仕様（W3C Screen Wake Lock）＝戻ったら取り直す
+        renderStandClock_();
+        if (Date.now() - KEEP.lastFull >= 3600000) reloadDashboard_();
+      });
+      var saved = null;
+      try { saved = window.localStorage.getItem(KEEP_STORE_KEY); } catch (e) { saved = null; }
+      setKeepAwake_(saved === '1');
     }
 
 
@@ -4695,6 +4820,8 @@
       TODAY = p.today || { ok: false };
       TODAY_EVAL = p.todayEval || { ok: false, axes: [] };
       TODAY_AT = Date.now();
+      DASH_TITLE = (typeof p.title === 'string') ? p.title : '';
+      try { applyDashTitle_(); } catch (eT) { /* 名前の反映の失敗は致命的でない（T-457） */ }
     }
 
     // ---- ログインの画面（gate.js が呼ぶ） ----
