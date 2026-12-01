@@ -365,6 +365,73 @@
     .care-head-r { display: flex; align-items: center; gap: 8px; }
     /* T-442: ホームの手動更新（右寄せの 1 行・帯の上） */
     .home-refresh { justify-content: flex-end; margin: 0 0 8px; }
+    /* ---- T-458 段 1: タブレットに置いておく画面（つけたまま・721px 以上・寄り道していないとき） ---- */
+    /* 出す条件は 1 か所だけ（uiux U3-1: 既定の block のまま寄り道中に本文の下へ出ていた） */
+    #standby, .sb-back { display: none; }
+    @media (min-width: 721px) {
+      html.standby:not(.sb-peek) #app > header.page, html.standby:not(.sb-peek) #app > nav.tabbar,
+      html.standby:not(.sb-peek) #app > .tab-panel, html.standby:not(.sb-peek) #app > footer.page { display: none; }
+      html.standby:not(.sb-peek) #standby { display: flex; }
+      html.standby:not(.sb-peek) .wrap { padding-bottom: 18px; }
+      html.standby.sb-peek .sb-back { display: flex; }
+    }
+    /* 夜（19〜7 時）は置き画面だけ暗くする（画面を消さないので、夜の授乳中にまぶしくない・service-designer 1）。
+       値は dark テーマのトークンをそのまま使う＝新しい色の組を作らない（両テーマの組は T-418 で検査済み）。
+       夜は寄り道しない（寄り道すると部品ごとの dark 規則が当たらず一面明るくなる・uiux U3-3）。 */
+    html.standby.sb-night:not(.sb-peek) {
+        --bg: #13161f; --card: #1c2029; --card-2: #242833;
+        --ink: #e8e9ff; --sub: #a7abbe; --line: #2c3040;
+        --accent: #b3b7ff; --accent-soft: #252a4a;
+        /* OI-063: バッジ塗りは**light と同値**（テーマ非依存）＝白文字 5.32〜9.23:1 を両テーマで満たす。
+           dark の --accent（淡い藍）を流用すると白文字が 2:1 台になるため、ここで明示的に上書きしない。 */
+        --badge-warn: #8a6510; --badge-good: #1d7a4d; --badge-bad: #b3261e; --badge-accent: #3b3f8c;
+        --good: #4cae7e; --warn: #d4a843; --bad: #e87f7f;
+        /* 夜の藍と、夜より明るい昼の面。light と同じく不透明。
+           【uiux M-4】旧 --band-day は --card-2 と同値（#242833）で夜との比が 1.04:1 ＝面としては
+           まったく分かれていなかった。昼を持ち上げて 1.24:1（実測）にし、残る弁別は --band-edge が担う。
+           持ち上げ幅は帯の上に載る文字の AA で頭打ちになる（--sub 5.43 / --ink 10.34 / --accent 6.57）。 */
+        --band-night: #1f2340; --band-day: #2e3446; --band-edge: #868cb8;
+        --pred: #868cb8;
+        --sh-sm: 0 1px 2px rgba(0,0,0,.34);
+        --sh-md: 0 2px 8px rgba(0,0,0,.46);
+        --grid-line: #262a36; --btn-bg: #3b3f8c;
+    }
+    html.sb-night .sb-day { display: none; }   /* 夜は睡眠・ミルク・時計だけ */
+    .standby { flex-direction: column; gap: 20px; min-height: calc(100dvh - 36px); }
+    .sb-top { display: flex; justify-content: flex-end; }
+    .standby .sb-clock { margin: 0; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: .02em; }
+    .sb-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; flex: 1; }
+    .standby .sb-card { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
+      background: var(--card); border: 2px solid var(--band-edge); box-shadow: var(--sh-md);
+      border-radius: var(--r-xl, 22px); padding: 22px 26px; min-width: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+    .standby .sb-card:active { background: var(--card-2); }
+    .standby .sb-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .sb-k, .sb-v, .sb-s, .sb-sub, .sb-go { display: block; }
+    .sb-k { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; margin: 0 0 10px; }
+    .sb-k svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .sb-v { font-size: min(96px, calc((100vw - 140px) / 13));   /* 6 字（起きています）が 721〜1280px の列に 1 行で入る */
+       font-weight: 800; line-height: 1.1; margin: 0; white-space: nowrap; }
+    .sb-s { font-size: 30px; margin: 12px 0 0; }
+    .sb-sub { font-size: 32px; font-weight: 700; margin: 14px 0 0; }
+    .standby .sb-go { margin-top: auto; padding-top: 14px; font-size: 22px; font-weight: 700; color: var(--accent); }
+    html.sb-night .sb-go { display: none; }   /* 夜は押しても寄り道しない */
+    html.sb-night .standby .sb-card { cursor: default; }
+    html.sb-night .standby .sb-card:active { background: var(--card); }
+    .standby .sb-line { font-size: 26px; margin: 0; }
+    .sb-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .standby .sb-foot { font-size: 16px; margin: 0; }
+    .standby .sb-exit { font: inherit; font-size: 16px; font-weight: 700; }
+    /* 夜は値と時計の輝度を落とす（--sub でも AA を保つ・uiux U7-1） */
+    html.sb-night .standby .sb-v { color: var(--sub); }
+    html.sb-night .standby .sb-k { color: var(--sub); }
+    html.sb-night .standby .sb-s { color: var(--sub); }
+    html.sb-night .standby .sb-clock { color: var(--sub); }
+    .sb-back { align-items: center; gap: 14px; position: sticky; top: 0; z-index: 31; height: var(--sb-back-h, 60px); box-sizing: border-box; padding: 8px 4px; background: var(--bg); }
+    /* 寄り道の間はタブバーを帯の下へ（どちらも上に貼り付くので、帯が隠れて戻れなくなる・uiux 再確認 Major） */
+    @media (min-width: 721px) { html.standby.sb-peek .tabbar { top: var(--sb-back-h, 60px); } }
+    .standby .sb-back-btn, .sb-back .sb-back-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
+    .sb-back-note { font-size: 14px; }
+    @media (min-width: 1000px) { .standby .sb-clock { font-size: 56px; } }
     /* ---- T-457: タブレット（横置き 1000px 以上）と「つけたまま」 ---- */
     .keep-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 700; }
     .keep-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -787,6 +854,11 @@
     </div>
   </div>
   <div class="wrap" id="app" hidden>
+    <!-- 寄り道（sb-peek）の間だけ上に出す帯。手で置き画面へ戻れる（uiux U3-2・.wrap の先頭に置く＝sticky が最初から効く） -->
+    <div id="sbBack" class="sb-back">
+      <button type="button" id="sbBackBtn" class="eye-btn sb-back-btn">◀ 置き画面にもどる</button>
+      <span class="sb-back-note">1 分さわらないと戻ります</span>
+    </div>
     <header class="page">
       <div class="page-title">
         <h1 id="pageTitle">育児ログ評価</h1>
@@ -1192,6 +1264,25 @@
         <h2 class="sec">閲覧の記録</h2>
         <p class="settings-note">ダッシュボードを開いた人と時刻です（同じ人の同じ操作は 10 分に 1 回だけ記録・断られた試みも記録）。この欄は所有者にだけ表示されます。</p>
         <div id="accessLog" class="msglog"><!-- JS で描画 --></div>
+      </div>
+    </section>
+
+    <!-- T-458 段 1（PLAN-T458・DEC-087）: タブレットに置いておく画面。「画面をつけたまま」がオンかつ 721px 以上のときだけ、
+         通常の画面の代わりに出す。1〜2m から数秒で読む面＝睡眠の状態・次のミルク・今日の合計だけ。点数は置かない（P-07）。 -->
+    <section id="standby" class="standby" aria-label="タブレットに置いておく画面">
+      <div class="sb-top">
+        <p id="sbClock" class="sb-clock u-tnum"></p>
+      </div>
+      <div class="sb-main">
+        <!-- 押すと該当のタブを開く（1 分触らなければこの画面へ戻る・service-designer 2） -->
+        <button type="button" class="sb-card" id="sbSleep" data-sb-goto="tab-sleep"><!-- JS で描画（renderStandby） --></button>
+        <button type="button" class="sb-card" id="sbFeed" data-sb-goto="tab-milk"><!-- JS で描画（renderStandby） --></button>
+      </div>
+      <p id="sbTotals" class="sb-line sb-day u-tnum"><!-- JS で描画 --></p>
+      <p id="sbNext" class="sb-line sb-day"><!-- JS で描画 --></p>
+      <div class="sb-bottom">
+        <p id="sbFoot" class="sb-foot" role="status"><!-- JS で描画 --></p>
+        <button type="button" id="sbExit" class="eye-btn sb-exit">ほかの画面を見る</button>
       </div>
     </section>
 
@@ -2633,6 +2724,7 @@
         if (b) { b.setAttribute('aria-disabled', busy ? 'true' : 'false'); b.textContent = busy ? '取り込み中…' : '最新に更新'; }
       });
       if (stamp) {
+        STANDBY_FRESH = stamp;
         ['careFresh', 'homeFresh'].forEach(function (id) {
           var n = document.getElementById(id);
           if (n) n.textContent = '最終確認 ' + stamp;
@@ -2659,6 +2751,7 @@
           if (res.todayEval) { TODAY_EVAL = res.todayEval; try { renderTodayEval(); } catch (eTe) { /* noop */ } }
           try { renderHomeLive(); } catch (e3) { /* noop */ }
           setRefreshUi_(false, nowHHMM_());
+          try { renderStandby(); } catch (eSb) { /* noop */ }
         })
         .withFailureHandler(function () {
           setRefreshUi_(false);
@@ -4771,15 +4864,20 @@
       try { window.localStorage.setItem(KEEP_STORE_KEY, KEEP.on ? '1' : '0'); } catch (e) { /* noop */ }
       var b = el('keepAwake');
       if (b) b.setAttribute('aria-pressed', KEEP.on ? 'true' : 'false');
-      if (!KEEP.on) setKeepNote_('');
+      if (!KEEP.on) { setKeepNote_(''); standbyPeek_(false); document.documentElement.classList.remove('sb-night'); }
       document.documentElement.classList.toggle('standby', KEEP.on);
       if (KEEP.on) {
         requestWakeLock_();
+        try { renderStandby(); } catch (eR) { /* noop */ }
+        if (Date.now() - STANDBY_SLEEP_AT >= 290000) loadSleepQuiet_();
         if (!KEEP.lastFull) KEEP.lastFull = Date.now();
         if (!KEEP.timer && window.setInterval) {
           KEEP.timer = window.setInterval(function () {
             renderStandClock_();
             if (document.hidden) return;
+            try { renderStandby(); } catch (eT) { /* noop */ }
+            standbyIdleCheck_();
+            if (Date.now() - STANDBY_SLEEP_AT >= 290000) loadSleepQuiet_();
             if (Date.now() - KEEP.lastFull >= 3600000) { reloadDashboard_(); return; }
             if (Date.now() - LAST_REFRESH_AT >= 290000) { try { refreshNow('standby'); } catch (e3) { /* noop */ } }
           }, 20000);
@@ -4790,9 +4888,140 @@
       }
       renderStandClock_();
     }
+    // ---- T-458 段 1: タブレットに置いておく画面（PLAN-T458） ----
+    // 描く中身は standbyModel（純粋関数・node で検証）で決め、renderStandby は文字を入れるだけ。
+    // 評価・点数・目安との差・色の良否は持たない（P-07）。見通しは必ず「ごろ」で言い、過ぎても遅れと言わない（T-439 C-1）。
+    /**
+     * @param {Object} t TODAY（今日の帯の payload）
+     * @param {Object} pred PRED（予測の payload）
+     * @param {Object} sleep SLEEP（睡眠の payload・未取得は null）
+     * @param {?number} nowMin 今日 0 時からの分（端末の時計・JST 前提の既存 tbNowMin）
+     * @return {{sleep:Object, feed:Object, totals:string, next:string}}
+     */
+    function standbyModel(t, pred, sleep, nowMin) {
+      t = t || {}; pred = pred || {};
+      var out = {};
+      var st = sleep && sleep.today;
+      // 大きな値はいつも「状態」にし、時刻と経過は 2 行目へ（uiux U6/U7: 2m 先で時刻が 2 つ並ぶと区別できない）
+      if (st && st.sleeping) {
+        var since = st.sleepingSince;
+        var dur = (nowMin != null && since != null && nowMin - since >= 0) ? slDur(nowMin - since) : '';
+        out.sleep = { icon: 'moon', k: 'ねむり', v: st.sleepingKind === 'night' ? '夜の睡眠中' : '昼寝中',
+          s: since != null ? slClock(since) + ' から' + (dur ? '・' + dur : '') : '' };
+      } else if (st) {
+        // 起きてからの経過は段 2（payload に無い）。記録の上での状態だと言葉で添える（service-designer 6）
+        out.sleep = { icon: 'sun', k: 'ねむり', v: '起きています',
+          s: (st.wakeToday != null) ? 'けさ ' + slClock(st.wakeToday) + ' に起床（記録では）' : '（記録の上の状態です）' };
+      } else {
+        out.sleep = { icon: 'moon', k: 'ねむり', v: '—', s: '睡眠の記録を読み込んでいます' };
+      }
+      // ミルク: 事実（前回）を主役に、見通し（つぎ）は小さく。過ぎた見通しは手元の時計で隠す（T-439 C-1）。
+      //   overdue は「次の回へ送った見通し」の旗で時刻は今より後＝旗では隠さない（uiux の確認）。
+      var lf = t.lastFeedMin, fk = '前回のミルク', fv = '—', fs = '今日と昨日の記録にありません';
+      if (typeof lf === 'number' && isFinite(lf)) {
+        if (lf < 0) { fk = '前回のミルク（昨日）'; fv = minToHHMM(lf + 1440); } else fv = minToHHMM(lf);
+        fs = (nowMin != null && nowMin - lf >= 0) ? slDur(nowMin - lf) + '前' : '';
+      }
+      var off = (pred.enabled === false), nf = off ? null : pred.nextFeed;
+      var nfAbs = nf ? ((typeof nf.absMinutes === 'number') ? nf.absMinutes : nf.minutes) : null;
+      var nextTxt = (nf && !(nowMin != null && nfAbs != null && nowMin > nfAbs))
+        ? 'つぎ ' + careTime(nf.minutes, (nf.absMinutes || 0) >= 1440 ? 1 : 0) + ' ごろ' : '';
+      out.feed = { icon: 'bottle', k: fk, v: fv, s: fs, sub: nextTxt };
+      var bits = [];
+      if (t.ok) {
+        var c = t.counts || {};
+        // 量を書いた回が一部だけのときは、そう言う（回数と量が食い違って見えないように）
+        bits.push('ミルク ' + (c.milkFeeds || 0) + '回' + (c.mlFeeds ? '・' + c.mlTotal + 'mL'
+          + (c.mlFeeds < (c.milkFeeds || 0) ? '（量は' + c.mlFeeds + '回ぶん）' : '') : ''));
+        if (c.breast) bits.push('母乳 ' + c.breast + '回');
+      }
+      if (st && st.napSoFar != null) bits.push('昼寝 ' + slDur(st.napSoFar));
+      if (t.ok) bits.push('おむつ ' + ((t.counts || {}).changes || 0) + '回');
+      out.totals = bits.length ? '今日　' + bits.join('　／　') : '';
+      var g = (t.next || [])[0];
+      out.next = g ? 'ジーナ式のつぎ　' + (g.tomorrow ? '明日 ' : '') + g.time + '　' + g.label : '';
+      out.night = (nowMin != null) && (nowMin >= 19 * 60 || nowMin < 7 * 60);
+      return out;
+    }
+    /** 鮮度の 1 行。連携の状態は「取り込めています」以外のときだけ添える（service-designer 5・8）。 */
+    function standbyFootText(fresh, feedStatus) {
+      var bits = [];
+      if (fresh) bits.push(fresh + ' に記録を確認');
+      if (feedStatus && feedStatus !== 'ok') bits.push('ぴよログ連携: ' + (FEED_STATUS_LABEL[feedStatus] || FEED_STATUS_LABEL.unknown));
+      bits.push('見通しは推定です');
+      return bits.join('　／　');
+    }
+    var STANDBY_FRESH = '';   // 最後に取り込みを確かめた時刻（setRefreshUi_ の stamp）
+    // アイコンは語と対で置く（VDR-07）。線の太さはタブのアイコンにそろえる。
+    var SB_ICON = {
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      bottle: '<path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/>'
+    };
+    function standbyCard_(box, c, go) {
+      if (!box) return;
+      var html = '<span class="sb-k"><svg viewBox="0 0 24 24" aria-hidden="true">' + (SB_ICON[c.icon] || '') + '</svg>' + escHtml(c.k) + '</span>'
+        + '<span class="sb-v u-tnum">' + escHtml(c.v) + '</span>'
+        + (c.s ? '<span class="sb-s u-tnum">' + escHtml(c.s) + '</span>' : '')
+        + (c.sub ? '<span class="sb-sub u-tnum">' + escHtml(c.sub) + '</span>' : '')
+        + '<span class="sb-go">' + escHtml(go) + ' ›</span>';
+      if (box.innerHTML !== html) box.innerHTML = html;
+    }
+    function renderStandby() {
+      if (!KEEP.on) return;
+      var m = standbyModel(TODAY, PRED, SLEEP, tbNowMin());
+      standbyCard_(el('sbSleep'), m.sleep, '睡眠を見る');
+      standbyCard_(el('sbFeed'), m.feed, 'ミルクを見る');
+      var tl = el('sbTotals'); if (tl) tl.textContent = m.totals;
+      var nx = el('sbNext'); if (nx) nx.textContent = m.next;
+      var c = el('sbClock'); if (c) c.textContent = nowHHMM_();
+      // role=status なので、文字が変わったときだけ書き換える（読み上げを繰り返させない・uiux U4-2）
+      var f = el('sbFoot'), ft = standbyFootText(STANDBY_FRESH, ((DIAG || {}).feed || {}).status);
+      if (f && f.textContent !== ft) f.textContent = ft;
+      document.documentElement.classList.toggle('sb-night', !!m.night);
+      // 夜は押しても寄り道しない＝読み上げにも「使えないボタン」と伝える（uiux 再確認 minor）
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sb-goto]'), function (cb) {
+        if (m.night) cb.setAttribute('aria-disabled', 'true'); else cb.removeAttribute('aria-disabled');
+      });
+    }
+    // 「ふだんの画面へ」・カードを押したら寄り道（sb-peek）。消灯止めは保ち、1 分触らなければ置き画面へ戻る。
+    var STANDBY_PEEK_AT = 0;
+    function standbyPeek_(on) {
+      STANDBY_PEEK_AT = on ? Date.now() : 0;
+      document.documentElement.classList.toggle('sb-peek', !!on);
+    }
+    function standbyIdleCheck_() {
+      if (STANDBY_PEEK_AT && Date.now() - STANDBY_PEEK_AT >= 60000) { standbyPeek_(false); try { window.scrollTo(0, 0); } catch (e) { /* noop */ } }
+    }
+    /** 睡眠の payload を静かに取り直す（睡眠タブの表示は触らない・失敗したら前の値のまま）。 */
+    var STANDBY_SLEEP_AT = 0;
+    function loadSleepQuiet_() {
+      if (!(window.google && google.script && google.script.run)) return;
+      STANDBY_SLEEP_AT = Date.now();
+      google.script.run
+        .withSuccessHandler(function (p) {
+          if (p && p.ok === true && !p.empty) { SLEEP = p; try { renderStandby(); } catch (e) { /* noop */ } }
+        })
+        .withFailureHandler(function () { /* 前の値のまま（騒がない） */ })
+        .sleep();
+    }
     function setupKeepAwake() {
       var b = el('keepAwake'); if (!b) return;
       b.addEventListener('click', function () { setKeepAwake_(!KEEP.on); });
+      var ex = el('sbExit');
+      if (ex) ex.addEventListener('click', function () { standbyPeek_(true); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sb-goto]'), function (cb) {
+        cb.addEventListener('click', function () {
+          if (document.documentElement.classList.contains('sb-night')) return;   // 夜は寄り道しない（uiux U3-3）
+          standbyPeek_(true); try { activateTab(cb.getAttribute('data-sb-goto'), true); } catch (eA) { /* noop */ }
+        });
+      });
+      var bk = el('sbBackBtn');
+      if (bk) bk.addEventListener('click', function () { standbyPeek_(false); try { window.scrollTo(0, 0); } catch (eS) { /* noop */ } });
+      // 寄り道の間に触っていれば戻る時計を延ばす（読んでいる途中で置き画面へ戻さない）
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
+        window.addEventListener(ev, function () { if (STANDBY_PEEK_AT) STANDBY_PEEK_AT = Date.now(); }, { passive: true });
+      });
       document.addEventListener('visibilitychange', function () {
         if (document.hidden || !KEEP.on) return;
         requestWakeLock_();   // 隠れると外れる仕様（W3C Screen Wake Lock）＝戻ったら取り直す
