@@ -365,19 +365,164 @@
     .care-head-r { display: flex; align-items: center; gap: 8px; }
     /* T-442: ホームの手動更新（右寄せの 1 行・帯の上） */
     .home-refresh { justify-content: flex-end; margin: 0 0 8px; }
-    /* ---- T-458 段 1: タブレットに置いておく画面（つけたまま・721px 以上・寄り道していないとき） ---- */
-    /* 出す条件は 1 か所だけ（uiux U3-1: 既定の block のまま寄り道中に本文の下へ出ていた） */
-    #standby, .sb-back { display: none; }
+    /* ---- T-458: タブ 3 枚＋「くわしく」の中の切り替え＋歯車 ---- */
+    /* 2 段目は細い下線の切り替え（上の 3 タブの塗りと見分ける・uiux U1-2） */
+    .subtabs { display: flex; gap: 4px; margin: -6px 0 14px; border-bottom: 1px solid var(--band-edge); overflow-x: auto; }
+    .subtabs[hidden] { display: none; }
+    .sub-btn { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px;
+      font: inherit; font-size: 13px; font-weight: 700; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--ink); cursor: pointer; }
+    .sub-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sub-btn[aria-selected="true"] { border-bottom-color: var(--accent); }
+    .sub-btn .tab-lbl { word-break: keep-all; }
+    @media (max-width: 720px) {
+      .subtabs { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 0 10px; flex-wrap: wrap; overflow: visible; }
+      .sub-btn { flex: 1 0 30%; padding: 0 6px; }
+    }
+    /* ---- T-458: ようす（赤ちゃんのイラストと表情） ---- */
+    .st-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .st-stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .st-figure { position: relative; width: min(100%, 440px); aspect-ratio: 1 / 1; }
+    .st-img { width: 100%; height: 100%; object-fit: contain; display: block; animation: st-breathe 4s ease-in-out infinite; transform-origin: 50% 90%; }
+    .st-figure[data-mood="sleeping"] .st-img { animation-duration: 6s; }
+    @keyframes st-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.012); } }
+    .st-zz { position: absolute; right: 12%; top: 8%; font-size: 34px; font-weight: 800; display: none; }
+    .st-zz span { display: inline-block; margin-left: 2px; }
+    .st-figure[data-mood="sleeping"] .st-zz { display: block; animation: st-zz 3s ease-in-out infinite; }
+    @keyframes st-zz { 0% { opacity: 0; transform: translate(0, 8px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -14px); } }
+    .st-msg { font-size: 30px; font-weight: 800; margin: 6px 0 0; }
+    .st-why { font-size: 15px; margin: 6px 0 0; }
+    .st-meters, .st-facts { list-style: none; margin: 6px 0 14px; padding: 0; display: grid; gap: 8px; }
+    .st-meters li { display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+    .st-dots { display: flex; gap: 6px; }
+    .st-dots i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--band-edge); }
+    .st-dots i.on { background: var(--accent); border-color: var(--accent); }
+    .st-facts li { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; border-bottom: 1px solid var(--line); padding: 4px 0; }
+    .st-facts b { font-size: 18px; }
+    .st-note { font-size: 13px; }
+    @media (max-width: 720px) { .st-wrap { grid-template-columns: minmax(0, 1fr); } .st-msg { font-size: 24px; } }
+    @media (min-width: 721px) {
+      html.standby:not(.sb-peek) .st-figure { width: min(100%, 60vh); }
+      html.standby:not(.sb-peek) .st-msg { font-size: clamp(36px, 4.4vw, 52px); }
+      html.standby:not(.sb-peek) .st-why { font-size: 18px; }
+      html.standby:not(.sb-peek) .st-wrap { min-height: calc(100dvh - 24px); align-items: center; }
+      html.standby:not(.sb-peek) .st-meters li { font-size: 24px; grid-template-columns: 5em 1fr; }
+      html.standby:not(.sb-peek) .st-dots i { width: 30px; height: 30px; }
+      html.standby:not(.sb-peek) .st-facts li { font-size: 19px; padding: 7px 0; }
+      html.standby:not(.sb-peek) .st-facts b { font-size: 24px; }
+    }
+    /* ---- T-458: ひと目ボード（いま・今日・最近 7 日）。ホームの先頭に置き、「画面をつけたまま」では全面に出す ---- */
+    /* PO 指示（2026-12-02）「1 画面の情報が少ない・タブが多すぎる・ひと目で今日や最近どんな状態だったかを知る」。
+       色の良否・差の矢印は付けない（P-07）。比べるのは「この 7 日／前の 7 日」を同じ大きさで並べるだけ。 */
+    .board { display: flex; flex-direction: column; gap: 12px; margin: 0 0 18px; }
+    .bd-row { display: grid; gap: 10px; min-width: 0; }
+    .bd-now { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr); align-items: stretch; }
+    .bd-today { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; }
+    .bd-recent { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .board .bd-card { background: var(--card); color: var(--ink); border: 1px solid var(--band-edge); border-radius: var(--r-md, 12px);
+      padding: 10px 12px; min-width: 0; text-align: left; font: inherit; display: flex; flex-direction: column; justify-content: flex-start; }
+    .board button.bd-card { cursor: pointer; }
+    .board button.bd-card:active { background: var(--card-2); }
+    .board button.bd-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .bd-k { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; margin: 0 0 2px; }
+    .bd-k svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .bd-v { display: block; font-size: 28px; font-weight: 800; line-height: 1.15; }   /* 省略記号で数字を欠かさない（uiux F-1） */
+    .bd-s { display: block; font-size: 13px; margin-top: 3px; }
+    .board .bd-s { color: var(--sub); }
+    .bd-next { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 3px; }
+    .bd-next li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; font-size: 15px; }
+    .bd-next b { font-size: 20px; }
+    .bd-clockbox { justify-content: center; }
+    .board .bd-clock { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: .02em; }
+    .bd-h { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 800; margin: 2px 0 0; }
+    .board .bd-h small { font-size: 12px; font-weight: 500; color: var(--sub); }
+    .bd-band-host .band-card { margin: 0; height: 100%; box-sizing: border-box; }
+    .bd-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: stretch; }
+    .bd-nums .bd-v { font-size: 24px; }
+    .bd-now .bd-v { font-size: 32px; }
+    .bd-tile .bd-k { font-size: 13px; line-height: 1.3; white-space: nowrap; }
+    .bd-tile .bd-cmp { margin-top: auto; }
+    .bd-tile .bd-v { font-size: 20px; }
+    .bd-refresh { margin: 0; }
+    /* ボードの帯は長い説明を省き、凡例を小さく（帯そのものと凡例の記号は残す） */
+    .bd-band-host .b-lead { display: none; }
+    .bd-band-host .b-legend { font-size: 11px; margin-top: 4px; }
+    .bd-band-host .b-title { margin-bottom: 4px; }
+    .bd-spark { display: block; width: 100%; height: auto; margin: 4px 0 0; }
+    /* グラフの選び方（PO「グラフが見づらい」・uiux D-1）: 量と時間の推移＝値の範囲で取った折れ線と点／回数＝0 から立てた棒と数字／
+       就寝〜起床＝夜の睡眠の帯（日ごとの縦の帯）／体重＝記録の回ごとの折れ線。ふだんの幅は帯の地＋上下の破線（3:1 以上の線で境目を出す）。 */
+    .bd-spark .bd-bar { fill: var(--accent); }
+    .bd-spark .bd-dot { fill: var(--accent); }
+    .bd-spark .bd-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .bd-spark .bd-rng { fill: var(--accent-soft); }
+    .bd-spark .bd-rng-edge { stroke: var(--band-edge); stroke-width: 1; stroke-dasharray: 3 2; }
+    .bd-spark .bd-num { fill: var(--ink); font-size: 15px; font-weight: 700; }
+    .bd-axrow { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 1.5%; text-align: center; font-size: 12px; line-height: 1.2; }
+    .bd-axrow2 { display: flex; justify-content: space-between; }
+    .board .bd-axrow { color: var(--sub); }
+    .bd-cmp { display: block; font-size: 12px; line-height: 1.4; white-space: nowrap; }
+    .bd-tile .bd-v { min-height: 2.3em; }   /* 値は 2 行分の高さに固定＝7 枚のグラフの位置がそろう（uiux） */
+    .board .bd-cmp { color: var(--sub); }
+    .bd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
+    .board .bd-foot { color: var(--sub); }
+    .bd-exit { display: none; }
+    .sb-switch { gap: 8px; margin: 0; }
+    .sb-switch .eye-btn { font: inherit; font-size: 15px; font-weight: 700; }
+    @media (max-width: 999px) {
+      .bd-now { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bd-today { grid-template-columns: minmax(0, 1fr); }
+      .bd-recent { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .bd-clockbox { display: none; }
+      .bd-recent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bd-v { font-size: 24px; }
+    }
+    /* 「画面をつけたまま」（721px 以上・寄り道していないとき）はボードだけを全面に。出す条件は CSS のこの 1 か所（uiux U3-1） */
+    .sb-back { display: none; }
     @media (min-width: 721px) {
       html.standby:not(.sb-peek) #app > header.page, html.standby:not(.sb-peek) #app > nav.tabbar,
-      html.standby:not(.sb-peek) #app > .tab-panel, html.standby:not(.sb-peek) #app > footer.page { display: none; }
-      html.standby:not(.sb-peek) #standby { display: flex; }
-      html.standby:not(.sb-peek) .wrap { padding-bottom: 18px; }
+      html.standby:not(.sb-peek) #app > .subtabs, html.standby:not(.sb-peek) #app > footer.page,
+      html.standby:not(.sb-peek) #app > .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
+      html.standby:not(.sb-peek) .bd-refresh { display: none; }
+      html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
+      /* 1 画面にちょうど収める: 見出しは中身の高さ、3 つの段は残りを 1.05 : 1.25 : 1.3 で分ける（1024×768〜1366×768・1280×800 で実測） */
+      html.standby:not(.sb-peek) .board { height: calc(100dvh - 24px); margin: 0; display: grid; gap: 6px;
+        grid-template-rows: auto minmax(0, 1.05fr) auto minmax(0, 1.25fr) auto minmax(0, 1.3fr) auto; }
+      html.standby:not(.sb-peek) .bd-row { min-height: 0; }
+      html.standby:not(.sb-peek) .bd-row > * { min-height: 0; }
+      html.standby:not(.sb-peek) .bd-now { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+      html.standby:not(.sb-peek) .bd-now .bd-card { justify-content: center; }
+      html.standby:not(.sb-peek) .bd-now .bd-v { white-space: nowrap; }
+      html.standby:not(.sb-peek) .bd-nums { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+      html.standby:not(.sb-peek) .bd-nums .bd-card { justify-content: center; }
+      html.standby:not(.sb-peek) .bd-band-host .band-card { display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+      html.standby:not(.sb-peek) .bd-tile .bd-spark { flex: 1 1 0; min-height: 0; height: 0; }
+      html.standby:not(.sb-peek) .bd-axrow { font-size: 13px; }
+      html.standby:not(.sb-peek) .bd-cmp { font-size: clamp(11.5px, 1.12vw, 13px); }
+      html.standby:not(.sb-peek) .bd-band-host .b-legend { font-size: 12px; }
+      html.standby:not(.sb-peek) .bd-h { margin: 0; }
+      html.standby:not(.sb-peek) .bd-exit { display: inline-flex; }
       html.standby.sb-peek .sb-back { display: flex; }
     }
-    /* 夜（19〜7 時）は置き画面だけ暗くする（画面を消さないので、夜の授乳中にまぶしくない・service-designer 1）。
-       値は dark テーマのトークンをそのまま使う＝新しい色の組を作らない（両テーマの組は T-418 で検査済み）。
-       夜は寄り道しない（寄り道すると部品ごとの dark 規則が当たらず一面明るくなる・uiux U3-3）。 */
+    /* 置き画面の文字の 3 段（調査 113 件: 看板の目安は約 3m で文字高 1 インチ＝1.5m で約 13mm。遠くから読む「いま」を大きく、
+       「今日」は中くらい、「最近 7 日」は近づいて読む大きさ＝Apple の指針「ひと目で本質、近づけば詳細」）。 */
+    @media (min-width: 1000px) {
+      html.standby:not(.sb-peek) .bd-now .bd-k { font-size: 18px; }
+      html.standby:not(.sb-peek) .bd-now .bd-k svg { width: 26px; height: 26px; }
+      html.standby:not(.sb-peek) .bd-now .bd-v { font-size: clamp(36px, min(4.6vw, 7.4vh), 60px); }
+      html.standby:not(.sb-peek) .bd-now .bd-s { font-size: 18px; }
+      html.standby:not(.sb-peek) .bd-next li { font-size: 17px; }
+      html.standby:not(.sb-peek) .bd-next b { font-size: 26px; }
+      html.standby:not(.sb-peek) .board .bd-clock { font-size: clamp(40px, min(5vw, 8vh), 64px); }
+      html.standby:not(.sb-peek) .bd-nums .bd-k { font-size: 15px; }
+      html.standby:not(.sb-peek) .bd-nums .bd-v { font-size: clamp(22px, min(2.3vw, 3.7vh), 30px); }
+      html.standby:not(.sb-peek) .bd-nums .bd-s { font-size: 14px; }
+      html.standby:not(.sb-peek) .bd-tile .bd-k { font-size: 14px; }
+      html.standby:not(.sb-peek) .bd-tile .bd-v { font-size: clamp(17px, 1.75vw, 22px); }
+      html.standby:not(.sb-peek) .bd-h { font-size: 15px; }
+    }
+    /* 夜（19〜7 時）は置き画面だけ暗くする（画面を消さないので、夜の授乳中にまぶしくない）。情報は減らさない（Fable 2026-12-02）。
+       値は dark テーマのトークンをそのまま使う＝新しい色の組を作らない。夜は押しても寄り道しない（一面明るくなる・uiux U3-3）。 */
     html.standby.sb-night:not(.sb-peek) {
         --bg: #13161f; --card: #1c2029; --card-2: #242833;
         --ink: #e8e9ff; --sub: #a7abbe; --line: #2c3040;
@@ -396,42 +541,19 @@
         --sh-md: 0 2px 8px rgba(0,0,0,.46);
         --grid-line: #262a36; --btn-bg: #3b3f8c;
     }
-    html.sb-night .sb-day { display: none; }   /* 夜は睡眠・ミルク・時計だけ */
-    .standby { flex-direction: column; gap: 20px; min-height: calc(100dvh - 36px); }
-    .sb-top { display: flex; justify-content: flex-end; }
-    .standby .sb-clock { margin: 0; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: .02em; }
-    .sb-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; flex: 1; }
-    .standby .sb-card { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
-      background: var(--card); border: 2px solid var(--band-edge); box-shadow: var(--sh-md);
-      border-radius: var(--r-xl, 22px); padding: 22px 26px; min-width: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
-    .standby .sb-card:active { background: var(--card-2); }
-    .standby .sb-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .sb-k, .sb-v, .sb-s, .sb-sub, .sb-go { display: block; }
-    .sb-k { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; margin: 0 0 10px; }
-    .sb-k svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-    .sb-v { font-size: min(96px, calc((100vw - 140px) / 13));   /* 6 字（起きています）が 721〜1280px の列に 1 行で入る */
-       font-weight: 800; line-height: 1.1; margin: 0; white-space: nowrap; }
-    .sb-s { font-size: 30px; margin: 12px 0 0; }
-    .sb-sub { font-size: 32px; font-weight: 700; margin: 14px 0 0; }
-    .standby .sb-go { margin-top: auto; padding-top: 14px; font-size: 22px; font-weight: 700; color: var(--accent); }
-    html.sb-night .sb-go { display: none; }   /* 夜は押しても寄り道しない */
-    html.sb-night .standby .sb-card { cursor: default; }
-    html.sb-night .standby .sb-card:active { background: var(--card); }
-    .standby .sb-line { font-size: 26px; margin: 0; }
-    .sb-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .standby .sb-foot { font-size: 16px; margin: 0; }
-    .standby .sb-exit { font: inherit; font-size: 16px; font-weight: 700; }
-    /* 夜は値と時計の輝度を落とす（--sub でも AA を保つ・uiux U7-1） */
-    html.sb-night .standby .sb-v { color: var(--sub); }
-    html.sb-night .standby .sb-k { color: var(--sub); }
-    html.sb-night .standby .sb-s { color: var(--sub); }
-    html.sb-night .standby .sb-clock { color: var(--sub); }
+    html.sb-night .board .bd-card { color: var(--sub); }   /* 夜は文字の輝度を落とす（--sub でも AA） */
+    html.sb-night .board .bd-v { color: var(--ink); }      /* 値だけは明るめに残して強弱を保つ（uiux 夜の minor） */
+    html.sb-night .bd-spark .bd-bar, html.sb-night .bd-spark .bd-dot { fill: var(--sub); }
+    html.sb-night .bd-spark .bd-line { stroke: var(--sub); }
+    html.sb-night .st-img { filter: brightness(.6); }   /* 夜は絵も暗くする（uiux） */
+    html.sb-night .board .bd-clock { color: var(--sub); }
+    html.sb-night .board button.bd-card { cursor: default; }
+    html.sb-night .board button.bd-card:active { background: var(--card); }
     .sb-back { align-items: center; gap: 14px; position: sticky; top: 0; z-index: 31; height: var(--sb-back-h, 60px); box-sizing: border-box; padding: 8px 4px; background: var(--bg); }
     /* 寄り道の間はタブバーを帯の下へ（どちらも上に貼り付くので、帯が隠れて戻れなくなる・uiux 再確認 Major） */
     @media (min-width: 721px) { html.standby.sb-peek .tabbar { top: var(--sb-back-h, 60px); } }
-    .standby .sb-back-btn, .sb-back .sb-back-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
+    .sb-back .sb-back-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
     .sb-back-note { font-size: 14px; }
-    @media (min-width: 1000px) { .standby .sb-clock { font-size: 56px; } }
     /* ---- T-457: タブレット（横置き 1000px 以上）と「つけたまま」 ---- */
     .keep-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 700; }
     .keep-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -878,44 +1000,77 @@
       </div>
     </header>
 
+    <!-- T-458（PO 指示 2026-12-02「データを見せるもの・ステータスを見せるもの・設定の 3 つのタブ」）: 上は 3 タブ。
+         「データ」の中で まとめ（ひと目ボード）／ミルク・おむつ／睡眠／ジーナ式／予定・メモ を切り替える。パネルと描画は変えない。 -->
     <nav class="tabbar" role="tablist" aria-label="ダッシュボードのビュー切替">
-      <!-- T-439/DEC-070: 7 タブ → 5 タブ。T-450 で睡眠を足して 6 タブ。読み上げ名（aria-label）は画面の語で始める（WCAG 2.5.3 Label in Name）。 -->
-      <button class="tab-btn" type="button" role="tab" id="tab-home-tab" data-tab="tab-home" aria-controls="tab-home" aria-selected="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span class="tab-lbl">ホーム</span>
+      <button class="tab-btn" type="button" role="tab" id="tab-data-tab" data-group="data" aria-controls="tab-home" aria-selected="true" aria-label="データ（まとめ・ミルク・おむつ・睡眠・ジーナ式・予定・メモ）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="tab-lbl">データ</span>
       </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-milk-tab" data-tab="tab-milk" aria-controls="tab-milk" aria-selected="false" aria-label="ミルク・おむつ">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/></svg><span class="tab-lbl">ミルク・<wbr>おむつ</span>
+      <button class="tab-btn" type="button" role="tab" id="tab-status-tab" data-tab="tab-status" aria-controls="tab-status" aria-selected="false" aria-label="ようす（赤ちゃんの今のようす）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M9.5 14.5c1.4 1.2 3.6 1.2 5 0"/><path d="M12 3.5c-1 1-1 2.5 0 3"/></svg><span class="tab-lbl">ようす</span>
       </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-sleep-tab" data-tab="tab-sleep" aria-controls="tab-sleep" aria-selected="false" aria-label="睡眠（今日の見通し・推移・同じ月齢の目安）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="tab-lbl">睡眠</span>
-      </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-gina-tab" data-tab="tab-gina" aria-controls="tab-gina" aria-selected="false" aria-label="ジーナ式（評価・理想の一日・グラフ・評価ログ）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span class="tab-lbl">ジーナ式</span>
-      </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-care-tab" data-tab="tab-care" aria-controls="tab-care" aria-selected="false" aria-label="予定・メモ（ケアの目安・わが家の予定・メモ）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/></svg><span class="tab-lbl">予定・<wbr>メモ</span>
-      </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-settings-tab" data-tab="tab-settings" aria-controls="tab-settings" aria-selected="false" aria-label="設定・記録（設定・改善要望・送信ログ）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.9-1.5-1.9-3.3-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 1.5h-4l-.5 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-1.9 3.3 1.9 1.5a7.6 7.6 0 0 0 0 3l-1.9 1.5 1.9 3.3 2.3-.9a7.6 7.6 0 0 0 2.6 1.5L10 22.5h4l.5-2.6a7.6 7.6 0 0 0 2.6-1.5l2.3.9 1.9-3.3z"/></svg><span class="tab-lbl">設定・<wbr>記録</span>
+      <button class="tab-btn" type="button" role="tab" id="tab-settings-tab" data-tab="tab-settings" aria-controls="tab-settings" aria-selected="false" aria-label="設定（設定・改善要望・送信ログ）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.9-1.5-1.9-3.3-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 1.5h-4l-.5 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-1.9 3.3 1.9 1.5a7.6 7.6 0 0 0 0 3l-1.9 1.5 1.9 3.3 2.3-.9a7.6 7.6 0 0 0 2.6 1.5L10 22.5h4l.5-2.6a7.6 7.6 0 0 0 2.6-1.5l2.3.9 1.9-3.3z"/></svg><span class="tab-lbl">設定</span>
       </button>
     </nav>
+    <!-- 「データ」の中の切り替え（データを開いているときだけ出す） -->
+    <div class="subtabs" role="tablist" aria-label="データ">
+      <button class="sub-btn" type="button" role="tab" id="tab-home-tab" data-tab="tab-home" aria-controls="tab-home" aria-selected="true" aria-label="まとめ（いま・今日・最近 7 日）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg><span class="tab-lbl">まとめ</span>
+      </button>
+      <button class="sub-btn" type="button" role="tab" id="tab-milk-tab" data-tab="tab-milk" aria-controls="tab-milk" aria-selected="false" aria-label="ミルク・おむつ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/></svg><span class="tab-lbl">ミルク・<wbr>おむつ</span>
+      </button>
+      <button class="sub-btn" type="button" role="tab" id="tab-sleep-tab" data-tab="tab-sleep" aria-controls="tab-sleep" aria-selected="false" aria-label="睡眠（今日の見通し・推移・同じ月齢の目安）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="tab-lbl">睡眠</span>
+      </button>
+      <button class="sub-btn" type="button" role="tab" id="tab-gina-tab" data-tab="tab-gina" aria-controls="tab-gina" aria-selected="false" aria-label="ジーナ式（評価・理想の一日・グラフ・評価ログ）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span class="tab-lbl">ジーナ式</span>
+      </button>
+      <button class="sub-btn" type="button" role="tab" id="tab-care-tab" data-tab="tab-care" aria-controls="tab-care" aria-selected="false" aria-label="予定・メモ（ケアの目安・わが家の予定・メモ）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/></svg><span class="tab-lbl">予定・<wbr>メモ</span>
+      </button>
+    </div>
 
     <!-- T-439/DEC-070: ホーム。**2 つの as_of** を並べる＝①今日の帯（ぴよログ連携で取り込んだ今日の記録）
          ②最新の評価（ぴよログ連携の記録から、翌朝 6 時以降に確定した日・T-442/DEC-076）。両者の日付は違うので、どちらも日付を書く。 -->
     <section id="tab-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-home-tab" tabindex="0">
+      <!-- T-458（PO 指示 2026-12-02）: ひと目ボード。いま・今日・最近 7 日を 1 画面に。「画面をつけたまま」ではこれだけを全面に出す。 -->
+      <section id="board" class="board" aria-label="ひと目ボード">
+        <h2 class="bd-h" id="bdNowHead">いま</h2>
+        <div class="bd-row bd-now">
+          <div class="bd-card bd-clockbox"><span id="bdClock" class="bd-clock u-tnum"></span><span id="bdDate" class="bd-s"></span></div>
+          <button type="button" class="bd-card" id="bdSleep" data-sb-goto="tab-sleep"><!-- JS で描画（renderBoard） --></button>
+          <button type="button" class="bd-card" id="bdFeed" data-sb-goto="tab-milk"><!-- JS で描画（renderBoard） --></button>
+          <div class="bd-card" id="bdNext"><!-- JS で描画（renderBoard） --></div>
+        </div>
+        <h2 class="bd-h" id="bdTodayHead">今日</h2>
+        <div class="bd-row bd-today">
+          <div class="bd-band-host">
+            <section id="todayBand" class="band-card" aria-label="今日の帯"><!-- JS で描画（renderTodayBand） --></section>
+          </div>
+          <div class="bd-nums" id="bdToday"><!-- JS で描画（renderBoard） --></div>
+        </div>
+        <h2 class="bd-h" id="bdRecentHead">最近 7 日</h2>
+        <div class="bd-row bd-recent" id="bdRecent"><!-- JS で描画（renderBoard） --></div>
+        <div class="bd-foot">
+          <span id="bdFoot" role="status"><!-- JS で描画 --></span>
       <!-- T-442（PO 指示 2026-09-23）: 手動で最新を読み込むボタン。取り込み頻度（5 分）は変えない。
            ミルク・おむつタブの「最新に更新」と同じ refreshNow を呼び、表示もそろえる。 -->
-      <div class="care-head-r home-refresh">
+      <div class="care-head-r home-refresh bd-refresh">
         <span id="homeFresh" class="care-fresh"><!-- JS で描画 --></span>
         <button id="homeRefresh" class="eye-btn" type="button">最新に更新</button>
       </div>
       <!-- T-457: 広い画面（タブレット横置き 1000px 以上）では 2 列に並べる。狭い画面では 2 つの列が縦に続く（並び順は従来のまま）。 -->
+
+          <span class="bd-exit sb-switch">
+            <button type="button" class="eye-btn" data-sb-view="tab-status">ようすを見る</button>
+            <button type="button" id="sbExit" class="eye-btn" data-sb-peek>通常の画面へ</button>
+          </span>
+        </div>
+      </section>
       <div class="home-cols">
       <div class="home-col">
-      <section id="todayBand" class="band-card" aria-label="今日の帯"><!-- JS で描画（renderTodayBand） --></section>
-      <div id="nextChips" class="next-chips"><!-- JS で描画（renderNextChips） --></div>
-      <h2 class="sec">今日の数字</h2>
-      <div id="todayNums" class="week-kpi"><!-- JS で描画（renderTodayNumbers） --></div>
       <h2 class="sec" id="latestHead">最新の評価（1日ごと・確定）</h2>
       <p id="evalAsOf" class="asof-note"><!-- JS で描画（renderEvalAsOf） --></p>
       <section id="summary" class="summary" aria-live="polite"><!-- JS で描画 --></section>
@@ -960,6 +1115,32 @@
         <div id="trendGrid" class="trend-grid"><!-- JS で描画（renderTrend） --></div>
       </div>
     </dialog>
+
+    <!-- T-458（PO 指示 2026-12-02）: ようす。赤ちゃんのイラストの表情で、今なにが要りそうか（ねむい・ミルク・おむつ・甘え）を伝える。
+         表情は記録と見込みから決める（babyStatus・純粋関数）。「〜かも」と言い、決めつけない・責めない（P-07）。医療的な判断はしない。 -->
+    <section id="tab-status" class="tab-panel" role="tabpanel" aria-labelledby="tab-status-tab" tabindex="0" hidden>
+      <div class="st-wrap">
+        <div class="st-stage">
+          <div class="st-figure" id="stFigure" data-mood="happy">
+            <img id="stImg" class="st-img" src="assets/baby/happy.png" alt="" width="512" height="512" decoding="async">
+            <span class="st-zz" aria-hidden="true">z<span>z</span><span>z</span></span>
+          </div>
+          <p class="st-msg" id="stMsg" role="status"><!-- JS で描画（renderStatus） --></p>
+          <p class="st-why" id="stWhy"><!-- JS で描画 --></p>
+        </div>
+        <div class="st-side">
+          <h2 class="bd-h">きもちのめやす<small>記録と見込みから。そう感じたら見てあげてください</small></h2>
+          <ul class="st-meters" id="stMeters"><!-- JS で描画 --></ul>
+          <h2 class="bd-h">いまの記録</h2>
+          <ul class="st-facts" id="stFacts"><!-- JS で描画 --></ul>
+          <p class="st-note">表情は記録と見込みから推しはかったものです。赤ちゃんの様子をいちばんに見てください。</p>
+          <p class="bd-exit sb-switch">
+            <button type="button" class="eye-btn" data-sb-view="tab-home">まとめを見る</button>
+            <button type="button" class="eye-btn" data-sb-peek>通常の画面へ</button>
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- T-437: ミルク・おむつの予測。**良否を評価しない**＝「次に何が来そうか」と「これまでの事実」だけを出す。
          回数や量の多寡に対する判定語（達成・不足・遅れ）は辞書にも payload にも置かない（P-07）。 -->
@@ -1264,25 +1445,6 @@
         <h2 class="sec">閲覧の記録</h2>
         <p class="settings-note">ダッシュボードを開いた人と時刻です（同じ人の同じ操作は 10 分に 1 回だけ記録・断られた試みも記録）。この欄は所有者にだけ表示されます。</p>
         <div id="accessLog" class="msglog"><!-- JS で描画 --></div>
-      </div>
-    </section>
-
-    <!-- T-458 段 1（PLAN-T458・DEC-087）: タブレットに置いておく画面。「画面をつけたまま」がオンかつ 721px 以上のときだけ、
-         通常の画面の代わりに出す。1〜2m から数秒で読む面＝睡眠の状態・次のミルク・今日の合計だけ。点数は置かない（P-07）。 -->
-    <section id="standby" class="standby" aria-label="タブレットに置いておく画面">
-      <div class="sb-top">
-        <p id="sbClock" class="sb-clock u-tnum"></p>
-      </div>
-      <div class="sb-main">
-        <!-- 押すと該当のタブを開く（1 分触らなければこの画面へ戻る・service-designer 2） -->
-        <button type="button" class="sb-card" id="sbSleep" data-sb-goto="tab-sleep"><!-- JS で描画（renderStandby） --></button>
-        <button type="button" class="sb-card" id="sbFeed" data-sb-goto="tab-milk"><!-- JS で描画（renderStandby） --></button>
-      </div>
-      <p id="sbTotals" class="sb-line sb-day u-tnum"><!-- JS で描画 --></p>
-      <p id="sbNext" class="sb-line sb-day"><!-- JS で描画 --></p>
-      <div class="sb-bottom">
-        <p id="sbFoot" class="sb-foot" role="status"><!-- JS で描画 --></p>
-        <button type="button" id="sbExit" class="eye-btn sb-exit">ほかの画面を見る</button>
       </div>
     </section>
 
@@ -2751,7 +2913,7 @@
           if (res.todayEval) { TODAY_EVAL = res.todayEval; try { renderTodayEval(); } catch (eTe) { /* noop */ } }
           try { renderHomeLive(); } catch (e3) { /* noop */ }
           setRefreshUi_(false, nowHHMM_());
-          try { renderStandby(); } catch (eSb) { /* noop */ }
+          try { renderBoard(); } catch (eSb) { /* noop */ }
         })
         .withFailureHandler(function () {
           setRefreshUi_(false);
@@ -3721,6 +3883,9 @@
       try { renderTodayNumbers(); } catch (e3) { /* noop */ }
       try { renderHomeGina(); } catch (e4) { /* noop */ }
       try { renderSysSummary(); } catch (e5) { /* noop */ }
+      try { renderBoard(); } catch (e6) { /* noop */ }
+      // ボードの睡眠は 10 分ごとに取り直す（置き画面ではタイマーが 5 分ごとに取る）
+      if (!document.hidden && Date.now() - STANDBY_SLEEP_AT >= 600000) { try { loadSleepQuiet_(); } catch (e7) { /* noop */ } }
     }
     // DEC-077: 文書は GAS のページでなく API から受け取り、新しいタブに出す。
     // タブはクリックの瞬間に開く（後から開くとポップアップとして止められる）。
@@ -4713,24 +4878,47 @@
     // ---- タブ切替（クリックベース＝GAS iframe で確実・ハッシュ非依存。グラフは初回表示時に遅延描画） ----
     // T-439/DEC-070: 5 タブ（T-450 で睡眠を足して 6 タブ）。最後に開いていたタブを sessionStorage に置き、再読み込みで戻す
     //   （保存値は TAB_IDS で検証する＝旧 id「tab-summary」等や壊れた値は既定のホームへ落とす）。
-    var TAB_IDS = ['tab-home', 'tab-milk', 'tab-sleep', 'tab-gina', 'tab-care', 'tab-settings'];
+    var TAB_IDS = ['tab-home', 'tab-status', 'tab-milk', 'tab-sleep', 'tab-gina', 'tab-care', 'tab-settings'];
     // 予定・メモの payload（listCareBoard）を使うタブ＝ホームの「近い予定とメモ」・ジーナ式の「理想の一日」・予定・メモ
     var PLAN_TABS = ['tab-home', 'tab-gina', 'tab-care'];
     var TAB_STORE_KEY = 'gina.dash.tab';
     var activateTab = function () { /* setupTabs が差し替える */ };
+    // T-458: 3 タブ（データ／ようす／設定）＋「データ」の中の 5 つ（まとめ・ミルク・睡眠・ジーナ式・予定）。
+    var DATA_TABS = ['tab-home', 'tab-milk', 'tab-sleep', 'tab-gina', 'tab-care'];
+    var DATA_STORE_KEY = 'gina.dash.data';
     function setupTabs() {
       var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      var subs = Array.prototype.slice.call(document.querySelectorAll('.sub-btn'));
+      var subBar = document.querySelector('.subtabs');
       var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+      var lastData = 'tab-home';
+      try { var sd = window.sessionStorage.getItem(DATA_STORE_KEY); if (DATA_TABS.indexOf(sd) >= 0) lastData = sd; } catch (eD) { /* noop */ }
+      function targetOf(b) { return b.getAttribute('data-group') === 'data' ? lastData : b.getAttribute('data-tab'); }
       function activate(target, focus) {
         if (TAB_IDS.indexOf(target) < 0) target = 'tab-home';
+        var inData = DATA_TABS.indexOf(target) >= 0;
+        if (inData) {
+          lastData = target;
+          try { window.sessionStorage.setItem(DATA_STORE_KEY, target); } catch (eS2) { /* noop */ }
+        }
         btns.forEach(function (b) {
+          var isData = b.getAttribute('data-group') === 'data';
+          var on = isData ? inData : b.getAttribute('data-tab') === target;
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (isData) b.setAttribute('aria-controls', lastData);
+          b.tabIndex = on ? 0 : -1;            // roving tabindex（WAI-ARIA tablist）
+          if (on && focus && !inData) b.focus();
+        });
+        if (subBar) subBar.hidden = !inData;
+        subs.forEach(function (b) {
           var on = b.getAttribute('data-tab') === target;
           b.setAttribute('aria-selected', on ? 'true' : 'false');
-          b.tabIndex = on ? 0 : -1;            // roving tabindex（WAI-ARIA tablist）
-          if (on && focus) b.focus();
+          b.tabIndex = on ? 0 : -1;
+          if (on && focus && inData) b.focus();
         });
         panels.forEach(function (p) { p.hidden = (p.id !== target); });
         try { window.sessionStorage.setItem(TAB_STORE_KEY, target); } catch (eS) { /* 保存できなくても切替は続ける */ }
+        if (target === 'tab-status') { try { renderStatus(); } catch (eSt) { /* noop */ } }
         if (PLAN_TABS.indexOf(target) >= 0 && !planLoaded) {
           planLoaded = true;
           try { loadPlanBoard(); } catch (e) { /* 予定・メモの失敗は致命的でない */ }
@@ -4749,21 +4937,26 @@
         }
       }
       activateTab = activate;
-      btns.forEach(function (b, idx) {
-        b.tabIndex = (b.getAttribute('aria-selected') === 'true') ? 0 : -1;   // 初期 roving tabindex
-        b.addEventListener('click', function () { activate(b.getAttribute('data-tab')); });
-        b.addEventListener('keydown', function (e) {   // 矢印/Home/End でタブ移動（WAI-ARIA tablist）
-          var n = btns.length, ni = -1;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') ni = (idx + 1) % n;
-          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ni = (idx - 1 + n) % n;
-          else if (e.key === 'Home') ni = 0;
-          else if (e.key === 'End') ni = n - 1;
-          else return;
-          e.preventDefault();
-          activate(btns[ni].getAttribute('data-tab'), true);
+      function wire(list) {
+        list.forEach(function (b, idx) {
+          b.tabIndex = (b.getAttribute('aria-selected') === 'true') ? 0 : -1;   // 初期 roving tabindex
+          b.addEventListener('click', function () { activate(targetOf(b)); });
+          b.addEventListener('keydown', function (e) {   // 矢印/Home/End でタブ移動（WAI-ARIA tablist）
+            var n = list.length, ni = -1;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') ni = (idx + 1) % n;
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ni = (idx - 1 + n) % n;
+            else if (e.key === 'Home') ni = 0;
+            else if (e.key === 'End') ni = n - 1;
+            else return;
+            e.preventDefault();
+            activate(targetOf(list[ni]), true);
+            try { list[ni].focus(); } catch (eF) { /* noop */ }
+          });
         });
-      });
-      // 最後に開いていたタブへ戻す（同じ画面の再読み込みで毎回ホームへ戻らない）。初回・保存なしはホーム。
+      }
+      wire(btns);
+      wire(subs);
+      // 最後に開いていたタブへ戻す（同じ画面の再読み込みで毎回データのまとめへ戻らない）。初回・保存なしはまとめ。
       var saved = null;
       try { saved = window.sessionStorage.getItem(TAB_STORE_KEY); } catch (eG) { saved = null; }
       activate(TAB_IDS.indexOf(saved) >= 0 ? saved : 'tab-home');
@@ -4785,6 +4978,8 @@
       try { renderDiagnostics(); } catch (e) { /* 診断パネル失敗は致命的でない（T-219） */ }
       try { renderCare(); } catch (e) { /* 予測パネル失敗は致命的でない（T-437・評価は独立に出す） */ }
       try { renderIntake(); } catch (e) { /* 授乳量の目安の失敗は致命的でない（T-443） */ }
+      try { renderBoard(); } catch (e) { /* ひと目ボードの失敗は致命的でない（T-458） */ }
+      try { loadSleepQuiet_(); } catch (e) { /* ボードの睡眠（届けば描き直す） */ }
       // T-436b: 初回描画のあとに最新を取りに行く（描画は待たせない）
       try { refreshNow('load'); } catch (e) { /* 取込失敗は致命的でない */ }
       // T-442: 手動更新ボタンはホームとミルク・おむつタブの 2 か所（どちらも同じ refreshNow）
@@ -4868,14 +5063,15 @@
       document.documentElement.classList.toggle('standby', KEEP.on);
       if (KEEP.on) {
         requestWakeLock_();
-        try { renderStandby(); } catch (eR) { /* noop */ }
+        try { if (!standbyViewOk_()) activateTab('tab-home'); } catch (eH) { /* noop */ }
+        try { renderBoard(); } catch (eR) { /* noop */ }
         if (Date.now() - STANDBY_SLEEP_AT >= 290000) loadSleepQuiet_();
         if (!KEEP.lastFull) KEEP.lastFull = Date.now();
         if (!KEEP.timer && window.setInterval) {
           KEEP.timer = window.setInterval(function () {
             renderStandClock_();
             if (document.hidden) return;
-            try { renderStandby(); } catch (eT) { /* noop */ }
+            try { renderBoard(); } catch (eT) { /* noop */ }
             standbyIdleCheck_();
             if (Date.now() - STANDBY_SLEEP_AT >= 290000) loadSleepQuiet_();
             if (Date.now() - KEEP.lastFull >= 3600000) { reloadDashboard_(); return; }
@@ -4888,16 +5084,9 @@
       }
       renderStandClock_();
     }
-    // ---- T-458 段 1: タブレットに置いておく画面（PLAN-T458） ----
-    // 描く中身は standbyModel（純粋関数・node で検証）で決め、renderStandby は文字を入れるだけ。
-    // 評価・点数・目安との差・色の良否は持たない（P-07）。見通しは必ず「ごろ」で言い、過ぎても遅れと言わない（T-439 C-1）。
-    /**
-     * @param {Object} t TODAY（今日の帯の payload）
-     * @param {Object} pred PRED（予測の payload）
-     * @param {Object} sleep SLEEP（睡眠の payload・未取得は null）
-     * @param {?number} nowMin 今日 0 時からの分（端末の時計・JST 前提の既存 tbNowMin）
-     * @return {{sleep:Object, feed:Object, totals:string, next:string}}
-     */
+    // ---- T-458: ひと目ボード（いま・今日・最近 7 日・PLAN-T458） ----
+    // 描く中身は純粋関数（standbyModel・boardNext・boardToday・boardRecent）で決め、renderBoard は文字を入れるだけ。
+    // 点数・目安との差・色の良否・矢印は持たない（P-07）。見通しは必ず「ごろ」で言い、過ぎたら出さない（T-439 C-1）。
     function standbyModel(t, pred, sleep, nowMin) {
       t = t || {}; pred = pred || {};
       var out = {};
@@ -4910,8 +5099,10 @@
           s: since != null ? slClock(since) + ' から' + (dur ? '・' + dur : '') : '' };
       } else if (st) {
         // 起きてからの経過は段 2（payload に無い）。記録の上での状態だと言葉で添える（service-designer 6）
+        // 睡眠の「日」は朝に切り替わる＝深夜は前の日のまま。けさの起床は今日の日付のときだけ言う（本番の実機確認で発見）
+        var sameDay = !t.dateKey || !st.date || st.date === t.dateKey;
         out.sleep = { icon: 'sun', k: 'ねむり', v: '起きています',
-          s: (st.wakeToday != null) ? 'けさ ' + slClock(st.wakeToday) + ' に起床（記録では）' : '（記録の上の状態です）' };
+          s: (sameDay && st.wakeToday != null) ? 'けさ ' + slClock(st.wakeToday) + ' に起床（記録では）' : '（記録の上の状態です）' };
       } else {
         out.sleep = { icon: 'moon', k: 'ねむり', v: '—', s: '睡眠の記録を読み込んでいます' };
       }
@@ -4951,46 +5142,365 @@
       bits.push('見通しは推定です');
       return bits.join('　／　');
     }
-    var STANDBY_FRESH = '';   // 最後に取り込みを確かめた時刻（setRefreshUi_ の stamp）
-    // アイコンは語と対で置く（VDR-07）。線の太さはタブのアイコンにそろえる。
+    /** 「つぎ」の 1 枚（ミルク・おしっこの見込みとジーナ式のつぎ）。過ぎた見込みは出さない。 */
+    function boardNext(t, pred, nowMin) {
+      t = t || {}; pred = pred || {};
+      var out = [], off = (pred.enabled === false);
+      function add(label, nf) {
+        if (off || !nf) return;
+        var abs = (typeof nf.absMinutes === 'number') ? nf.absMinutes : nf.minutes;
+        if (nowMin != null && abs != null && nowMin > abs) return;
+        out.push({ k: label, v: careTime(nf.minutes, (nf.absMinutes || 0) >= 1440 ? 1 : 0), s: 'ごろ' });
+      }
+      add('ミルク', pred.nextFeed);
+      add('おしっこ', pred.nextPee);
+      // ジーナ式のつぎも、手元の時計で過ぎたものは出さない（取り直すまで古い予定が残らないように・uiux）
+      var g = null;
+      (t.next || []).some(function (x) {
+        var m = /^(\d{1,2}):(\d{2})$/.exec(String((x && x.time) || ''));
+        if (x && (x.tomorrow || !m || nowMin == null || (+m[1]) * 60 + (+m[2]) >= nowMin)) { g = x; return true; }
+        return false;
+      });
+      if (g) out.push({ k: 'ジーナ式', v: (g.tomorrow ? '明日 ' : '') + g.time, s: g.label });
+      return out;
+    }
+    /** 「今日」の数字（前の夜の睡眠・ミルク・母乳・昼寝・おむつ）。 */
+    function boardToday(t, sleep) {
+      t = t || {};
+      var tiles = [], st = sleep && sleep.today, daily = (sleep && sleep.daily) || [];
+      var lastNight = null;
+      for (var i = daily.length - 1; i >= 0; i--) { if (daily[i] && daily[i].complete !== false && daily[i].nightMin != null) { lastNight = daily[i]; break; } }
+      if (lastNight) {
+        var md = /^\d{4}-(\d{2})-(\d{2})/.exec(String(lastNight.date || ''));
+        tiles.push({ k: (md ? (+md[1]) + '/' + (+md[2]) + ' の夜' : '前の夜') + 'の睡眠', v: slDur(lastNight.nightMin),
+          s: '最長 ' + slDur(lastNight.longestMin) + (lastNight.wakings != null ? '・起きた ' + lastNight.wakings + '回' : '') });
+      } else {
+        tiles.push({ k: '前の夜の睡眠', v: '—', s: '睡眠の記録を読み込んでいます' });
+      }
+      var c = t.counts || {};
+      // 母乳はミルクの枚の補足へ畳む（6 つめの欄を空けない・uiux minor）
+      var ms = [];
+      if (c.mlFeeds) ms.push(c.mlTotal + 'mL' + (c.mlFeeds < (c.milkFeeds || 0) ? '（量は' + c.mlFeeds + '回ぶん）' : ''));
+      if (c.breast) ms.push('母乳 ' + c.breast + '回');
+      tiles.push({ k: 'ミルク', v: (t.ok ? (c.milkFeeds || 0) : '—') + (t.ok ? '回' : ''), s: ms.join('・') });
+      tiles.push({ k: '昼寝', v: (st && st.napSoFar != null) ? slDur(st.napSoFar) : '—', s: (st && st.napCount != null) ? st.napCount + '回' : '' });
+      tiles.push({ k: 'おむつ', v: t.ok ? (c.changes || 0) + '回' : '—', s: t.ok ? 'おしっこ ' + (c.pee || 0) + '・うんち ' + (c.poop || 0) : '' });
+      return tiles;
+    }
+    function bdShiftDate(iso, d) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+      if (!m) return '';
+      return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + d)).toISOString().slice(0, 10);
+    }
+    function bdNum(v) { return typeof v === 'number' && isFinite(v); }
+    function bdMean(a) { var b = a.filter(bdNum); return b.length ? b.reduce(function (x, y) { return x + y; }, 0) / b.length : null; }
+    function bdQuant(a, p) {
+      var b = a.filter(bdNum).sort(function (x, y) { return x - y; });
+      if (b.length < 7) return null;   // ふだんの幅は 1 週間ぶん以上の記録があるときだけ
+      var i = (b.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i);
+      return b[lo] + (b[hi] - b[lo]) * (i - lo);
+    }
+    /**
+     * 最近 7 日のタイル（純粋関数）。窓は睡眠の集計の直近 7 日（summary.recent）にそろえ、無ければ todayKey の前日まで。
+     * 各タイル: 7 日の値・この 7 日の平均・前の 7 日の平均・ふだんの幅（直近 28 日の四分位＝評価の物差しと同じ「その子のふだん」）。
+     */
+    function boardRecent(sleep, series, todayKey, intake) {
+      sleep = sleep || {}; series = series || [];
+      var rec = (sleep.summary || {}).recent || null;
+      var to = (rec && rec.to) || bdShiftDate(todayKey, -1);
+      if (!to) return { from: '', to: '', tiles: [] };
+      var from = bdShiftDate(to, -6), pFrom = bdShiftDate(to, -13), pTo = bdShiftDate(to, -7), bFrom = bdShiftDate(to, -27);
+      var days = [];
+      for (var i = 6; i >= 0; i--) days.push(bdShiftDate(to, -i));
+      var sMap = {}, dMap = {};
+      (sleep.daily || []).forEach(function (r) { if (r && r.date && r.complete !== false) sMap[r.date] = r; });
+      series.forEach(function (r) { if (r && r.date && !r.partialDay && !r.gated) dMap[r.date] = r; });
+      function span(map, a, b, f) {
+        var out = [];
+        Object.keys(map).forEach(function (k) { if (k >= a && k <= b) { var v = f(map[k]); if (bdNum(v)) out.push(v); } });
+        return out;
+      }
+      function tile(key, label, kind, map, f) {
+        var vals = days.map(function (d) { var r = map[d]; var v = r ? f(r) : null; return bdNum(v) ? v : null; });
+        var base = span(map, bFrom, to, f), lo = bdQuant(base, 0.25), hi = bdQuant(base, 0.75);
+        return { key: key, label: label, kind: kind, days: days, vals: vals, cur: bdMean(vals),
+          prev: bdMean(span(map, pFrom, pTo, f)), band: (lo != null && hi != null) ? [lo, hi] : null };
+      }
+      var num = function (v) { return (v === '' || v == null) ? null : Number(v); };
+      var tiles = [
+        tile('total', '1日の睡眠', 'dur', sMap, function (r) { return r.totalMin; }),
+        tile('longest', '夜の最長の連続', 'dur', sMap, function (r) { return r.longestMin; }),
+        tile('nap', '昼寝の合計', 'dur', sMap, function (r) { return r.napMin; })
+      ];
+      // 夜の睡眠の帯: その日の就寝から、就寝＋夜の長さ（nightSpanMin）まで。起床は翌朝の値（sleep.js の日の区切り）
+      var spans = days.map(function (d) {
+        var r = sMap[d];
+        return (r && bdNum(r.bedtime) && bdNum(r.nightSpanMin)) ? [r.bedtime, r.bedtime + r.nightSpanMin] : null;
+      });
+      tiles.push({ key: 'night', label: '就寝〜起床', kind: 'night', days: days, spans: spans,
+        bed: tile('bed', '就寝', 'clock', sMap, function (r) { return r.bedtime; }),
+        wake: tile('wake', '起床', 'clock', sMap, function (r) { var n = sMap[bdShiftDate(r.date, 1)]; return n ? n.wakeTime : null; }) });
+      tiles.push(tile('ml', 'ミルク（1日）', 'ml', dMap, function (r) { return num(r.mlFeedCount) > 0 ? num(r.mlTotal) : null; }));
+      var nf = tile('nightFeed', '夜間授乳', 'count', dMap, function (r) { return num(r.nightFeedCount); });
+      var pv = span(dMap, pFrom, pTo, function (r) { return num(r.nightFeedCount); });
+      nf.prevSum = pv.length ? pv.reduce(function (a, b) { return a + b; }, 0) : null;
+      tiles.push(nf);
+      // 体重（直近の記録 8 回）。増え方は授乳量の目安と同じ規則で、減っている・記録が足りない・大きな変化のときは出さない（T-443 G3 MUST-2）
+      var chart = ((intake && intake.chart) || []).filter(function (r) { return r && bdNum(r.kg) && r.date; });
+      if (chart.length) {
+        var w = (intake && intake.weight) || {};
+        var wHide = (w.state === 'insufficient' || w.state === 'held' || w.state === 'decreasing' || w.drop || !bdNum(w.gainPerWeek));
+        tiles.push({ key: 'weight', label: '体重', kind: 'kg', days: chart.map(function (r) { return r.date; }),
+          vals: chart.map(function (r) { return r.kg; }), cur: chart[chart.length - 1].kg, last: chart[chart.length - 1].date,
+          gain: wHide ? null : Math.round(w.gainPerWeek) });
+      }
+      return { from: from, to: to, tiles: tiles };
+    }
+    function bdFmt(kind, v) {
+      if (!bdNum(v)) return '—';
+      if (kind === 'dur') return slDur(v);
+      if (kind === 'clock') return slClock(v);
+      if (kind === 'ml') return Math.round(v) + 'mL';
+      return (Math.round(v * 10) / 10) + '回';
+    }
+    function bdWd(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+      return m ? '日月火水木金土'.charAt(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()) : '';
+    }
+    /**
+     * 小さなグラフ（SVG）。種類ごとに合う形を選ぶ（PO「グラフが見づらい」）:
+     *   dur・ml＝値の範囲で取った折れ線と点（0 から立てた棒は高さがそろって違いが見えない・uiux D-1）
+     *   count＝0 から立てた棒と数字（0 回に意味がある）
+     *   night＝夜の睡眠の帯（就寝から起床までの縦の帯・18 時〜翌 10 時）
+     *   kg＝体重の記録の回ごとの折れ線
+     * ふだんの幅（直近 28 日の四分位）は地の帯＋上下の破線。色は 1 色（良否で塗り分けない）。
+     */
+    function bdSpark(t) {
+      var W = 140, H = 52, top = 5, base = 47, h = ['<svg class="bd-spark" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">'];
+      var xs = function (i, n) { return n > 1 ? 10 + i * (W - 20) / (n - 1) : W / 2; };
+      function band(sc, lo, hi) {
+        var y1 = sc(hi), y2 = sc(lo);
+        h.push('<rect class="bd-rng" x="0" y="' + Math.min(y1, y2).toFixed(1) + '" width="' + W + '" height="' + Math.max(1, Math.abs(y2 - y1)).toFixed(1) + '"/>');
+        h.push('<line class="bd-rng-edge" x1="0" x2="' + W + '" y1="' + y1.toFixed(1) + '" y2="' + y1.toFixed(1) + '"/>');
+        h.push('<line class="bd-rng-edge" x1="0" x2="' + W + '" y1="' + y2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>');
+      }
+      /** 値の範囲で取った折れ線と点（y0〜y1 の帯の中に描く）。flip=true は上が小さい値（時刻）。 */
+      function line(vals, bnd, y0, y1, flip) {
+        var vs = vals.filter(bdNum).concat(bnd || []);
+        if (!vs.length) return;
+        var mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), pad = Math.max(1, (mx - mn) * 0.15);
+        mn -= pad; mx += pad;
+        var sc = function (v) { var r = (v - mn) / (mx - mn); return flip ? y0 + r * (y1 - y0) : y1 - r * (y1 - y0); };
+        if (bnd) band(sc, bnd[0], bnd[1]);
+        var pts = [];
+        vals.forEach(function (v, i) { if (bdNum(v)) pts.push(xs(i, vals.length).toFixed(1) + ',' + sc(v).toFixed(1)); });
+        if (pts.length > 1) h.push('<polyline class="bd-line" points="' + pts.join(' ') + '"/>');
+        pts.forEach(function (pt) { var xy = pt.split(','); h.push('<circle class="bd-dot" cx="' + xy[0] + '" cy="' + xy[1] + '" r="3"/>'); });
+      }
+      if (t.kind === 'night') {
+        // 上の線＝就寝、下の線＝起床（どちらも上が早い時刻）。それぞれにふだんの幅（uiux: 同じ長さの棒では差が読めない）
+        line(t.bed.vals, t.bed.band, top, 22, true);
+        line(t.wake.vals, t.wake.band, 30, base, true);
+      } else if (t.kind === 'count') {
+        var mxC = Math.max.apply(null, t.vals.filter(bdNum).concat([2]));
+        var scC = function (v) { return base - (v / mxC) * (base - top - 14); };
+        t.vals.forEach(function (v, i) {
+          var x = xs(i, t.vals.length);
+          if (!bdNum(v)) return;
+          var y = scC(v);
+          if (v > 0) h.push('<rect class="bd-bar" x="' + (x - 7).toFixed(1) + '" y="' + y.toFixed(1) + '" width="14" height="' + (base - y).toFixed(1) + '" rx="2"/>');
+          h.push('<text class="bd-num" x="' + x.toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" text-anchor="middle">' + v + '</text>');
+        });
+        h.push('<line class="bd-rng-edge" x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '"/>');
+      } else {
+        line(t.vals, t.band, top, base, false);
+      }
+      h.push('</svg>');
+      // 横軸の字は SVG の外（HTML）に置く＝グラフが縮んでも字は縮まない（uiux: 曜日が実寸 8px だった）
+      var ax;
+      if (t.kind === 'kg') {
+        var f = /^\d{4}-(\d{2})-(\d{2})/.exec(t.days[0] || ''), l = /^\d{4}-(\d{2})-(\d{2})/.exec(t.days[t.days.length - 1] || '');
+        ax = '<span>' + (f ? (+f[1]) + '/' + (+f[2]) : '') + '</span><span>' + (l ? (+l[1]) + '/' + (+l[2]) : '') + '</span>';
+        return h.join('') + '<span class="bd-axrow bd-axrow2" aria-hidden="true">' + ax + '</span>';
+      }
+      ax = t.days.map(function (d) { return '<span>' + bdWd(d) + '</span>'; }).join('');
+      return h.join('') + '<span class="bd-axrow" aria-hidden="true">' + ax + '</span>';
+    }
+    function bdTileHtml(t) {
+      var v, cmp;
+      if (t.kind === 'kg') {
+        var lm = /^\d{4}-(\d{2})-(\d{2})/.exec(String(t.last || ''));
+        v = (Math.round(t.cur * 100) / 100).toFixed(2) + 'kg';
+        cmp = (lm ? (+lm[1]) + '/' + (+lm[2]) + ' の記録' : '') + (t.gain != null ? '<br>1週間あたり ' + escHtml((t.gain > 0 ? '+' : '') + t.gain + 'g') : '');
+      } else if (t.kind === 'night') {
+        v = '就寝 ' + bdFmt('clock', t.bed.cur) + '<br>起床 ' + bdFmt('clock', t.wake.cur);
+        cmp = '前の7日 ' + escHtml(bdFmt('clock', t.bed.prev) + '・' + bdFmt('clock', t.wake.prev));
+        return '<div class="bd-card bd-tile"><span class="bd-k">' + escHtml(t.label) + '</span>'
+          + '<span class="bd-v u-tnum">' + v + '</span>' + bdSpark(t) + '<span class="bd-cmp u-tnum">' + cmp + '</span></div>';
+      } else if (t.kind === 'count') {
+        var sum = t.vals.filter(bdNum).reduce(function (a, b) { return a + b; }, 0), n = t.vals.filter(bdNum).length;
+        v = n ? n + '日で' + sum + '回' : '—';
+        var psum = (t.prevSum != null) ? t.prevSum + '回' : '—';
+        cmp = '前の7日 ' + escHtml(psum);
+      } else {
+        v = bdFmt(t.kind, t.cur);
+        cmp = '前の7日 ' + escHtml(bdFmt(t.kind, t.prev));
+      }
+      return '<div class="bd-card bd-tile"><span class="bd-k">' + escHtml(t.label) + '</span>'
+        + '<span class="bd-v u-tnum">' + escHtml(v).replace(/&lt;br&gt;/g, '<br>') + '</span>' + bdSpark(t)
+        + '<span class="bd-cmp u-tnum">' + cmp + '</span></div>';
+    }
     var SB_ICON = {
       moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
       bottle: '<path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/>'
     };
-    function standbyCard_(box, c, go) {
+    function bdCard_(box, c) {
       if (!box) return;
-      var html = '<span class="sb-k"><svg viewBox="0 0 24 24" aria-hidden="true">' + (SB_ICON[c.icon] || '') + '</svg>' + escHtml(c.k) + '</span>'
-        + '<span class="sb-v u-tnum">' + escHtml(c.v) + '</span>'
-        + (c.s ? '<span class="sb-s u-tnum">' + escHtml(c.s) + '</span>' : '')
-        + (c.sub ? '<span class="sb-sub u-tnum">' + escHtml(c.sub) + '</span>' : '')
-        + '<span class="sb-go">' + escHtml(go) + ' ›</span>';
+      var html = '<span class="bd-k"><svg viewBox="0 0 24 24" aria-hidden="true">' + (SB_ICON[c.icon] || '') + '</svg>' + escHtml(c.k) + '</span>'
+        + '<span class="bd-v u-tnum">' + escHtml(c.v) + '</span>'
+        + (c.s ? '<span class="bd-s u-tnum">' + escHtml(c.s) + '</span>' : '')
+        + (c.sub ? '<span class="bd-s u-tnum">' + escHtml(c.sub) + '</span>' : '');
       if (box.innerHTML !== html) box.innerHTML = html;
     }
-    function renderStandby() {
-      if (!KEEP.on) return;
-      var m = standbyModel(TODAY, PRED, SLEEP, tbNowMin());
-      standbyCard_(el('sbSleep'), m.sleep, '睡眠を見る');
-      standbyCard_(el('sbFeed'), m.feed, 'ミルクを見る');
-      var tl = el('sbTotals'); if (tl) tl.textContent = m.totals;
-      var nx = el('sbNext'); if (nx) nx.textContent = m.next;
-      var c = el('sbClock'); if (c) c.textContent = nowHHMM_();
+    function bdSet_(id, html) { var e = el(id); if (e && e.innerHTML !== html) e.innerHTML = html; }
+    // ---- T-458: ようす（赤ちゃんの表情）。記録と見込みから「今なにが要りそうか」を推しはかる（純粋関数） ----
+    // 段階 0〜3。決めつけず「〜かも」と言う。優先: ねんね中 → ミルク → うんち → おしっこ → ねむい → 甘え／ごきげん。
+    var BABY_MOODS = {
+      sleeping: { msg: 'すやすや ねんね中', img: 'sleeping' },
+      milk: { msg: 'ミルクの時間かも', img: 'milk' },
+      poop: { msg: 'うんち出たかも？', img: 'poop' },
+      pee: { msg: 'おむつ見てほしいかも', img: 'pee' },
+      sleepy: { msg: 'そろそろねむいかも', img: 'sleepy' },
+      cuddle: { msg: 'だっこしてほしいかも', img: 'cuddle' },
+      happy: { msg: 'ごきげん', img: 'happy' },
+      calm: { msg: 'おだやかにすごしています', img: 'happy' }
+    };
+    function babyStatus(t, pred, sleep, nowMin) {
+      t = t || {}; pred = (pred && pred.enabled !== false) ? pred : {};
+      var st = sleep && sleep.today, why = [], lv = { sleepy: 0, milk: 0, diaper: 0, cuddle: 0 };
+      if (st && st.sleeping) {
+        var since = st.sleepingSince;
+        return { key: 'sleeping', levels: { sleepy: 3, milk: 0, diaper: 0, cuddle: 0 },
+          why: since != null ? [slClock(since) + ' から' + (nowMin != null && nowMin - since >= 0 ? '・' + slDur(nowMin - since) : '')] : [] };
+      }
+      var abs = function (x) { return x ? ((typeof x.absMinutes === 'number') ? x.absMinutes : x.minutes) : null; };
+      // ミルク: 前回からの経過を、いつもの間隔（見込みの間隔）と比べる
+      var lf = t.lastFeedMin, nf = pred.nextFeed, iv = nf && bdNum(nf.intervalMin) ? nf.intervalMin : null;
+      if (nowMin != null && bdNum(lf)) {
+        var gone = nowMin - lf, base = iv || ((abs(nf) != null) ? abs(nf) - lf : null);
+        if (base && base > 0) {
+          var r = gone / base;
+          lv.milk = r >= 1 ? 3 : r >= 0.85 ? 2 : r >= 0.6 ? 1 : 0;
+        }
+        why.push('前回のミルクから ' + slDur(gone));
+      }
+      // おむつ: おしっこの見込みの時刻・うんちの見込みの幅
+      var pe = abs(pred.nextPee);
+      var peLv = (nowMin != null && pe != null) ? (nowMin >= pe ? 2 : pe - nowMin <= 15 ? 1 : 0) : 0;
+      var po = pred.nextPoop, poLv = 0;
+      if (po && nowMin != null && bdNum(po.absQ25 != null ? po.absQ25 : po.q25)) {
+        var a = (po.absQ25 != null) ? po.absQ25 : po.q25, b = (po.absQ75 != null) ? po.absQ75 : po.q75;
+        poLv = (nowMin >= a && nowMin <= b) ? 2 : (nowMin > b ? 2 : 0);
+      }
+      lv.diaper = Math.max(peLv, poLv);
+      // ねむい: ジーナ式のつぎが寝る予定で近い・夜の就寝の見込みを過ぎた
+      var g = (t.next || [])[0];
+      if (g && /寝|ねんね|就寝/.test(String(g.label || '')) && /^\d{1,2}:\d{2}$/.test(String(g.time || '')) && nowMin != null && !g.tomorrow) {
+        var gm = (+g.time.split(':')[0]) * 60 + (+g.time.split(':')[1]);
+        lv.sleepy = (nowMin >= gm) ? 3 : (gm - nowMin <= 20 ? 2 : (gm - nowMin <= 45 ? 1 : 0));
+        if (lv.sleepy) why.push('ジーナ式のつぎ ' + g.time + ' ' + g.label);
+      }
+      var bp = sleep && sleep.predict && sleep.predict.bedtime;
+      if (bp && bp.status !== 'actual' && bdNum(bp.min) && nowMin != null && nowMin >= bp.min) lv.sleepy = Math.max(lv.sleepy, 3);
+      var key;
+      if (lv.milk >= 2) key = 'milk';
+      else if (poLv >= 2) key = 'poop';
+      else if (peLv >= 2) key = 'pee';
+      else if (lv.sleepy >= 2) key = 'sleepy';
+      else if (nowMin != null && bdNum(lf) && nowMin - lf <= 45) key = 'happy';
+      // 甘え: はっきりした理由は無いが、小さな要因が 2 つ以上重なる時間（根拠が無いのに言わない・uiux）
+      else if ((lv.milk >= 1 ? 1 : 0) + (lv.diaper >= 1 ? 1 : 0) + (lv.sleepy >= 1 ? 1 : 0) >= 2) { key = 'cuddle'; why.push('小さな「そろそろ」が重なる時間です'); }
+      else key = 'calm';
+      lv.cuddle = (key === 'cuddle') ? 2 : 0;
+      if (poLv >= 2) why.push('うんちの見込みの時間帯です');
+      else if (peLv >= 2) why.push('おしっこの見込みの時刻ごろです');
+      return { key: key, levels: lv, why: why };
+    }
+    var ST_LAST_KEY = '';
+    function renderStatus() {
+      if (!el('tab-status')) return;
+      var now = tbNowMin(), t = TODAY || {};
+      var b = babyStatus(t, PRED, SLEEP, now), mood = BABY_MOODS[b.key] || BABY_MOODS.happy;
+      var fig = el('stFigure'), img = el('stImg');
+      if (fig && img && ST_LAST_KEY !== b.key) {
+        ST_LAST_KEY = b.key;
+        fig.setAttribute('data-mood', b.key);
+        img.src = 'assets/baby/' + mood.img + '.png';
+        img.alt = 'イラストの赤ちゃん: ' + mood.msg;
+      }
+      var msg = el('stMsg'); if (msg && msg.textContent !== mood.msg) msg.textContent = mood.msg;
+      bdSet_('stWhy', escHtml(b.why.join('・')));
+      var rows = [['ねむい', b.levels.sleepy], ['ミルク', b.levels.milk], ['おむつ', b.levels.diaper], ['甘え', b.levels.cuddle]];
+      bdSet_('stMeters', rows.map(function (r) {
+        var dots = '';
+        for (var i = 1; i <= 3; i++) dots += '<i class="' + (i <= r[1] ? 'on' : '') + '"></i>';
+        return '<li><span>' + r[0] + '</span><span class="st-dots" role="img" aria-label="' + r[0] + ' 3 のうち ' + r[1] + '">' + dots + '</span></li>';
+      }).join(''));
+      var m = standbyModel(t, PRED, SLEEP, now), nx = boardNext(t, PRED, now);
+      var facts = [['ねむり', m.sleep.v], ['前回のミルク', m.feed.v + (m.feed.s ? '（' + m.feed.s + '）' : '')]];
+      nx.forEach(function (x) { facts.push(['つぎの' + x.k, x.v + ' ' + x.s]); });
+      bdSet_('stFacts', facts.map(function (f) { return '<li><span>' + escHtml(f[0]) + '</span><b class="u-tnum">' + escHtml(f[1] || '') + '</b></li>'; }).join(''));
+    }
+    var STANDBY_FRESH = '';   // 最後に取り込みを確かめた時刻（setRefreshUi_ の stamp）
+    function renderBoard() {
+      if (!el('board')) return;
+      var now = tbNowMin(), t = TODAY || {};
+      var m = standbyModel(t, PRED, SLEEP, now);
+      bdCard_(el('bdSleep'), m.sleep);
+      bdCard_(el('bdFeed'), { icon: m.feed.icon, k: m.feed.k, v: m.feed.v, s: m.feed.s });   // 「つぎ」は右の枚にまとめる（重複させない）
+      var nx = boardNext(t, PRED, now);
+      bdSet_('bdNext', '<span class="bd-k">つぎ（見込み）</span><ul class="bd-next">' + (nx.length ? nx.map(function (x) {
+        return '<li><span>' + escHtml(x.k) + '</span><b class="u-tnum">' + escHtml(x.v) + '</b><span>' + escHtml(x.s) + '</span></li>';
+      }).join('') : '<li>記録が入ると、つぎの見込みが出ます</li>') + '</ul>');
+      var c = el('bdClock'); if (c) c.textContent = nowHHMM_();
+      var dk = t.dateKey || todayISOLocal(), md = /^\d{4}-(\d{2})-(\d{2})/.exec(dk);
+      var dt = el('bdDate'); if (dt && md) dt.textContent = (+md[1]) + '/' + (+md[2]) + '（' + bdWd(dk) + '）';
+      bdSet_('bdToday', boardToday(t, SLEEP).map(function (x) {
+        return '<div class="bd-card bd-num"><span class="bd-k">' + escHtml(x.k) + '</span><span class="bd-v u-tnum">' + escHtml(x.v) + '</span>'
+          + (x.s ? '<span class="bd-s u-tnum">' + escHtml(x.s) + '</span>' : '') + '</div>';
+      }).join(''));
+      var r = boardRecent(SLEEP, SERIES, dk, INTAKE);
+      var fm = /^\d{4}-(\d{2})-(\d{2})/.exec(r.from), tm = /^\d{4}-(\d{2})-(\d{2})/.exec(r.to);
+      bdSet_('bdRecentHead', '最近 7 日' + (fm && tm ? '<small>' + (+fm[1]) + '/' + (+fm[2]) + '〜' + (+tm[1]) + '/' + (+tm[2]) + '・大きな数字は 7 日の平均、薄い帯と破線はその子のふだんの幅</small>' : ''));
+      bdSet_('bdRecent', r.tiles.length ? r.tiles.map(bdTileHtml).join('') : '<div class="bd-card">記録がそろうと、ここに最近 7 日の様子が出ます</div>');
       // role=status なので、文字が変わったときだけ書き換える（読み上げを繰り返させない・uiux U4-2）
-      var f = el('sbFoot'), ft = standbyFootText(STANDBY_FRESH, ((DIAG || {}).feed || {}).status);
+      var f = el('bdFoot'), ft = standbyFootText(STANDBY_FRESH, ((DIAG || {}).feed || {}).status);
       if (f && f.textContent !== ft) f.textContent = ft;
-      document.documentElement.classList.toggle('sb-night', !!m.night);
-      // 夜は押しても寄り道しない＝読み上げにも「使えないボタン」と伝える（uiux 再確認 minor）
+      try { renderStatus(); } catch (eSt) { /* ようすの失敗は致命的でない */ }
+      var night = KEEP.on && !!m.night;
+      document.documentElement.classList.toggle('sb-night', night);
+      // 夜は押しても寄り道しない＝読み上げにも「使えないボタン」と伝える
       Array.prototype.forEach.call(document.querySelectorAll('[data-sb-goto]'), function (cb) {
-        if (m.night) cb.setAttribute('aria-disabled', 'true'); else cb.removeAttribute('aria-disabled');
+        if (night) cb.setAttribute('aria-disabled', 'true'); else cb.removeAttribute('aria-disabled');
       });
     }
     // 「ふだんの画面へ」・カードを押したら寄り道（sb-peek）。消灯止めは保ち、1 分触らなければ置き画面へ戻る。
     var STANDBY_PEEK_AT = 0;
+    // 置き画面に出すのは「まとめ」か「ようす」。寄り道から戻るときは、置き画面にしていた方へ戻す
+    var STANDBY_VIEW = 'tab-home';
+    function standbyViewOk_() {
+      var cur = (document.querySelector('.tab-panel:not([hidden])') || {}).id;
+      if (cur === 'tab-home' || cur === 'tab-status') { STANDBY_VIEW = cur; return true; }
+      return false;
+    }
     function standbyPeek_(on) {
       STANDBY_PEEK_AT = on ? Date.now() : 0;
+      if (!on && KEEP.on) { try { activateTab(STANDBY_VIEW); } catch (eH) { /* noop */ } }
       document.documentElement.classList.toggle('sb-peek', !!on);
     }
     function standbyIdleCheck_() {
+      // 1 分さわらなければ置き画面へ戻る（ホームのボードを全面に出す）
       if (STANDBY_PEEK_AT && Date.now() - STANDBY_PEEK_AT >= 60000) { standbyPeek_(false); try { window.scrollTo(0, 0); } catch (e) { /* noop */ } }
     }
     /** 睡眠の payload を静かに取り直す（睡眠タブの表示は触らない・失敗したら前の値のまま）。 */
@@ -5000,7 +5510,7 @@
       STANDBY_SLEEP_AT = Date.now();
       google.script.run
         .withSuccessHandler(function (p) {
-          if (p && p.ok === true && !p.empty) { SLEEP = p; try { renderStandby(); } catch (e) { /* noop */ } }
+          if (p && p.ok === true && !p.empty) { SLEEP = p; try { renderBoard(); } catch (e) { /* noop */ } }
         })
         .withFailureHandler(function () { /* 前の値のまま（騒がない） */ })
         .sleep();
@@ -5008,12 +5518,20 @@
     function setupKeepAwake() {
       var b = el('keepAwake'); if (!b) return;
       b.addEventListener('click', function () { setKeepAwake_(!KEEP.on); });
-      var ex = el('sbExit');
-      if (ex) ex.addEventListener('click', function () { standbyPeek_(true); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sb-peek]'), function (ex) {
+        ex.addEventListener('click', function () { standbyPeek_(true); });
+      });
+      // 置き画面の中で「まとめ」と「ようす」を行き来する（どちらも置き画面のまま）
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sb-view]'), function (sv) {
+        sv.addEventListener('click', function () {
+          try { activateTab(sv.getAttribute('data-sb-view')); standbyViewOk_(); renderBoard(); } catch (eV) { /* noop */ }
+        });
+      });
       Array.prototype.forEach.call(document.querySelectorAll('[data-sb-goto]'), function (cb) {
         cb.addEventListener('click', function () {
           if (document.documentElement.classList.contains('sb-night')) return;   // 夜は寄り道しない（uiux U3-3）
-          standbyPeek_(true); try { activateTab(cb.getAttribute('data-sb-goto'), true); } catch (eA) { /* noop */ }
+          if (KEEP.on) standbyPeek_(true);   // 置き画面からは寄り道（1 分で戻る）、ふだんの画面ではタブを開くだけ
+          try { activateTab(cb.getAttribute('data-sb-goto'), true); } catch (eA) { /* noop */ }
         });
       });
       var bk = el('sbBackBtn');
