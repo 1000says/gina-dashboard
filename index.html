@@ -5312,7 +5312,9 @@
       if (c.mlFeeds) ms.push(c.mlTotal + 'mL' + (c.mlFeeds < (c.milkFeeds || 0) ? '（量は' + c.mlFeeds + '回ぶん）' : ''));
       if (c.breast) ms.push('母乳 ' + c.breast + '回');
       tiles.push({ k: 'ミルク', v: (t.ok ? (c.milkFeeds || 0) : '—') + (t.ok ? '回' : ''), s: ms.join('・') });
-      tiles.push({ k: '昼寝', v: (st && st.napSoFar != null) ? slDur(st.napSoFar) : '—', s: (st && st.napCount != null) ? st.napCount + '回' : '' });
+      // 睡眠の「日」は朝に切り替わる＝深夜と早朝は前の日のまま。前の日の昼寝を「今日」と言わない（本番の実データで発見 2026-12-03）
+      if (st && t.dateKey && st.date && st.date !== t.dateKey) st = null;
+      tiles.push({ k: '昼寝', v: (st && st.napSoFar != null) ? slDur(st.napSoFar) : '—', s: (st && st.napCount != null) ? st.napCount + '回' : (sleep ? 'まだ記録がありません' : ''), n: (st && st.napCount) || 0 });
       tiles.push({ k: 'おむつ', v: t.ok ? (c.changes || 0) + '回' : '—', s: t.ok ? 'おしっこ ' + (c.pee || 0) + '・うんち ' + (c.poop || 0) : '' });
       return tiles;
     }
@@ -5676,13 +5678,13 @@
         var ic = x.k === 'ミルク' ? 'bottle' : (x.k === 'おしっこ' ? 'drop' : 'cal');
         return '<li>' + wdImg_(ic, 'wd-pic') + '<span>' + escHtml(x.k) + '</span><b class="u-tnum">' + escHtml(x.v) + '</b><span>' + escHtml(x.s) + '</span></li>';
       }).join('') : '<li>記録が入ると、つぎの見込みが出ます</li>') + '</ul>');
-      var tt = boardToday(t, SLEEP), cn = t.counts || {}, stt = (SLEEP && SLEEP.today) || {};
+      var tt = boardToday(t, SLEEP), cn = t.counts || {};
       var ln = null, dl = (SLEEP && SLEEP.daily) || [];
       for (var li = dl.length - 1; li >= 0; li--) { if (dl[li] && dl[li].complete !== false && dl[li].nightMin != null) { ln = dl[li]; break; } }
       var ring = ln ? wdNightRing(ln.bedtime, ln.nightSpanMin) : '';
-      wdBody_('lastNight', (ring ? '' : wdImg_('moon', 'wd-wm')) + wdVS_(tt[0].v, tt[0].s) + ring);
+      wdBody_('lastNight', (ring ? '' : wdImg_('moon', 'wd-wm')) + wdVS_(tt[0].v, (/^\d/.test(tt[0].k) ? tt[0].k.replace('の睡眠', '') + '・' : '') + tt[0].s) + ring);
       wdBody_('milkToday', wdVS_(tt[1].v, tt[1].s, wdPics_([['bottle', t.ok ? (cn.milkFeeds || 0) : 0]])));
-      wdBody_('napToday', wdVS_(tt[2].v, tt[2].s, wdPics_([['nap', stt.napCount || 0]])));
+      wdBody_('napToday', wdVS_(tt[2].v, tt[2].s, wdPics_([['nap', tt[2].n]])));
       wdBody_('diaperToday', wdVS_(tt[3].v, '', wdPics_([['drop', t.ok ? (cn.pee || 0) : 0], ['poop', t.ok ? (cn.poop || 0) : 0]])
         + (t.ok ? '<span class="wd-s u-tnum">' + wdImg_('drop', 'wd-pic wd-pic-s') + (cn.pee || 0) + '　' + wdImg_('poop', 'wd-pic wd-pic-s') + (cn.poop || 0) + '</span>' : '')));
       var r = boardRecent(SLEEP, SERIES, dk, INTAKE);
