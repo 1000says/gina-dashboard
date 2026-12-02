@@ -4979,7 +4979,8 @@
       try { renderCare(); } catch (e) { /* 予測パネル失敗は致命的でない（T-437・評価は独立に出す） */ }
       try { renderIntake(); } catch (e) { /* 授乳量の目安の失敗は致命的でない（T-443） */ }
       try { renderBoard(); } catch (e) { /* ひと目ボードの失敗は致命的でない（T-458） */ }
-      try { loadSleepQuiet_(); } catch (e) { /* ボードの睡眠（届けば描き直す） */ }
+      // 睡眠は boot が画面本体と同時に取りに行っている。届いていなければ（失敗・古い）ここで取り直す
+      if (!SLEEP && Date.now() - STANDBY_SLEEP_AT >= 30000) { try { loadSleepQuiet_(); } catch (e) { /* noop */ } }
       // T-436b: 初回描画のあとに最新を取りに行く（描画は待たせない）
       try { refreshNow('load'); } catch (e) { /* 取込失敗は致命的でない */ }
       // T-442: 手動更新ボタンはホームとミルク・おむつタブの 2 か所（どちらも同じ refreshNow）
@@ -5104,7 +5105,7 @@
         out.sleep = { icon: 'sun', k: 'ねむり', v: '起きています',
           s: (sameDay && st.wakeToday != null) ? 'けさ ' + slClock(st.wakeToday) + ' に起床（記録では）' : '（記録の上の状態です）' };
       } else {
-        out.sleep = { icon: 'moon', k: 'ねむり', v: '—', s: '睡眠の記録を読み込んでいます' };
+        out.sleep = { icon: 'moon', k: 'ねむり', v: '—', s: '睡眠の記録を読み込んでいます（少しかかります）' };
       }
       // ミルク: 事実（前回）を主役に、見通し（つぎ）は小さく。過ぎた見通しは手元の時計で隠す（T-439 C-1）。
       //   overdue は「次の回へ送った見通し」の旗で時刻は今より後＝旗では隠さない（uiux の確認）。
@@ -5510,7 +5511,7 @@
       STANDBY_SLEEP_AT = Date.now();
       google.script.run
         .withSuccessHandler(function (p) {
-          if (p && p.ok === true && !p.empty) { SLEEP = p; try { renderBoard(); } catch (e) { /* noop */ } }
+          if (p && p.ok === true && !p.empty) { SLEEP = p; if (STARTED) { try { renderBoard(); } catch (e) { /* noop */ } } }
         })
         .withFailureHandler(function () { /* 前の値のまま（騒がない） */ })
         .sleep();
@@ -5576,7 +5577,7 @@
       start: '記録を見るには、登録した Google アカウントでログインします。',
       auto: 'Google アカウントでログインしています…',
       signedout: '別のタブでログアウトしました。続けるには、もう一度ログインします。',
-      loading: '読み込んでいます…',
+      loading: '記録を読み込んでいます…（10 秒ほどかかることがあります）',
       expired: 'ログインの有効期限が切れました。もう一度ログインすると、続きから表示します。',
       denied: 'このアカウントは登録されていません。持ち主に「設定・記録」タブの「ダッシュボードを見てよい Google アカウント」へ追加してもらってください。',
       gis: 'Google のログイン部品を読み込めませんでした。通信を確かめて、ページを読み込み直してください。',
@@ -5662,6 +5663,8 @@
       if (!(window.GINA_CONFIG && GINA_CONFIG.clientId && GINA_CONFIG.apiUrl)) { gateShow('config'); return; }
       GinaGate.initGis(el('gateButton'));
       gateLoading(GATE_TEXT.loading);
+      // 睡眠はいちばん遅い（本番の実測で 10〜18 秒）。画面本体と同時に取りに行く＝本体が出てから取り始めない（T-458・PO「反応が悪い」）
+      try { loadSleepQuiet_(); } catch (eSl) { /* 届かなくても画面は出す */ }
       GinaGate.call('dashboard', []).then(function (p) {
         applyPayload(p);
         el('app').hidden = false;
