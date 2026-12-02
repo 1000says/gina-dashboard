@@ -111,6 +111,15 @@
     return Math.max(0, (c.exp - EXP_MARGIN_SEC - REFRESH_LEAD_SEC - nowSec) * 1000);
   }
 
+  /**
+   * 手元の見た目の確認（localhost）か（純粋関数）。ここは Google に登録していないオリジンなので、ログインを呼ぶと
+   *   「origin_mismatch」の窓が出る。呼ばずに止める（ログインを省いて記録を出すわけではない＝API も呼ばない）。
+   */
+  function isLocalPreview(hostname) {
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+  }
+  function onLocalPreview() { return !!(root.location && isLocalPreview(root.location.hostname)); }
+
   /** POST の本文（純粋関数）。 */
   function buildRequest(token, action, args) {
     return JSON.stringify({ kind: 'gina-api', idToken: token, action: action, args: args || [] });
@@ -275,6 +284,7 @@
 
   /** 使えるトークンを待つ（無ければログインを始める）。 */
   function needToken(reason, skipAsk) {
+    if (onLocalPreview()) return Promise.reject(new Error('local'));   // ログインも API も呼ばない
     var t = loadToken();
     if (t && tokenUsable(t, nowSec())) return Promise.resolve(t);
     clearToken();
@@ -349,6 +359,7 @@
   function initGis(buttonEl) {
     var cfg = root.GINA_CONFIG || {};
     var tries = 0;
+    if (onLocalPreview()) { if (state.ui) state.ui.showError('local'); return; }
     openChannel();
     var t0 = loadToken();
     if (tokenUsable(t0, nowSec())) scheduleRefresh(t0);
@@ -390,7 +401,7 @@
 
   var api = {
     readClaims: readClaims, tokenUsable: tokenUsable, classifyResponse: classifyResponse, buildRequest: buildRequest,
-    shouldAdopt: shouldAdopt, tokenTrusted: tokenTrusted, refreshDelayMs: refreshDelayMs,
+    isLocalPreview: isLocalPreview, shouldAdopt: shouldAdopt, tokenTrusted: tokenTrusted, refreshDelayMs: refreshDelayMs,
     EXP_MARGIN_SEC: EXP_MARGIN_SEC, REFRESH_LEAD_SEC: REFRESH_LEAD_SEC,
     call: call, installRunner: installRunner, initGis: initGis, signOut: signOut,
     currentEmail: function () { var c = readClaims(loadToken()); return (c && c.email) || ''; },
