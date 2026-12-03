@@ -537,6 +537,10 @@
     .dt-chart .bd-spark .bd-dot { stroke-width: 5; }
     .dt-list { list-style: none; margin: 8px 0; padding: 0; }
     .dt-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .ss { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 13px; }
+    .ss th, .ss td { padding: 7px 2px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    .ss th:first-child, .ss td:first-child { text-align: left; }
+    .ss th { font-size: 12px; font-weight: 400; }
     .dt-list li { align-items: center; }
     #wdDetail .dt-list .st-k { min-width: 5.6em; font-variant-numeric: tabular-nums; }
     #wdDetail .dt-list b { min-width: 6.4em; text-align: right; }
@@ -958,10 +962,24 @@
     .gate-band .gb-day { fill: var(--band-day); stroke: var(--band-edge); stroke-width: 1; }
     .gate-band .gb-sun { fill: var(--warn); }
     .gate-band .gb-tick { stroke: var(--band-edge); stroke-width: 1; }
+    /* T-459: 置き画面のログイン待ち＝記録は出さず、時計として置いておける */
+    .gate-clock { margin: 0 0 14px; text-align: center; }
+    .gate-clock b { display: block; font-size: clamp(72px, 17vw, 190px); line-height: 1; font-weight: 800; }
+    .gate-clock span { display: block; font-size: clamp(18px, 2.4vw, 28px); font-weight: 700; margin-top: 6px; }
+    .gate.is-clock .gate-card { max-width: min(960px, 100%); background: transparent; box-shadow: none; text-align: center; }
+    .gate.is-clock .gate-band, .gate.is-clock .gate-hint { display: none; }
+    .gate.is-clock h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .gate.is-clock .gate-clock b { font-size: clamp(72px, min(26vw, 34vh), 320px); }
+    .gate.is-clock .gate-msg { font-size: clamp(15px, 1.5vw, 19px); max-width: 34em; font-weight: 400; }
+    .gate.is-clock .gate-slot { width: fit-content; min-width: 44px; margin: 0 auto; }
+    .gate.is-clock .gate-spinner { left: 50%; margin-left: -17px; }
+    .gate.is-clock .gate-msg-row { justify-content: center; }
+    .gate.is-clock .gate-msg-row .gate-alert { display: none; }
+    html.sb-night .gate.is-clock .gate-clock { color: var(--sub); }   /* まぶしさは時計の字で抑える（ボタンを暗くすると字が読めない） */
     .gate h1 { font-size: 26px; font-weight: 900; margin: 0 0 10px; color: var(--ink); }
     .gate-msg-row { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 20px; }
     .gate-msg { font-size: 15px; line-height: 1.75; color: var(--ink); margin: 0; }
-    .gate.is-error .gate-msg { color: var(--bad); font-weight: 700; }
+    .gate.is-error:not(.is-clock) .gate-msg { color: var(--bad); font-weight: 700; }
     /* 状態のアイコン（VDR-07・2026-10-15 uiux U9-1）: 失敗と期限切れだけ。文言と対で使う */
     .gate-alert { flex: none; width: 20px; height: 20px; margin-top: 3px; display: none; }
     .gate-alert path, .gate-alert circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1060,6 +1078,7 @@
   <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateMsg">
     <div class="gate-card">
       <svg class="gate-band" viewBox="0 0 240 30" aria-hidden="true"><rect x="0.5" y="2.5" width="239" height="18" rx="4" class="gb-night"/><rect x="70" y="2.5" width="120" height="18" class="gb-day"/><circle cx="130" cy="11.5" r="4.5" class="gb-sun"/><path d="M0.5 23v5M70 23v5M190 23v5M239.5 23v5" class="gb-tick"/></svg>
+      <p id="gateClock" class="gate-clock u-tnum" hidden><b id="gateClockTime"></b><span id="gateClockDate"></span></p>
       <h1 id="gateTitle" tabindex="-1">育児ログ評価</h1>
       <div class="gate-msg-row">
         <svg class="gate-alert" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
@@ -1547,6 +1566,11 @@
         <h2 class="sec" style="margin-top:8px">⚙ 設定（生年月日など）</h2>
         <p class="settings-note">値は保存後にマスクされ画面へ再表示されません（「設定済み」のみ表示）。秘匿情報（LINE トークン等）はここでは扱いません。ぴよログのフィード URL はパスワードと同じ扱いで、所有者のみ登録でき、保存後は伏せ字でしか表示されません（<strong>欄を空にして保存すると解除</strong>＝取り込みを停止します。登録は次の取り込み〔最大 30 分後〕から反映されます）。<strong>変更可否は書込ポリシー（所有者のみ／認証者なら誰でも／特定メール）で決まります</strong>（権限がない項目は参照のみ・サーバが真の防御）。</p>
         <div id="settingsList"><!-- JS で描画 --></div>
+      </div>
+      <h2 class="sec">この端末のログイン</h2>
+      <div class="form-card">
+        <p class="settings-note">直近 14 日の回数です。試した＝自動でログインを試した、自動＝そのうち入れた、押した＝ボタンで入った、画面＝ログインの画面が出た。この端末の中だけで数え、どこへも送りません。</p>
+        <div id="signinStats"><!-- JS で描画（renderSigninStats） --></div>
       </div>
       <h2 class="sec">ドキュメント</h2>
       <div class="form-card docs-card">
@@ -5134,6 +5158,18 @@
       try { setupLiveRefresh(); } catch (e) { /* 画面へ戻ったときの取り直し（T-439） */ }
       try { setupBoard(); } catch (e) { /* まとめのカード（並び・くわしい画面）（T-458） */ }
       try { setupKeepAwake(); } catch (e) { /* 画面をつけたまま（T-457） */ }
+      try { renderSigninStats(); } catch (eS) { /* ログインの回数（T-459） */ }
+    }
+
+    /** T-459: この端末のログインの回数（直近 14 日）。良し悪しは言わず、数だけを出す。 */
+    function renderSigninStats() {
+      var box = el('signinStats'); if (!box || !GinaGate.stats) return;
+      var s = GinaGate.stats(), days = Object.keys(s).filter(function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort().reverse();
+      var n = function (v) { v = Number(v); return isFinite(v) && v > 0 ? Math.round(v) : 0; };
+      box.innerHTML = days.length ? '<table class="ss u-tnum"><thead><tr><th scope="col">日付</th><th scope="col">試した</th><th scope="col">自動</th><th scope="col">平均</th><th scope="col">押した</th><th scope="col">画面</th></tr></thead><tbody>' + days.map(function (k) {
+        var d = s[k] || {}, auto = n(d.auto), m = /^\d{4}-(\d{2})-(\d{2})/.exec(k);
+        return '<tr><td>' + (+m[1]) + '/' + (+m[2]) + '</td><td>' + n(d.attempt) + '</td><td>' + auto + '</td><td>' + (auto ? (n(d.ms) / auto / 1000).toFixed(1) + '秒' : '—') + '</td><td>' + n(d.button) + '</td><td>' + n(d.gate) + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p class="settings-note">まだ記録がありません</p>';
     }
 
     // ---- T-457: ダッシュボードの名前（Script Properties の DASHBOARD_TITLE・ログイン後の payload でだけ届く） ----
@@ -5183,6 +5219,46 @@
         try { renderOpsEvents(DIAG || {}); } catch (e2) { /* noop */ }
       }, function () { /* 失敗しても前の表示のまま（騒がない） */ });
     }
+    /**
+     * T-459: 置き画面のままログインが切れたら、記録を残さない。読み込み直すと、変数も画面の要素も待ちの呼び出しも無くなる。
+     * 切れているかは毎回、時計で見る（タイマーが止まっていた端末でも効く）。@return {boolean} 切れているか
+     */
+    var EXPIRED_AT = 0, EXPIRED_SINCE = 0, EXPIRED = false, WIPED = false;
+    /** 書きかけの欄があるか（文字・日付・選択のどれかが、初めの値から変わっている）。 */
+    function hasDraft_() {
+      return Array.prototype.some.call(el('app').querySelectorAll('input, textarea, select'), function (f) {
+        if (f.tagName === 'SELECT') return Array.prototype.some.call(f.options, function (o) { return o.selected !== o.defaultSelected; }) && f.selectedIndex > 0;
+        if (f.type === 'checkbox' || f.type === 'radio') return f.checked !== f.defaultChecked;
+        return f.value !== f.defaultValue;
+      });
+    }
+    /** 置き画面だけを全面に出しているか（寄り道・スマホ幅では、書きかけがあるので読み込み直さない）。 */
+    function standbyFull_() {
+      return KEEP.on && !document.documentElement.classList.contains('sb-peek') && !!window.matchMedia && window.matchMedia('(min-width: 721px)').matches;
+    }
+    /** 記録を、画面の要素からも変数からも消す（通信が切れていて読み込み直せない間も残さない）。 */
+    function wipeRecords_() {
+      WIPED = true;
+      Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) { try { if (d.open) d.close(); } catch (e) { /* noop */ } d.replaceChildren(); });
+      el('app').hidden = true;
+      el('app').replaceChildren();
+      SERIES = []; KPI7 = []; SCORE_TREND = null; CHART = { labels: [] }; NOTIF_LOG = []; PRED = null; INTAKE = null; DIAG = {};
+      TODAY = { ok: false }; TODAY_EVAL = { ok: false, axes: [] }; SLEEP = null; GROWTH = null; PLAN = null; WD_RECENT = {}; DASH_TITLE = '';
+      try { applyDashTitle_(); } catch (e2) { /* noop */ }
+    }
+    function standbyExpired_() {
+      if (!STARTED || !window.GinaGate || !GinaGate.ready) return false;
+      if (!WIPED && GinaGate.ready()) { EXPIRED = false; return false; }
+      if (!WIPED && !standbyFull_()) {   // 寄り道中・スマホ幅: 書きかけを消さない。今までどおり、ログインの画面でおおうだけ
+        if (!EXPIRED) { EXPIRED = true; EXPIRED_SINCE = Date.now(); GinaGate.renew(); }
+        // 寄り道のまま 1 分置かれ、書きかけが無ければ置き画面へ戻す（次の回で記録を消し、時計にする）
+        if (Date.now() - EXPIRED_SINCE >= 60000 && !hasDraft_()) standbyPeek_(false);
+        return true;
+      }
+      if (!WIPED) { wipeRecords_(); gateShow('expired'); startGateStand_(); GinaGate.renew(); }
+      if (Date.now() - EXPIRED_AT >= 60000) { EXPIRED_AT = Date.now(); reloadWhenOnline_(); }
+      return true;
+    }
     function setKeepAwake_(on) {
       KEEP.on = !!on;
       try { window.localStorage.setItem(KEEP_STORE_KEY, KEEP.on ? '1' : '0'); } catch (e) { /* noop */ }
@@ -5200,6 +5276,7 @@
           KEEP.timer = window.setInterval(function () {
             renderStandClock_();
             if (document.hidden) return;
+            if (standbyExpired_()) return;   // ログインが切れた＝記録を消して時計だけにする。背景の呼び出しもしない
             try { renderBoard(); } catch (eT) { /* noop */ }
             standbyIdleCheck_();
             if (Date.now() - STANDBY_SLEEP_AT >= 290000) loadSleepQuiet_();
@@ -5889,14 +5966,18 @@
     }
     /** 睡眠の payload を静かに取り直す（睡眠タブの表示は触らない・失敗したら前の値のまま）。 */
     var STANDBY_SLEEP_AT = 0;
+    var SLEEP_BUSY = false;
     function loadSleepQuiet_() {
       if (!(window.google && google.script && google.script.run)) return;
+      if (SLEEP_BUSY) return;   // ログイン待ちの分が残っているのに、もう 1 本送らない（T-459）
+      SLEEP_BUSY = true;
       STANDBY_SLEEP_AT = Date.now();
       google.script.run
         .withSuccessHandler(function (p) {
+          SLEEP_BUSY = false;
           if (p && p.ok === true && !p.empty) { SLEEP = p; if (STARTED) { try { renderBoard(); } catch (e) { /* noop */ } } }
         })
-        .withFailureHandler(function () { /* 前の値のまま（騒がない） */ })
+        .withFailureHandler(function () { SLEEP_BUSY = false; /* 前の値のまま（騒がない） */ })
         .sleep();
     }
     function setupKeepAwake() {
@@ -5951,6 +6032,8 @@
     // ---- ログインの画面（gate.js が呼ぶ） ----
     var GATE_TEXT = {
       start: '記録を見るには、登録した Google アカウントでログインします。',
+      standWait: '通信が戻ると、自動でログインの画面に戻ります。',
+      stand: '押すとログインして、記録をまた表示します。',
       auto: 'Google アカウントでログインしています…',
       signedout: '別のタブでログアウトしました。続けるには、もう一度ログインします。',
       loading: '記録を読み込んでいます…（10 秒ほどかかることがあります）',
@@ -5969,13 +6052,16 @@
     function gateCancelAuto() { clearTimeout(GATE_AUTO_TIMER); GATE_AUTO_TIMER = null; }
     function authStatus(on) {
       var box = el('authStatus');
+      if (!box) return;   // 記録を消した後（T-459）
       if (!on) { box.textContent = ''; return; }
       if (box.firstChild) return;
       var l = document.createElement('span'); l.className = 'as-long'; l.textContent = 'ログインを更新しています…';
       var sh = document.createElement('span'); sh.className = 'as-short'; sh.setAttribute('aria-hidden', 'true'); sh.textContent = '更新中…';
       box.appendChild(l); box.appendChild(sh);
     }
+    var GATE_KIND = '';
     function gateShow(kind, extra) {
+      GATE_KIND = kind;
       var g = el('gate'), m = el('gateMsg');
       gateCancelAuto();
       authStatus(false);
@@ -5993,12 +6079,55 @@
     }
     /** 読み込み中の表示（ボタンを隠して輪を出す）。 */
     function gateLoading(text) {
+      GATE_KIND = '';
       var g = el('gate');
       gateCancelAuto();
       el('gateMsg').textContent = text;
       g.classList.remove('is-error', 'is-expired');
       g.classList.add('is-loading');
       g.setAttribute('aria-busy', 'true');
+    }
+    /**
+     * T-459: 「画面をつけたまま」の端末がログイン待ちのときは、時計を出し、消灯も止める（記録は 1 つも持たない）。
+     * 夜は置き画面と同じく暗くする。ログインできなければ 10 分おきに、通信を確かめて読み込み直す（部品の読み込み失敗から戻る）。
+     */
+    var GATE_STAND = { timer: null, errorAt: 0 };
+    function keepPref_() { try { return window.localStorage.getItem(KEEP_STORE_KEY) === '1'; } catch (e) { return false; } }
+    function gateStandTick_() {
+      var g = el('gate'), on = !g.hidden && el('app').hidden && keepPref_();
+      g.classList.toggle('is-clock', on);
+      el('gateClock').hidden = !on;
+      if (!on) return;
+      var d = new Date(Date.now() + 9 * 3600000), hh = d.getUTCHours();   // Asia/Tokyo
+      el('gateClockTime').textContent = hh + ':' + ('0' + d.getUTCMinutes()).slice(-2);
+      el('gateClockDate').textContent = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + '日月火水木金土'.charAt(d.getUTCDay()) + '）';
+      document.documentElement.classList.add('standby');
+      document.documentElement.classList.toggle('sb-night', hh >= 19 || hh < 7);
+      if (!KEEP.on) KEEP.on = true;
+      requestWakeLock_();
+      // 置いておく画面では、警告の言い方をしない（P-07）。操作が要る「登録されていない」だけは、そのまま伝える
+      var st = { start: 'stand', expired: 'stand', gis: 'standWait', load: 'standWait' }[GATE_KIND];
+      if (st && el('gateMsg').textContent !== GATE_TEXT[st]) el('gateMsg').textContent = GATE_TEXT[st];
+      if (GATE_KIND !== 'gis' && GATE_KIND !== 'load') GATE_STAND.errorAt = 0;   // 断られたアカウントでは読み込み直さない
+      else if (!GATE_STAND.errorAt) GATE_STAND.errorAt = Date.now();
+      else if (Date.now() - GATE_STAND.errorAt >= 600000) { GATE_STAND.errorAt = Date.now(); reloadWhenOnline_(); }
+    }
+    /** 通信できるときだけ読み込み直す（切れているときに読み込み直すと、ブラウザのエラーの画面で止まる）。 */
+    function reloadWhenOnline_() {
+      var gap = GinaGate.ready() ? 60000 : 600000, last = 0;   // 時計のずれた端末で、読み込み直しを繰り返さない
+      try { last = Number(window.sessionStorage.getItem('gina.reloadAt')) || 0; } catch (e) { last = 0; }
+      if (Date.now() - last < gap) return;
+      var im = new Image();
+      im.onload = function () {
+        try { window.sessionStorage.setItem('gina.reloadAt', String(Date.now())); } catch (e2) { /* noop */ }
+        window.location.reload();
+      };
+      im.src = 'assets/icons/clock.webp?t=' + Date.now();
+    }
+    function startGateStand_() {
+      if (!keepPref_() || GATE_STAND.timer) return;
+      gateStandTick_();
+      GATE_STAND.timer = window.setInterval(gateStandTick_, 10000);
     }
     function gateHide() {
       var g = el('gate');
@@ -6027,20 +6156,24 @@
       // 起動時は、ログインできても記録が届くまで画面へ入れない＝ボタンを隠して「読み込んでいます」に戻す（uiux U3-1）
       hideLogin: function () {
         authStatus(false);
-        if (!el('app').hidden) gateHide(); else gateLoading(GATE_TEXT.loading);
+        if (!el('app').hidden) { gateHide(); return; }
+        gateLoading(GATE_TEXT.loading);
+        // 記録を消した後・起動の読み込みに失敗した後は、続きが無い＝読み込み直して始め直す
+        if (WIPED || BOOT_FAILED) { reloadWhenOnline_(); window.setTimeout(reloadWhenOnline_, 61000); }
       },
       // 登録されていないアカウント＝このタブだけ消す（他のタブの正しいログインまで消さない）
       showDenied: function (email) { GinaGate.signOut(true); gateShow('denied', email); },
       showError: function (kind) { gateShow(kind); }
     });
 
-    var STARTED = false;
+    var STARTED = false, BOOT_FAILED = false;
     function boot() {
       GinaGate.installRunner();
       if (!(window.GINA_CONFIG && GINA_CONFIG.clientId && GINA_CONFIG.apiUrl)) { gateShow('config'); return; }
       GinaGate.initGis(el('gateButton'));
       if (GinaGate.isLocalPreview(window.location.hostname)) return;   // 手元の確認用（ログインを呼ばない）
       gateLoading(GATE_TEXT.loading);
+      startGateStand_();
       // 睡眠はいちばん遅い（本番の実測で 10〜18 秒）。画面本体と同時に取りに行く＝本体が出てから取り始めない（T-458・PO「反応が悪い」）
       try { loadSleepQuiet_(); } catch (eSl) { /* 届かなくても画面は出す */ }
       GinaGate.call('dashboard', []).then(function (p) {
@@ -6050,6 +6183,7 @@
         el('whoami').textContent = GinaGate.currentEmail();
         if (!STARTED) { STARTED = true; startDashboard(); }
       }, function (e) {
+        BOOT_FAILED = true;
         if (e && e.reason === 'denied') return;   // showDenied が案内済み
         gateShow('load');
       });
