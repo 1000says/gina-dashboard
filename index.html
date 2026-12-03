@@ -19,6 +19,12 @@
        データの通信先は GAS だけ＝スクリプトが乗っ取られても、他所へ送る fetch は止まる。 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
   <title>ジーナ式 育児ログ評価</title>
+  <!-- T-460: Android のホーム画面から全画面で開くアプリ。名前に子の呼び名を入れない（pii.md P-01）。
+       記録を端末に残さないため、サービスワーカー（オフラインの保存）は置かない -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/app/apple-180.png">
+  <meta name="theme-color" content="#f5f6f3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -91,7 +97,7 @@
       font-size: 14px; line-height: 1.6;
       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
       font-feature-settings: "palt" 1;
-      padding-bottom: env(safe-area-inset-bottom);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);   /* 全画面のアプリで切り欠きをよける（T-460） */
     }
     .wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px 40px; }
     /* ヘッダは紙ではなく**カード面**に置き、下罫 1px で本文と分ける（グラデーションは使わない）。 */
@@ -375,7 +381,7 @@
     .sub-btn[aria-selected="true"] { border-bottom-color: var(--accent); }
     .sub-btn .tab-lbl { word-break: keep-all; }
     @media (max-width: 720px) {
-      .subtabs { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 0 10px; flex-wrap: wrap; overflow: visible; }
+      .subtabs { position: sticky; top: env(safe-area-inset-top); z-index: 20; background: var(--bg); margin: 0 0 10px; flex-wrap: wrap; overflow: visible; }
       .sub-btn { flex: 1 0 30%; padding: 0 6px; }
     }
     /* ---- T-458: ようす（赤ちゃんのイラストと表情） ---- */
@@ -404,7 +410,7 @@
       html.standby:not(.sb-peek) .st-figure { width: min(100%, 52vh); }
       html.standby:not(.sb-peek) .st-msg { font-size: clamp(36px, 4.4vw, 52px); }
       html.standby:not(.sb-peek) .st-why { font-size: 18px; }
-      html.standby:not(.sb-peek) .st-wrap { min-height: calc(100dvh - 24px); align-items: center; }
+      html.standby:not(.sb-peek) .st-wrap { min-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); align-items: center; }
       html.standby:not(.sb-peek) .st-meters li { font-size: 24px; grid-template-columns: 5em 1fr; }
       html.standby:not(.sb-peek) .st-dots i { width: 30px; height: 30px; }
       html.standby:not(.sb-peek) .st-facts li { font-size: 19px; padding: 4px 0; }
@@ -537,6 +543,9 @@
     .dt-chart .bd-spark .bd-dot { stroke-width: 5; }
     .dt-list { list-style: none; margin: 8px 0; padding: 0; }
     .dt-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .app-row { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; }
+    .app-row img { flex: none; border-radius: 12px; }
+    .app-row p { margin: 0; }
     .ss { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 13px; }
     .ss th, .ss td { padding: 7px 2px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
     .ss th:first-child, .ss td:first-child { text-align: left; }
@@ -578,14 +587,14 @@
       html.standby:not(.sb-peek) #app > .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
       html.standby:not(.sb-peek) .bd-refresh { display: none; }
       html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
-      html.standby:not(.sb-peek) .board { min-height: calc(100dvh - 24px); margin: 0; gap: 8px; }
+      html.standby:not(.sb-peek) .board { min-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
       html.standby:not(.sb-peek) .wd-grid { gap: 8px; }
       html.standby:not(.sb-peek) .bd-exit { display: inline-flex; }
       html.standby.sb-peek .sb-back { display: flex; }
     }
     /* 横置きは 1 画面にちょうど収める: カードの行は残りの高さを分け合う（並べ替え・非表示でも崩れない）。縦置き・狭い幅は、縮めずに下へ続ける（uiux M-4） */
     @media (min-width: 1000px) and (orientation: landscape) and (min-height: 600px) {
-      html.standby:not(.sb-peek) .board { height: calc(100dvh - 24px); margin: 0; gap: 8px; }
+      html.standby:not(.sb-peek) .board { height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
       html.standby:not(.sb-peek) .wd-grid { flex: 1; min-height: 0; align-content: stretch; gap: 8px; }
       html.standby:not(.sb-peek) .board .wd { min-height: 0; }
       html.standby:not(.sb-peek) .wd-tile .bd-spark { flex: 1 1 0; min-height: 36px; height: 0; }
@@ -650,7 +659,7 @@
     html.sb-night .wd-ic-img img, html.sb-night .wd-pic, html.sb-night .wd-wm, html.sb-night .tb-pic, html.sb-night .dt-ic { filter: brightness(.9); }
     html.sb-night .wd-ic-img img[src*="asleep"], html.sb-night .wd-ic-img img[src*="crib"], html.sb-night .we-ic img { filter: brightness(1.2); }
     html.sb-night .wd-ic-img { background: color-mix(in srgb, var(--wc) 42%, transparent); }   /* 藍色の絵（月・ベッド）が夜の地に沈まないように */
-    .sb-back { align-items: center; gap: 14px; position: sticky; top: 0; z-index: 31; height: var(--sb-back-h, 60px); box-sizing: border-box; padding: 8px 4px; background: var(--bg); }
+    .sb-back { align-items: center; gap: 14px; position: sticky; top: env(safe-area-inset-top); z-index: 31; height: var(--sb-back-h, 60px); box-sizing: border-box; padding: 8px 4px; background: var(--bg); }
     /* 寄り道の間はタブバーを帯の下へ（どちらも上に貼り付くので、帯が隠れて戻れなくなる・uiux 再確認 Major） */
     @media (min-width: 721px) { html.standby.sb-peek .tabbar { top: var(--sb-back-h, 60px); } }
     .sb-back .sb-back-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
@@ -768,7 +777,7 @@
 
     /* タブナビ（sticky 上部・モバイルも上部固定・6等分・横スクロール可） */
     .tabbar {
-      position: sticky; top: 0; z-index: 30;
+      position: sticky; top: env(safe-area-inset-top); z-index: 30;
       display: flex; gap: 4px; margin: 6px 0 12px; padding: 6px;
       background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
       box-shadow: var(--sh-sm); overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -953,7 +962,7 @@
        どのタブが選ばれているか分からなくなる（DESIGN-STD ⑨・G3 VDR U7／uiux M-1 の決定）。 */
     /* ログインの画面（データを持たない。一日の帯だけを置く） */
     .gate { position: fixed; inset: 0; z-index: 100; background: var(--bg);
-      display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+      display: flex; align-items: center; justify-content: center; padding: calc(24px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
     .gate[hidden] { display: none; }
     .gate-card { width: 100%; max-width: 420px; background: var(--card); border-radius: var(--r-xl);
       box-shadow: var(--sh-md); padding: 32px 26px 26px; text-align: left; }
@@ -972,6 +981,8 @@
     .gate.is-clock .gate-clock b { font-size: clamp(72px, min(26vw, 34vh), 320px); }
     .gate.is-clock .gate-msg { font-size: clamp(15px, 1.5vw, 19px); max-width: 34em; font-weight: 400; }
     .gate.is-clock .gate-slot { width: fit-content; min-width: 44px; margin: 0 auto; }
+    .gate-retry { min-height: 44px; padding: 0 20px; font: inherit; font-size: 15px; font-weight: 700; }
+    .gate.is-loading .gate-retry { display: none; }
     .gate.is-clock .gate-spinner { left: 50%; margin-left: -17px; }
     .gate.is-clock .gate-msg-row { justify-content: center; }
     .gate.is-clock .gate-msg-row .gate-alert { display: none; }
@@ -1086,6 +1097,7 @@
       </div>
       <div class="gate-slot">
         <div id="gateButton" class="gate-button"></div>
+        <button type="button" id="gateRetry" class="eye-btn gate-retry" hidden>もう一度試す</button>
         <div class="gate-spinner" aria-hidden="true"></div>
       </div>
       <p id="gateHint" class="gate-hint">ログインできるのは、この画面の持ち主が登録したアカウントだけです。</p>
@@ -1566,6 +1578,11 @@
         <h2 class="sec" style="margin-top:8px">⚙ 設定（生年月日など）</h2>
         <p class="settings-note">値は保存後にマスクされ画面へ再表示されません（「設定済み」のみ表示）。秘匿情報（LINE トークン等）はここでは扱いません。ぴよログのフィード URL はパスワードと同じ扱いで、所有者のみ登録でき、保存後は伏せ字でしか表示されません（<strong>欄を空にして保存すると解除</strong>＝取り込みを停止します。登録は次の取り込み〔最大 30 分後〕から反映されます）。<strong>変更可否は書込ポリシー（所有者のみ／認証者なら誰でも／特定メール）で決まります</strong>（権限がない項目は参照のみ・サーバが真の防御）。</p>
         <div id="settingsList"><!-- JS で描画 --></div>
+      </div>
+      <h2 class="sec">アプリとして使う</h2>
+      <div class="form-card">
+        <div class="app-row"><img src="assets/app/icon-192.png" alt="" width="56" height="56"><p class="settings-note" id="appNote" tabindex="-1" aria-live="polite">ホーム画面から、全画面で開けます。</p></div>
+        <button type="button" id="appInstall" class="btn-secondary" hidden>この端末に入れる</button>
       </div>
       <h2 class="sec">この端末のログイン</h2>
       <div class="form-card">
@@ -4054,12 +4071,16 @@
           if (!w) { msg.className = 'form-msg err'; msg.textContent = '新しいタブを開けませんでした（ポップアップを許可してください）。'; return; }
           w.opener = null;
           w.document.open();
-          w.document.write('<!doctype html><meta charset="utf-8"><title>ドキュメント</title><style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>');
+          w.document.write('<!doctype html><meta charset="utf-8"><title>ドキュメント</title><style>html,body{margin:0;height:100%}body{display:flex;flex-direction:column}iframe{border:0;width:100%;flex:1}button{align-self:flex-end;margin:6px;min-height:44px;padding:0 18px;font:inherit}</style>');
           w.document.close();
           var fr = w.document.createElement('iframe');
           fr.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
           fr.setAttribute('title', 'ドキュメント');
           fr.srcdoc = (r && r.html) || '';
+          var cl = w.document.createElement('button');
+          cl.type = 'button'; cl.textContent = '閉じる';
+          cl.addEventListener('click', function () { w.close(); });   // アプリの中では、タブを閉じるボタンが無い
+          w.document.body.appendChild(cl);
           w.document.body.appendChild(fr);
           msg.className = 'form-msg ok'; msg.textContent = '新しいタブで開きました。';
         }, function () {
@@ -5158,9 +5179,69 @@
       try { setupLiveRefresh(); } catch (e) { /* 画面へ戻ったときの取り直し（T-439） */ }
       try { setupBoard(); } catch (e) { /* まとめのカード（並び・くわしい画面）（T-458） */ }
       try { setupKeepAwake(); } catch (e) { /* 画面をつけたまま（T-457） */ }
+      try { syncThemeColor_(); } catch (eT2) { /* noop */ }
+      try { setupAppBack(); } catch (eB) { /* 端末の「戻る」（T-460） */ }
+      try { setupAppInstall(); } catch (eA) { /* アプリとして入れる（T-460） */ }
       try { renderSigninStats(); } catch (eS) { /* ログインの回数（T-459） */ }
     }
 
+    /**
+     * T-460: アプリとして入れる（PWA）。ブラウザが「入れられる」と知らせたときだけボタンを出す。
+     * 知らせは読み込みの直後に 1 回だけ来る＝ログインより先に受け取っておく。
+     */
+    var APP_PROMPT = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); APP_PROMPT = e; renderAppInstall(); });
+    var APP_DONE = false;
+    window.addEventListener('appinstalled', function () { APP_PROMPT = null; APP_DONE = true; renderAppInstall(); });
+    /** 端末の帯の色を、いまの画面の地の色に合わせる（夜に白く光らせない）。 */
+    function syncThemeColor_() {
+      var t = document.querySelector('meta[name="theme-color"]');
+      var c = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      if (t && c && t.getAttribute('content') !== c) t.setAttribute('content', c);
+    }
+    function appMode_() {
+      return !!window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches);
+    }
+    function renderAppInstall() {
+      var b = el('appInstall'), n = el('appNote'); if (!b || !n) return;
+      var inApp = appMode_();
+      b.hidden = inApp || !APP_PROMPT;
+      n.textContent = inApp ? 'アプリとして開いています。'
+        : APP_DONE ? '入れました。ホーム画面の「育児ログ」から開けます。'
+        : (APP_PROMPT ? 'ホーム画面から、全画面で開けます。' : 'ホーム画面から、全画面で開けます。Android の Chrome では、右上の ⋮ から「ホーム画面に追加」を選びます。');
+    }
+    function setupAppInstall() {
+      var b = el('appInstall'); if (!b) return;
+      b.addEventListener('click', function () {
+        var p = APP_PROMPT; if (!p) return;
+        APP_PROMPT = null;   // 1 回しか使えない
+        p.prompt();
+        var after = function () { renderAppInstall(); if (b.hidden) el('appNote').focus(); };   // 押したボタンが消えるのでフォーカスを移す
+        p.userChoice.then(after, after);
+      });
+      renderAppInstall();
+    }
+    /**
+     * T-460: アプリでは、端末の「戻る」でいきなり閉じない。開いている画面 → 寄り道 → ほかのタブ の順に戻り、まとめで押したら閉じる。
+     * 履歴は 1 段だけ積む。人が触る前に積んだ分は Chrome が「戻る」で飛ばすので、触ったときに積む。
+     */
+    function appBack_() {
+      var d = document.querySelector('dialog[open]');
+      if (d) { d.close(); return true; }
+      if (document.documentElement.classList.contains('sb-peek')) { standbyPeek_(false); return true; }
+      var home = el('tab-home');
+      if (home && home.hidden) { activateTab('tab-home'); return true; }
+      return false;
+    }
+    function setupAppBack() {
+      if (!appMode_() || !window.history || !window.history.pushState) return;
+      var armed = false;
+      document.addEventListener('pointerdown', function () { if (!armed) { armed = true; window.history.pushState({ ginaApp: 1 }, ''); } });
+      window.addEventListener('popstate', function () {
+        armed = false;
+        if (!appBack_()) window.history.back();   // まとめで「戻る」＝閉じる
+      });
+    }
     /** T-459: この端末のログインの回数（直近 14 日）。良し悪しは言わず、数だけを出す。 */
     function renderSigninStats() {
       var box = el('signinStats'); if (!box || !GinaGate.stats) return;
@@ -5775,6 +5856,7 @@
       if (f && f.textContent !== ft) f.textContent = ft;
       try { renderStatus(); } catch (eSt) { /* ようすの失敗は致命的でない */ }
       document.documentElement.classList.toggle('sb-night', KEEP.on && !!m.night);
+      syncThemeColor_();
     }
 
     // ---- T-458: カードを押すと開く、くわしい画面 ----
@@ -6039,10 +6121,10 @@
       loading: '記録を読み込んでいます…（10 秒ほどかかることがあります）',
       expired: 'ログインの有効期限が切れました。もう一度ログインすると、続きから表示します。',
       denied: 'このアカウントは登録されていません。持ち主に「設定・記録」タブの「ダッシュボードを見てよい Google アカウント」へ追加してもらってください。',
-      gis: 'Google のログイン部品を読み込めませんでした。通信を確かめて、ページを読み込み直してください。',
+      gis: 'Google のログイン部品を読み込めませんでした。通信を確かめて、もう一度試してください。',
       config: 'ログインの設定がまだです（OAuth クライアント ID が未設定）。持ち主が config.js を設定すると使えます。',
       local: '手元の確認用の画面です。ここではログインしません。記録は本番のページで見られます。',
-      load: '記録を読み込めませんでした。通信を確かめて、ページを読み込み直してください。'
+      load: '記録を読み込めませんでした。通信を確かめて、もう一度試してください。'
     };
     var GATE_PREV_FOCUS = null;   // ログインの画面を閉じたらフォーカスを戻す先（uiux U4-1）
     // 自動ログインの文言は 300ms 遅らせて出す（OI-103 ②・uiux U3-3）。Google がすぐ「出さない」と決めたとき、
@@ -6072,6 +6154,7 @@
       g.classList.toggle('is-expired', kind === 'expired');
       g.removeAttribute('aria-busy');
       el('gateButton').hidden = (kind === 'gis' || kind === 'config' || kind === 'local');
+      el('gateRetry').hidden = !(kind === 'gis' || kind === 'load');   // 全画面のアプリには再読み込みのボタンが無い（T-460）
       g.hidden = false;
       // uiux M-3: モーダルとして振る舞う＝後ろの画面を操作できなくし、見出しへフォーカスを移す
       el('app').inert = true;
@@ -6186,6 +6269,11 @@
         BOOT_FAILED = true;
         if (e && e.reason === 'denied') return;   // showDenied が案内済み
         gateShow('load');
+      });
+      el('gateRetry').addEventListener('click', function () {
+        // 通信が切れたまま読み込み直すと、ブラウザのエラーの画面で止まる
+        if (navigator.onLine === false) { el('gateMsg').textContent = '通信が切れています。戻ってから押してください。'; return; }
+        window.location.reload();
       });
       el('signOut').addEventListener('click', function () {
         GinaGate.signOut();
