@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<path d="M195 337 Q157 364 144 392" fill="none" stroke="#8D78C4" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 337 Q157 364 144 392" fill="none" stroke="#B9A8E2" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M317 337 Q355 364 368 392" fill="none" stroke="#8D78C4" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M317 337 Q355 364 368 392" fill="none" stroke="#B9A8E2" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 306 C178 338 162 392 164 436 C167 480 208 490 256 490 C304 490 345 480 348 436 C350 392 334 338 312 306 Z" fill="#B9A8E2" stroke="#8D78C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 456 Q176 474 142 464" fill="none" stroke="#8D78C4" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 456 Q176 474 142 464" fill="none" stroke="#B9A8E2" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 456 Q336 474 370 464" fill="none" stroke="#8D78C4" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 456 Q336 474 370 464" fill="none" stroke="#B9A8E2" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 379 Q208.21 389.79 219 392 Q208.21 394.21 206 405 Q203.79 394.21 193 392 Q203.79 389.79 206 379 Z" fill="#FFE48A"/>
+<path d="M300 361 Q301.87 370.13 311 372 Q301.87 373.87 300 383 Q298.13 373.87 289 372 Q298.13 370.13 300 361 Z" fill="#FFFFFF"/>
+<path d="M288 400 Q290.04 409.96 300 412 Q290.04 414.04 288 424 Q285.96 414.04 276 412 Q285.96 409.96 288 400 Z" fill="#FFE48A"/>
+<path d="M252 426 Q253.7 434.3 262 436 Q253.7 437.7 252 446 Q250.3 437.7 242 436 Q250.3 434.3 252 426 Z" fill="#FFFFFF"/>
+<path d="M176 454 Q177.7 462.3 186 464 Q177.7 465.7 176 474 Q174.3 465.7 166 464 Q174.3 462.3 176 454 Z" fill="#FFFFFF"/>
+<path d="M338 456 Q339.7 464.3 348 466 Q339.7 467.7 338 476 Q336.3 467.7 328 466 Q336.3 464.3 338 456 Z" fill="#FFE48A"/>
+<path d="M262 362 A24 24 0 1 0 262 406 A19 19 0 1 1 262 362 Z" fill="#FFE48A"/>
+<path d="M204 324 Q256 352 308 324" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

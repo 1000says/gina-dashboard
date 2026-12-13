@@ -9,17 +9,18 @@
   <meta name="referrer" content="no-referrer">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
-  <title>ジーナ式 育児ログ評価</title>
+  <title data-brand="name">コトン</title>
 
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png">
-  <link rel="apple-touch-icon" href="assets/app/apple-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png" data-brand-icon="pwa192">
+  <link rel="apple-touch-icon" href="assets/app/apple-180.png" data-brand-icon="apple180">
   <meta name="theme-color" content="#f5f6f3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
   <script src="config.js"></script>
   <script src="gate.js"></script>
+  <script src="avatar.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
@@ -322,6 +323,27 @@
       .sub-btn { flex: 1 0 30%; padding: 0 6px; }
     }
 
+    .av-stack { position: relative; display: inline-block; aspect-ratio: 1 / 1; }
+    .av-stack > .av-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+    .wd-ic-img .av-stack { width: 28px; height: 28px; }
+    .st-art { display: block; width: 100%; height: 100%; }
+    .av-now { display: flex; justify-content: center; margin: 0 0 12px; }
+    .av-group { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+    .av-group legend { font-size: 13px; font-weight: 700; padding: 0; margin-bottom: 8px; }
+    .av-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .form-card .av-opt { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card-2); cursor: pointer; }
+    .form-card .av-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .av-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .av-opt input { margin: 0; accent-color: var(--accent); flex: none; width: 18px; height: 18px; }
+    .av-opt .wd-pic { width: 44px; height: 44px; }
+    .form-card .av-opt > span:last-child { font-weight: 400; }
+    .we-ic .av-stack { width: 28px; height: 28px; }
+
+    .av-stack.st-img, .av-stack.wd-baby { -webkit-mask-image: none; mask-image: none; }
+
+    .wd-ic-img .av-stack, .we-ic .av-stack, .st-meters .av-stack { overflow: hidden; }
+    .wd-ic-img .av-layer, .we-ic .av-layer, .st-meters .av-layer { transform: scale(1.45); transform-origin: 50% 9%; }
+
     .st-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
     .st-stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .st-figure { position: relative; width: min(100%, 440px); aspect-ratio: 1 / 1; }
@@ -329,6 +351,7 @@
     .st-figure[data-mood="sleeping"] .st-img { animation-duration: 6s; }
     @keyframes st-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.012); } }
     .st-zz { position: absolute; right: 12%; top: 8%; font-size: 34px; font-weight: 800; display: none; }
+    .st-figure:has(.av-stack) .st-zz { right: 2%; top: 0; }
     .st-zz span { display: inline-block; margin-left: 2px; }
     .st-figure[data-mood="sleeping"] .st-zz { display: block; animation: st-zz 3s ease-in-out infinite; }
     @keyframes st-zz { 0% { opacity: 0; transform: translate(0, 8px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -14px); } }
@@ -551,6 +574,7 @@
       .wd-h { gap: 5px; }
       .wd-ic-img { width: 28px; height: 28px; border-radius: 9px; }
       .wd-ic-img img { width: 24px; height: 24px; }
+      .wd-ic-img .av-stack { width: 24px; height: 24px; }
       .board .wd-tile, .board .wd-mid, .board .wd-face { padding-left: 8px; padding-right: 8px; }
     }
 
@@ -1013,7 +1037,7 @@
     <div class="gate-card">
       <svg class="gate-band" viewBox="0 0 240 30" aria-hidden="true"><rect x="0.5" y="2.5" width="239" height="18" rx="4" class="gb-night"/><rect x="70" y="2.5" width="120" height="18" class="gb-day"/><circle cx="130" cy="11.5" r="4.5" class="gb-sun"/><path d="M0.5 23v5M70 23v5M190 23v5M239.5 23v5" class="gb-tick"/></svg>
       <p id="gateClock" class="gate-clock u-tnum" hidden><b id="gateClockTime"></b><span id="gateClockDate"></span></p>
-      <h1 id="gateTitle" tabindex="-1">育児ログ評価</h1>
+      <h1 id="gateTitle" tabindex="-1" data-brand="name">コトン</h1>
       <div class="gate-msg-row">
         <svg class="gate-alert" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
         <p id="gateMsg" class="gate-msg" aria-live="polite">記録を見るには、登録した Google アカウントでログインします。</p>
@@ -1034,7 +1058,7 @@
     </div>
     <header class="page">
       <div class="page-title">
-        <h1 id="pageTitle">育児ログ評価</h1>
+        <h1 id="pageTitle" data-brand="name">コトン</h1>
         <p>今日の記録と、最近のようす</p>
       </div>
 
@@ -1191,7 +1215,7 @@
       <div class="st-wrap">
         <div class="st-stage">
           <div class="st-figure" id="stFigure" data-mood="happy">
-            <img id="stImg" class="st-img" src="assets/baby/happy.webp" alt="" width="512" height="512" decoding="async">
+            <span id="stArt" class="st-art"><img class="st-img" src="assets/baby/happy.webp" alt="" width="512" height="512" decoding="async"></span>
             <span class="st-zz" aria-hidden="true">z<span>z</span><span>z</span></span>
           </div>
           <p class="st-msg" id="stMsg" role="status"></p>
@@ -1479,9 +1503,18 @@
         <p class="settings-note">値は保存後にマスクされ画面へ再表示されません（「設定済み」のみ表示）。秘匿情報（LINE トークン等）はここでは扱いません。ぴよログのフィード URL はパスワードと同じ扱いで、所有者のみ登録でき、保存後は伏せ字でしか表示されません（<strong>欄を空にして保存すると解除</strong>＝取り込みを停止します。登録は次の取り込み〔間隔は「システムの状態」の「ぴよログ連携」に表示〕から反映されます）。<strong>変更可否は書込ポリシー（所有者のみ／認証者なら誰でも／特定メール）で決まります</strong>（権限がない項目は参照のみ・サーバが真の防御）。</p>
         <div id="settingsList"></div>
       </details>
+
+      <h2 class="sec">赤ちゃんの見た目</h2>
+      <div class="form-card" id="avatarCard">
+        <p class="settings-note">「ようす」の赤ちゃんの顔と服を選びます。この端末にだけ保存します。</p>
+        <div class="av-now" id="avNow"></div>
+        <fieldset class="av-group" id="avFaceSet"><legend>顔</legend><div class="av-opts" id="avFaces"></div></fieldset>
+        <fieldset class="av-group" id="avOutfitSet"><legend>服</legend><p class="settings-note" id="avOutfitNote">「いつもの絵」は服を着替えません。服を選ぶと、顔も着替えられる顔に変わります。</p><div class="av-opts" id="avOutfits"></div></fieldset>
+        <p class="form-msg" id="avMsg" role="status" aria-live="polite"></p>
+      </div>
       <h2 class="sec">アプリとして使う</h2>
       <div class="form-card">
-        <div class="app-row"><img src="assets/app/icon-192.png" alt="" width="56" height="56"><p class="settings-note" id="appNote" tabindex="-1" aria-live="polite">ホーム画面から、全画面で開けます。</p></div>
+        <div class="app-row"><img src="assets/app/icon-192.png" data-brand-icon="pwa192" alt="" width="56" height="56"><p class="settings-note" id="appNote" tabindex="-1" aria-live="polite">ホーム画面から、全画面で開けます。</p></div>
         <button type="button" id="appInstall" class="btn-secondary" hidden>この端末に入れる</button>
       </div>
       <h2 class="sec">この端末のログイン</h2>
@@ -2493,11 +2526,6 @@
     var WIZ_NAME_MAX = 20;
     var WIZ = null;
 
-    function wizAppName(name) {
-      var t = String(name == null ? '' : name).replace(/^\s+|\s+$/g, '');
-      return t ? t + 'のきろく' : '';
-    }
-
     function wizNameError(v) {
       var t = String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
       if (!t) return '呼び名を入れてください';
@@ -2556,7 +2584,7 @@
         return;
       }
       var parts = [];
-      parts.push(st.nameSet ? '呼び名: ' + st.nameNow + '（アプリの名前は「' + wizAppName(st.nameNow) + '」）' : '呼び名: まだありません');
+      parts.push(st.nameSet ? '呼び名: ' + st.nameNow : '呼び名: まだありません');
       parts.push('生まれた日: ' + (st.birthSet ? '設定済み' : 'まだありません'));
       sum.textContent = parts.join('　／　');
       var done = !!(st.nameSet && st.birthSet);
@@ -2590,10 +2618,9 @@
       var showBack = (w.step === 1 || w.step === 2), showLater = (w.step <= 2);
       if (w.step === 0) {
         head = '赤ちゃんの呼び名は？';
-        lead = 'アプリの名前になります。ふだん呼んでいる名前で大丈夫です。';
-        body = '<label for="wizInput">呼び名（' + WIZ_NAME_MAX + ' 文字まで・短いほど見出しに収まります）</label>'
-          + '<input id="wizInput" type="text" autocomplete="off" maxlength="' + WIZ_NAME_MAX + '" aria-describedby="wizLead wizPreview" value="' + escHtml(w.name) + '">'
-          + '<p class="wiz-preview" id="wizPreview">' + wizPreviewHtml_(w.name) + '</p>';
+        lead = 'ふだん呼んでいる名前で大丈夫です。設定に記録として残すだけで、アプリの名前には使いません。';
+        body = '<label for="wizInput">呼び名（' + WIZ_NAME_MAX + ' 文字まで）</label>'
+          + '<input id="wizInput" type="text" autocomplete="off" maxlength="' + WIZ_NAME_MAX + '" aria-describedby="wizLead" value="' + escHtml(w.name) + '">';
       } else if (w.step === 1) {
         head = '生まれた日は？';
         lead = '月齢に合わせた見方に使います。保存したあとは画面に表示しません。';
@@ -2605,18 +2632,14 @@
         lead = 'まちがいがなければ「保存する」を押してください。';
         var birthTxt = w.birth ? (w.birth.replace(/^(\d{4})-(\d{2})-(\d{2})$/, function (m, y, mo, da) { return y + ' 年 ' + (+mo) + ' 月 ' + (+da) + ' 日'; }) + '（' + wizAgeText(w.birth, today) + '）')
           : 'いまの設定のまま';
-        var oldName = st.nameSet ? wizAppName(st.nameNow) : st.legacyTitle;
-        var newName = wizAppName(w.name);
         body = '<ul class="wiz-sumlist">'
           + '<li><span>呼び名</span><b>' + escHtml(w.name.replace(/^\s+|\s+$/g, '')) + '</b></li>'
-          + '<li><span>生まれた日</span><b>' + escHtml(birthTxt) + '</b></li>'
-          + '<li><span>アプリの名前</span><b>' + escHtml(newName) + '</b></li></ul>'
-          + ((oldName && oldName !== newName) ? '<p class="wiz-hint">いまの名前「' + escHtml(oldName) + '」から変わります。</p>' : '');
+          + '<li><span>生まれた日</span><b>' + escHtml(birthTxt) + '</b></li></ul>';
         next = w.saving ? '保存しています…' : '保存する';
       } else {
         head = '保存しました';
         var needFeed = !st.feedSet && st.isOwner;
-        lead = needFeed ? 'つぎに、ぴよログとつなぐと、記録がホームに並びます。' : 'アプリの名前は「' + wizAppName(w.name) + '」になりました。';
+        lead = needFeed ? 'つぎに、ぴよログとつなぐと、記録がホームに並びます。' : (w.birth ? '呼び名と生まれた日を保存しました。' : '呼び名を保存しました。');
         body = needFeed ? '<p class="wiz-hint">ぴよログの設定で発行した URL を「くわしい設定」に貼り付けます。</p>' : '';
         next = needFeed ? 'ぴよログとつなぐ' : '閉じる';
         showLater = needFeed;
@@ -2633,12 +2656,7 @@
       el('wizNext').textContent = next;
       el('wizNext').disabled = !!w.saving;
       var inp = el('wizInput');
-      if (inp && w.step === 0) inp.addEventListener('input', function () { var pv = el('wizPreview'); if (pv) pv.innerHTML = wizPreviewHtml_(inp.value); });
       if (inp && w.step === 1) inp.addEventListener('input', function () { var ag = el('wizAge'); if (ag) ag.textContent = wizAgeText(inp.value, todayISOLocal()); });
-    }
-    function wizPreviewHtml_(name) {
-      var n = wizAppName(name);
-      return n ? 'アプリの名前: <b>' + escHtml(n) + '</b>' : 'アプリの名前は呼び名から作ります';
     }
     function wizError_(text) {
       var m = el('wizMsg'); if (!m) return;
@@ -2676,8 +2694,6 @@
             if (!WIZ) return;
             WIZ.saving = false;
             if (res && res.ok) {
-              DASH_TITLE = (typeof res.title === 'string') ? res.title : DASH_TITLE;
-              try { applyDashTitle_(); } catch (eT) {   }
               WIZ.st.nameSet = true; WIZ.st.nameNow = WIZ.name; if (WIZ.birth) WIZ.st.birthSet = true;
               renderWizEntry(WIZ.st);
               WIZ.step = 3; wizRender(); wizFocus_();
@@ -5003,6 +5019,7 @@
       try { watchFonts(); } catch (e) {   }
       try { setupLiveRefresh(); } catch (e) {   }
       try { setupBoard(); } catch (e) {   }
+      try { setupAvatarCard(); } catch (e) {   }
       try { setupKeepAwake(); } catch (e) {   }
       try { syncThemeColor_(); } catch (eT2) {   }
       try { setupAppBack(); } catch (eB) {   }
@@ -5072,11 +5089,16 @@
     }
 
     var DASH_TITLE = '';
-    var DASH_TITLE_DEFAULT = '育児ログ評価';
+    function brandName_() {
+      var b = window.GINA_BRAND;
+      if (b && typeof b.name === 'string' && b.name) return b.name;
+
+      return (typeof document.title === 'string' && document.title) ? document.title : '育児の記録';
+    }
     function applyDashTitle_() {
-      var t = DASH_TITLE || DASH_TITLE_DEFAULT;
+      var t = brandName_();
       var h = el('pageTitle'); if (h) h.textContent = t;
-      document.title = DASH_TITLE ? DASH_TITLE : 'ジーナ式 育児ログ評価';
+      document.title = t;
     }
 
     var KEEP_STORE_KEY = 'gina.keepAwake';
@@ -5465,12 +5487,11 @@
       if (!el('tab-status')) return;
       var now = tbNowMin(), t = TODAY || {};
       var b = babyStatus(t, PRED, SLEEP, now), mood = BABY_MOODS[b.key] || BABY_MOODS.happy;
-      var fig = el('stFigure'), img = el('stImg');
-      if (fig && img && ST_LAST_KEY !== b.key) {
+      var fig = el('stFigure'), art = el('stArt');
+      if (fig && art && ST_LAST_KEY !== b.key) {
         ST_LAST_KEY = b.key;
         fig.setAttribute('data-mood', b.key);
-        img.src = 'assets/baby/' + mood.img + '.webp';
-        img.alt = 'イラストの赤ちゃん: ' + mood.msg;
+        art.innerHTML = GinaAvatar.html(mood.img, 'stage', null, 'イラストの赤ちゃん: ' + mood.msg);
       }
       var msg = el('stMsg'); if (msg && msg.textContent !== mood.msg) msg.textContent = mood.msg;
       bdSet_('stWhy', escHtml(b.why.join('・')));
@@ -5478,12 +5499,78 @@
       bdSet_('stMeters', rows.map(function (r) {
         var dots = '';
         for (var i = 1; i <= 3; i++) dots += '<i class="' + (i <= r[1] ? 'on' : '') + '"></i>';
-        return '<li><span class="st-k">' + (r[2] ? wdImg_(r[2], 'wd-pic') : '<img class="wd-pic" src="assets/baby/cuddle.webp" alt="" width="512" height="512" decoding="async">') + r[0] + '</span><span class="st-dots" role="img" aria-label="' + r[0] + ' 3 のうち ' + r[1] + '">' + dots + '</span></li>';
+        return '<li><span class="st-k">' + (r[2] ? wdImg_(r[2], 'wd-pic') : GinaAvatar.html('cuddle', 'mini')) + r[0] + '</span><span class="st-dots" role="img" aria-label="' + r[0] + ' 3 のうち ' + r[1] + '">' + dots + '</span></li>';
       }).join(''));
       var m = standbyModel(t, PRED, SLEEP, now), nx = boardNext(t, PRED, now);
       var facts = [['ねむり', m.sleep.v, m.sleep.icon === 'sun' ? 'sun' : 'moon'], ['前回のミルク', m.feed.v + (m.feed.s ? '（' + m.feed.s + '）' : ''), 'bottle']];
       nx.forEach(function (x) { facts.push(['つぎの' + x.k, x.v + ' ' + x.s, nextIcon_(x.k)]); });
       bdSet_('stFacts', facts.map(function (f) { return '<li><span class="st-k">' + wdImg_(f[2], 'wd-pic') + escHtml(f[0]) + '</span><b class="u-tnum">' + escHtml(f[1] || '') + '</b></li>'; }).join(''));
+    }
+
+    try { GinaAvatar.wireFallback(document); } catch (eAv) {   }
+
+    var AV_DEV = (function () { try { return window.localStorage.getItem('gina.avatar.dev') === '1'; } catch (e) { return false; } })();
+    try { GinaAvatar.setDev(AV_DEV); } catch (eDv) {   }
+
+    function refreshAvatar_() {
+      ST_LAST_KEY = '';
+      try { renderStatus(); } catch (e) {   }
+      try { renderBoard(); } catch (e2) {   }
+    }
+
+    function avatarCardSync_() {
+      var sel = GinaAvatar.current(), card = el('avatarCard'); if (!card) return;
+      var classic = sel.face === 'classic';
+      Array.prototype.forEach.call(card.querySelectorAll('input[name="avFace"]'), function (r) {
+        r.checked = r.value === sel.face;
+        var sw = r.parentNode.querySelector('.av-sw'); if (sw) sw.innerHTML = GinaAvatar.html('calm', 'mini', { face: r.value, outfit: sel.outfit });
+      });
+      var dress = classic ? (GinaAvatar.firstDressable(AV_DEV) || sel.face) : sel.face;
+      Array.prototype.forEach.call(card.querySelectorAll('input[name="avOutfit"]'), function (r) {
+        r.checked = r.value === (classic ? 'none' : sel.outfit);
+        var sw = r.parentNode.querySelector('.av-sw'); if (sw) sw.innerHTML = GinaAvatar.html('happy', 'mini', { face: dress, outfit: r.value });
+      });
+      var now = el('avNow'); if (now) now.innerHTML = GinaAvatar.html('happy', 'card', sel, 'いまの見た目');
+    }
+    var AV_MSG_TIMER = 0;
+    function setupAvatarCard() {
+      var card = el('avatarCard'); if (!card) return;
+      var sec = card.previousElementSibling;
+      if (!GinaAvatar.ready() && !AV_DEV) { card.hidden = true; if (sec) sec.hidden = true; return; }
+      function opts(boxId, name, list) {
+        el(boxId).innerHTML = GinaAvatar.choices(list, AV_DEV).map(function (e) {
+          return '<label class="av-opt"><input type="radio" name="' + name + '" value="' + escHtml(e.id) + '"><span class="av-sw" aria-hidden="true"></span><span>' + escHtml(e.label) + (e.trial ? '（試作）' : '') + '</span></label>';
+        }).join('');
+      }
+      opts('avFaces', 'avFace', GinaAvatar.CATALOG.faces);
+      opts('avOutfits', 'avOutfit', GinaAvatar.CATALOG.outfits);
+      avatarCardSync_();
+      card.addEventListener('change', function (ev) {
+        var t = ev.target, cur = GinaAvatar.current();
+        if (!t || t.type !== 'radio') return;
+        var next = { face: cur.face, outfit: cur.outfit }, note = '';
+        if (t.name === 'avFace') {
+          next.face = t.value;
+          if (t.value === 'classic') next.outfit = 'none';
+        } else if (t.name === 'avOutfit') {
+          next.outfit = t.value;
+          if (cur.face === 'classic' && t.value !== 'none') {
+            var df = GinaAvatar.firstDressable(AV_DEV);
+            if (df) { next.face = df; note = '服を着せるため、顔を「' + ((GinaAvatar.CATALOG.faces.filter(function (f) { return f.id === df; })[0] || {}).label || df) + '」にしました。'; }
+          }
+        } else return;
+        var ls = null; try { ls = window.localStorage; } catch (eL) {   }
+        var ok = GinaAvatar.save(ls, next);
+        avatarCardSync_();
+        refreshAvatar_();
+        var msg = el('avMsg');
+        if (msg) {
+          msg.className = 'form-msg ' + (ok ? 'ok' : 'err');
+          msg.textContent = note + (ok ? '保存しました（この端末だけ）' : 'この端末には保存できませんでした。このまま開いている間だけ変わります');
+          clearTimeout(AV_MSG_TIMER);
+          if (ok) AV_MSG_TIMER = setTimeout(function () { msg.textContent = ''; }, 5000);
+        }
+      });
     }
 
     var BOARD_STORE_KEY = 'gina.board.v1';
@@ -5521,12 +5608,18 @@
       var grid = el('wdGrid'); if (!grid || !BOARD_CFG) return;
       BOARD_CFG.order.forEach(function (id) { var w = el('wd-' + id); if (w) { grid.appendChild(w); w.hidden = BOARD_CFG.hidden.indexOf(id) >= 0; } });
     }
+
+    function weIcon_(w) {
+      var st = w.querySelector('.wd-ic .av-stack');
+      if (st) return st.outerHTML;
+      return '<img src="' + escHtml((Array.prototype.slice.call(w.querySelectorAll('.wd-ic img')).pop() || w).getAttribute('src') || '') + '" alt="">';
+    }
     function renderWdEdit() {
       var ul = el('wdEditList'); if (!ul || !BOARD_CFG) return;
       ul.innerHTML = BOARD_CFG.order.map(function (id, i) {
         var w = el('wd-' + id); if (!w) return '';
         var off = BOARD_CFG.hidden.indexOf(id) >= 0, name = w.getAttribute('data-name');
-        return '<li class="' + (off ? 'we-off' : '') + '" data-cat="' + escHtml(w.getAttribute('data-cat')) + '"><span class="we-ic wd" data-cat="' + escHtml(w.getAttribute('data-cat')) + '"><img src="' + escHtml((w.querySelector('.wd-ic img') || w).getAttribute('src') || '') + '" alt=""></span>'
+        return '<li class="' + (off ? 'we-off' : '') + '" data-cat="' + escHtml(w.getAttribute('data-cat')) + '"><span class="we-ic wd" data-cat="' + escHtml(w.getAttribute('data-cat')) + '">' + weIcon_(w) + '</span>'
           + '<span class="we-name">' + escHtml(name) + '</span>'
           + '<button type="button" class="eye-btn" data-we-move="-1" data-we-id="' + id + '" aria-label="' + escHtml(name) + ' を前へ"' + (i === 0 ? ' aria-disabled="true"' : '') + '>↑</button>'
           + '<button type="button" class="eye-btn" data-we-move="1" data-we-id="' + id + '" aria-label="' + escHtml(name) + ' を後ろへ"' + (i === BOARD_CFG.order.length - 1 ? ' aria-disabled="true"' : '') + '>↓</button>'
@@ -5595,7 +5688,10 @@
       var m = standbyModel(t, PRED, SLEEP, now);
       var bs = babyStatus(t, PRED, SLEEP, now), mood = BABY_MOODS[bs.key] || BABY_MOODS.happy;
 
-      wdBody_('baby', '<img class="wd-baby" src="assets/baby/' + mood.img + '.webp" alt="イラストの赤ちゃん" width="512" height="512" decoding="async"><span class="wd-s">' + escHtml(mood.msg) + '</span>');
+      wdBody_('baby', GinaAvatar.html(mood.img, 'card') + '<span class="wd-s">' + escHtml(mood.msg) + '</span>');
+
+      var bic = document.querySelector('#wd-baby .wd-ic-img'), bih = GinaAvatar.html('calm', 'icon');
+      if (bic && bic.innerHTML !== bih) bic.innerHTML = bih;
       var dk = t.dateKey || todayISOLocal(), md = /^\d{4}-(\d{2})-(\d{2})/.exec(dk);
       wdBody_('clock', '<span class="wd-v u-tnum">' + escHtml(nowHHMM_()) + '</span>' + (md ? '<span class="wd-s">' + (+md[1]) + '/' + (+md[2]) + '（' + bdWd(dk) + '）</span>' : ''));
 
@@ -5950,7 +6046,7 @@
       TODAY = p.today || { ok: false };
       TODAY_EVAL = p.todayEval || { ok: false, axes: [] };
       TODAY_AT = Date.now();
-      DASH_TITLE = (typeof p.title === 'string') ? p.title : '';
+      DASH_TITLE = '';
       try { applyDashTitle_(); } catch (eT) {   }
     }
 

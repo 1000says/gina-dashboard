@@ -20,6 +20,9 @@
   var CHANNEL_NAME = 'gina.auth';
   var SIGNOUT_KEY = 'gina.signedOutAt';
   var LOCK_NAME = 'gina.signin';
+  var NATIVE_WAIT_MS = 10000;
+  var NATIVE_LOCKED_RETRY_MS = 1500;
+  var NATIVE_LOCKED_MAX = 20;
 
   function b64urlDecode(s) {
     var b64 = s.replace(/-/g, '+').replace(/_/g, '/');
@@ -76,6 +79,22 @@
     return Math.max(0, (c.exp - EXP_MARGIN_SEC - REFRESH_LEAD_SEC - nowSec) * 1000);
   }
 
+  function isNativeShell(r) {
+    var n = r && r.GINA_NATIVE;
+    var h = r && r.webkit && r.webkit.messageHandlers && r.webkit.messageHandlers.ginaNative;
+    return !!(n && n.v === 1 && h && typeof h.postMessage === 'function');
+  }
+
+  function nativeVerdict(token, reason, nowSec, ctx) {
+    if (typeof token === 'string' && token) {
+      var sub = ctx && ctx.sub;
+      if (sub && (readClaims(token) || {}).sub !== sub) return 'button';
+      return (tokenUsable(token, nowSec) && tokenTrusted(token, ctx)) ? 'accept' : 'button';
+    }
+    if (reason === 'locked') return 'wait';
+    return 'button';
+  }
+
   function isLocalPreview(hostname) {
     return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
   }
@@ -105,7 +124,54 @@
 
   var state = { token: null, waiters: [], ui: null, gis: null, channel: null, refreshTimer: null,
     signingIn: false, fallbackTimer: null, promptPending: false, sub: null, rejected: [], refreshedFor: null,
-    lockRelease: null, lastPromptAt: 0, retryTimer: null, buttonShown: false, waiting: {} };
+    lockRelease: null, lastPromptAt: 0, retryTimer: null, buttonShown: false, waiting: {},
+    native: false, nativeAsk: null, nativeWaits: 0 };
+
+  function postNative(msg) {
+    try { return root.webkit.messageHandlers.ginaNative.postMessage(msg); } catch (e) { return null; }
+  }
+
+  function askNative(reason, again) {
+    state.nativeAsk = reason;
+    if (!again) { state.nativeWaits = 0; if (reason !== 'interactive') { markPrompt(); count('attempt'); } }
+    var p = postNative({ t: 'token', reason: reason });
+    if (!p || typeof p.then !== 'function') { state.nativeAsk = null; if (state.signingIn) showButton(); return; }
+    p.then(function (r) {
+      r = (r && typeof r === 'object') ? r : {};
+      nativeToken(typeof r.token === 'string' ? r.token : null, typeof r.reason === 'string' ? r.reason : 'failed');
+    }, function () { nativeToken(null, 'failed'); });
+  }
+
+  function nativeToken(token, reason) {
+    if (!state.native || !state.nativeAsk) return;
+    var asked = state.nativeAsk;
+    var v = nativeVerdict(token, reason, nowSec(), trustCtx());
+    if (v === 'wait' && state.nativeWaits < NATIVE_LOCKED_MAX) {
+
+      state.nativeWaits++;
+      setTimeout(function () { if (state.nativeAsk === asked) askNative(asked, true); }, NATIVE_LOCKED_RETRY_MS);
+      return;
+    }
+    state.nativeAsk = null;
+    if (v === 'accept') {
+      count(asked === 'interactive' ? 'button' : 'auto');
+      acceptToken(token, false);
+      return;
+    }
+    if (typeof token === 'string' && token) rejectToken(token, false);
+    if (state.signingIn) showButton();
+  }
+
+  function renderNativeButton(buttonEl) {
+    if (!buttonEl || !root.document || typeof root.document.createElement !== 'function') return;
+    var b = root.document.createElement('button');
+    b.type = 'button';
+    b.className = 'wiz-primary gate-native-btn';
+    b.textContent = 'Google でログイン';
+    b.addEventListener('click', function () { askNative('interactive'); });
+    while (buttonEl.firstChild) buttonEl.removeChild(buttonEl.firstChild);
+    buttonEl.appendChild(b);
+  }
 
   function storeToken(t) {
     state.token = t;
@@ -173,6 +239,7 @@
   function releaseLock() { if (state.lockRelease) { var r = state.lockRelease; state.lockRelease = null; r(); } }
 
   function openChannel() {
+    if (state.native) return null;
     if (state.channel || typeof root.BroadcastChannel !== 'function') return state.channel;
     try { state.channel = new root.BroadcastChannel(CHANNEL_NAME); } catch (e) { state.channel = null; return null; }
     state.channel.onmessage = function (ev) {
@@ -217,6 +284,7 @@
 
   function promptSilently() {
     if (manualOnly()) { if (state.signingIn) showButton(); return; }
+    if (state.native) { askNative(state.signingIn || 'refresh'); return; }
     if (!state.gis) { state.promptPending = true; return; }
     state.promptPending = false;
 
@@ -251,8 +319,8 @@
     if (state.ui) state.ui.showLogin(state.signingIn, true);
     armRetry();
     clearTimeout(state.fallbackTimer);
-    state.fallbackTimer = setTimeout(function () { if (state.signingIn) showButton(); }, SILENT_WAIT_MS);
-    if (!skipAsk && openChannel()) {
+    state.fallbackTimer = setTimeout(function () { if (state.signingIn) showButton(); }, state.native ? NATIVE_WAIT_MS : SILENT_WAIT_MS);
+    if (!skipAsk && !state.native && openChannel()) {
       post({ t: 'ask' });
       setTimeout(function () { if (state.signingIn) promptSilently(); }, ASK_WAIT_MS);
     } else {
@@ -301,7 +369,7 @@
     if (!doc || doc.visibilityState !== 'visible') return;
     var t = loadToken();
     var ms = refreshDelayMs(t, nowSec());
-    if (state.signingIn) { if (!tooSoon() && !manualOnly()) promptSilently(); return; }
+    if (state.signingIn) { if ((state.native || !tooSoon()) && !manualOnly()) promptSilently(); return; }
     if (ms === 0) {
       if (tokenUsable(t, nowSec())) refreshOnce();
       else beginSignIn('expired');
@@ -392,6 +460,16 @@
     var cfg = root.GINA_CONFIG || {};
     var tries = 0;
     if (onLocalPreview()) { if (state.ui) state.ui.showError('local'); return; }
+    if (isNativeShell(root)) {
+
+      state.native = true;
+      installRunner();
+      renderNativeButton(buttonEl);
+      var tn = loadToken();
+      if (tokenUsable(tn, nowSec())) scheduleRefresh(tn);
+      if (root.document && root.document.addEventListener) root.document.addEventListener('visibilitychange', onVisible);
+      return;
+    }
     openChannel();
     var t0 = loadToken();
     if (tokenUsable(t0, nowSec())) scheduleRefresh(t0);
@@ -419,6 +497,7 @@
     ssSet(SUB_KEY, null);
     state.waiting = {};
     state.refreshedFor = null;
+    state.nativeAsk = null;
     state.signingIn = false;
     state.buttonShown = false;
     clearTimeout(state.fallbackTimer);
@@ -431,13 +510,15 @@
       try { root.localStorage.setItem(SIGNOUT_KEY, String(nowSec())); } catch (e) {   }
       post({ t: 'signout' });
     }
+    if (state.native) { postNative({ t: 'signout' }); return; }
     try { root.google.accounts.id.disableAutoSelect(); } catch (e) {   }
     try { root.navigator.credentials.preventSilentAccess(); } catch (e) {   }
   }
 
   var api = {
     readClaims: readClaims, tokenUsable: tokenUsable, classifyResponse: classifyResponse, buildRequest: buildRequest,
-    isLocalPreview: isLocalPreview, shouldAdopt: shouldAdopt, tokenTrusted: tokenTrusted, refreshDelayMs: refreshDelayMs,
+    isLocalPreview: isLocalPreview, isNativeShell: isNativeShell, nativeVerdict: nativeVerdict,
+    isNative: function () { return state.native; }, shouldAdopt: shouldAdopt, tokenTrusted: tokenTrusted, refreshDelayMs: refreshDelayMs,
     bumpStats: bumpStats, RETRY_MS: RETRY_MS, EXP_MARGIN_SEC: EXP_MARGIN_SEC, REFRESH_LEAD_SEC: REFRESH_LEAD_SEC,
     call: call, ready: ready, renew: function () { if (!ready()) beginSignIn('expired'); }, stats: loadStats, installRunner: installRunner, initGis: initGis, signOut: signOut,
     currentEmail: function () { var c = readClaims(loadToken()); return (c && c.email) || ''; },
