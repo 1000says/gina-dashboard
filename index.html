@@ -9,6 +9,34 @@
   <meta name="referrer" content="no-referrer">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+
+  <script>
+    (function () {
+      var KEY = 'gina.theme.v1', root = document.documentElement;
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function norm(v) { return v === 'light' || v === 'dark' ? v : 'system'; }
+      function pref() { try { return norm(window.localStorage.getItem(KEY)); } catch (e) { return 'system'; } }
+      function resolve(p, sysDark) { return p === 'dark' || (p === 'system' && !!sysDark) ? 'dark' : 'light'; }
+      function apply(fire) {
+        var t = resolve(pref(), mq && mq.matches), changed = root.getAttribute('data-theme') !== t;
+        root.setAttribute('data-theme', t);
+        root.style.colorScheme = t;
+        if (fire && changed) { try { document.dispatchEvent(new CustomEvent('gina:theme', { detail: { theme: t } })); } catch (e) {   } }
+      }
+      window.GinaTheme = {
+        pref: pref, resolve: resolve,
+        set: function (v) {
+          v = norm(v);
+          try { if (v === 'system') window.localStorage.removeItem(KEY); else window.localStorage.setItem(KEY, v); } catch (e) {   }
+          apply(true);
+        },
+        isDark: function () { return root.getAttribute('data-theme') === 'dark'; }
+      };
+      apply(false);
+      if (mq) { var h = function () { apply(true); }; if (mq.addEventListener) mq.addEventListener('change', h); else if (mq.addListener) mq.addListener(h); }
+      window.addEventListener('storage', function (e) { if (e.key === KEY) apply(true); });
+    })();
+  </script>
   <title data-brand="name">コトン</title>
 
   <link rel="manifest" href="manifest.webmanifest">
@@ -44,26 +72,29 @@
 
     .g-opt { --gc: #1d7a4d; } .g-good { --gc: #2e7d32; } .g-ok { --gc: #8a6510; }
     .g-adj { --gc: #a8530a; } .g-rev { --gc: #b3261e; }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #13161f; --card: #1c2029; --card-2: #242833;
-        --ink: #e8e9ff; --sub: #a7abbe; --line: #2c3040;
-        --accent: #b3b7ff; --accent-soft: #252a4a;
+    :root:where([data-theme="dark"]) {
+      --bg: #13161f; --card: #1c2029; --card-2: #242833;
+      --ink: #e8e9ff; --sub: #a7abbe; --line: #2c3040;
+      --accent: #b3b7ff; --accent-soft: #252a4a;
 
-        --badge-warn: #8a6510; --badge-good: #1d7a4d; --badge-bad: #b3261e; --badge-accent: #3b3f8c;
-        --good: #4cae7e; --warn: #d4a843; --bad: #e87f7f;
+      --badge-warn: #8a6510; --badge-good: #1d7a4d; --badge-bad: #b3261e; --badge-accent: #3b3f8c;
+      --good: #4cae7e; --warn: #d4a843; --bad: #e87f7f;
 
-        --band-night: #1f2340; --band-day: #2e3446; --band-edge: #868cb8;
-        --pred: #868cb8;
-        --sh-sm: 0 1px 2px rgba(0,0,0,.34);
-        --sh-md: 0 2px 8px rgba(0,0,0,.46);
-        --grid-line: #262a36; --btn-bg: #3b3f8c;
-      }
-
-      .g-opt { --gc: #4cae7e; } .g-good { --gc: #5bbf6a; } .g-ok { --gc: #d4a843; }
-      .g-adj { --gc: #e08544; } .g-rev { --gc: #e87f7f; }
+      --band-night: #1f2340; --band-day: #2e3446; --band-edge: #868cb8;
+      --pred: #868cb8;
+      --sh-sm: 0 1px 2px rgba(0,0,0,.34);
+      --sh-md: 0 2px 8px rgba(0,0,0,.46);
+      --grid-line: #262a36; --btn-bg: #3b3f8c;
     }
+
+    :where(html[data-theme="dark"]) .g-opt { --gc: #4cae7e; } :where(html[data-theme="dark"]) .g-good { --gc: #5bbf6a; } :where(html[data-theme="dark"]) .g-ok { --gc: #d4a843; }
+    :where(html[data-theme="dark"]) .g-adj { --gc: #e08544; } :where(html[data-theme="dark"]) .g-rev { --gc: #e87f7f; }
     * { box-sizing: border-box; }
+
+    :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    :where([tabindex="-1"]):focus { outline: none; }
+
+    ::placeholder { color: var(--sub); opacity: 1; }
     html, body { margin: 0; padding: 0; }
     body {
       background: var(--bg); color: var(--ink);
@@ -102,7 +133,7 @@
       font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap;
     }
 
-    .summary .note-info { margin-top: 8px; font-size: 11px; color: var(--sub); line-height: 1.6; }
+    .summary .note-info { margin-top: 8px; font-size: 12px; color: var(--sub); line-height: 1.6; }
     .summary .gated-note {
       font-size: 13px; color: var(--warn); font-weight: 600;
       background: var(--card-2); border-radius: var(--r-sm); padding: 10px 12px; margin-top: 4px;
@@ -130,7 +161,7 @@
       box-shadow: var(--sh-sm); padding: 14px 14px 12px; margin: 14px 0 0;
     }
     .band-card .b-title { font-size: 13px; font-weight: 700; margin: 0; }
-    .band-card .b-lead { font-size: 11px; color: var(--sub); margin: 2px 0 10px; }
+    .band-card .b-lead { font-size: 12px; color: var(--sub); margin: 2px 0 10px; }
 
     .band-track { display: flex; height: 84px; border: 1px solid var(--band-edge);
       border-radius: var(--r-sm); overflow: hidden; }
@@ -159,11 +190,11 @@
     .band-day .b-name { color: var(--sub); }
 
     .b-axis { position: relative; height: 14px; margin-top: 3px; }
-    .b-axis span { position: absolute; font-size: 10px; line-height: 1.2; white-space: nowrap;
+    .b-axis span { position: absolute; font-size: 12px; line-height: 1.2; white-space: nowrap;
       transform: translateX(-50%); }
     .b-axis span.at-start { transform: translateX(0); }
     .band-card .b-axis span { color: var(--sub); }
-    .band-card .b-legend { font-size: 11px; color: var(--sub); margin: 6px 0 0; }
+    .band-card .b-legend { font-size: 12px; color: var(--sub); margin: 6px 0 0; }
 
     .b-mini { display: inline-block; width: 26px; height: 13px; border-radius: 2px;
       border: 1px solid var(--band-edge); vertical-align: -2px; margin: 0 5px 0 0; }
@@ -221,15 +252,6 @@
     .next-chip .nc-nw { white-space: nowrap; }
 
     .asof-note { font-size: 12px; margin: 6px 2px 0; color: var(--sub); }
-
-    .sys-details { margin-top: 22px; }
-    .sys-details > summary { cursor: pointer; list-style: none; font-size: 15px; font-weight: 700;
-      padding: 10px 2px; min-height: 44px; }
-    .sys-details > summary::-webkit-details-marker { display: none; }
-    .sys-details > summary::before { content: "\25b8  "; color: var(--sub); }
-    .sys-details[open] > summary::before { content: "\25be  "; }
-    .sys-details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .sys-details .sys-sum { display: block; font-size: 12px; font-weight: 600; margin: 2px 0 0 1.4em; color: var(--sub); }
     .home-go { margin: 10px 0 2px; }
 
     dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(560px, 100vw); max-width: 100vw;
@@ -269,7 +291,7 @@
       box-shadow: var(--sh-sm); padding: 14px 14px 10px;
     }
     .chart-card h3 { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
-    .chart-card .hint { font-size: 11px; color: var(--sub); margin: 0 0 8px; }
+    .chart-card .hint { font-size: 12px; color: var(--sub); margin: 0 0 8px; }
     .chart-box { position: relative; height: 188px; }
     .empty { color: var(--sub); font-size: 13px; padding: 24px 8px; text-align: center; }
 
@@ -278,31 +300,28 @@
       box-shadow: var(--sh-sm); padding: 16px; margin-top: 22px;
     }
     .form-card label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    .form-card textarea {
-      width: 100%; min-height: 96px; resize: vertical; padding: 12px;
-      border: 1px solid var(--line); border-radius: var(--r-sm);
-      background: var(--card-2); color: var(--ink); font: inherit; font-size: 14px;
-    }
-    .form-card textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .form-foot { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
     .form-card button {
       background: var(--btn-bg); color: #fff; border: 0; border-radius: var(--r-sm);
       padding: 10px 20px; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
     }
     .form-card button:disabled { opacity: .55; cursor: default; }
+
+    .form-card .seg button { background: transparent; color: var(--ink); border-radius: 0; padding: 0 6px; }
+    .form-card .seg button[aria-pressed="true"] { background: var(--badge-accent); color: #fff; }
+
+    :where(html[data-theme="dark"]) .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+    :where(html[data-theme="dark"]) .form-card .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+    .seg button[aria-pressed="true"]:focus-visible { outline-color: var(--card); }
+    .form-card .app-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
     .form-msg { font-size: 13px; font-weight: 600; }
     .form-msg.ok { color: var(--good); }
     .form-msg.err { color: var(--bad); }
-    .counter { font-size: 12px; color: var(--sub); margin-left: auto; }
 
     .settings-card {
       background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
-      box-shadow: var(--sh-sm); padding: 2px 16px; margin-top: 18px;
+      box-shadow: var(--sh-sm); padding: 16px; margin-top: 22px;
     }
-    .settings-card > summary { cursor: pointer; font-size: 14px; font-weight: 700; padding: 14px 0; list-style: none; }
-    .settings-card > summary::-webkit-details-marker { display: none; }
-    .settings-card > summary::before { content: "\25b8  "; color: var(--sub); }
-    .settings-card[open] > summary::before { content: "\25be  "; }
     .settings-note { font-size: 12px; color: var(--sub); margin: 0 0 10px; }
 
     .care-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -378,9 +397,7 @@
     }
 
     .board, dialog.drawer { --c-sleep: #3b3f8c; --c-milk: #a8530a; --c-diaper: #0f6b78; --c-weight: #1d7a4d; --c-temp: #8c4a46; --c-plan: #7a3b8c; --c-baby: #b03a6a; --c-time: #4a5568; }
-    @media (prefers-color-scheme: dark) {
-      .board, dialog.drawer { --c-sleep: #b3b7ff; --c-milk: #e8a868; --c-diaper: #5cc4d0; --c-weight: #4cae7e; --c-temp: #e3a9a4; --c-plan: #cfa6ea; --c-baby: #f29bb9; --c-time: #a7abbe; }
-    }
+    :where(html[data-theme="dark"]) .board, :where(html[data-theme="dark"]) dialog.drawer { --c-sleep: #b3b7ff; --c-milk: #e8a868; --c-diaper: #5cc4d0; --c-weight: #4cae7e; --c-temp: #e3a9a4; --c-plan: #cfa6ea; --c-baby: #f29bb9; --c-time: #a7abbe; }
     html.standby.sb-night:not(.sb-peek) .board, html.standby.sb-night:not(.sb-peek) dialog.drawer { --c-sleep: #b3b7ff; --c-milk: #e8a868; --c-diaper: #5cc4d0; --c-weight: #4cae7e; --c-temp: #e3a9a4; --c-plan: #cfa6ea; --c-baby: #f29bb9; --c-time: #a7abbe; }
     .wd[data-cat="sleep"] { --wc: var(--c-sleep); } .wd[data-cat="milk"] { --wc: var(--c-milk); }
     .wd[data-cat="diaper"] { --wc: var(--c-diaper); } .wd[data-cat="weight"] { --wc: var(--c-weight); } .wd[data-cat="temp"] { --wc: var(--c-temp); }
@@ -411,10 +428,10 @@
     .wd-ic-img img { width: 28px; height: 28px; display: block; object-fit: contain; }
     .wd-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--card); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .wd-t { flex: 1 1 auto; font-size: 13px; font-weight: 700; line-height: 1.25; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
-    .wd-tag { display: table; white-space: nowrap; margin: 1px 0 0; font-size: 11px; font-weight: 700; border: 1px solid var(--wc); border-radius: 999px; padding: 0 6px; line-height: 1.5; vertical-align: 1px; }
+    .wd-tag { display: table; white-space: nowrap; margin: 1px 0 0; font-size: 12px; font-weight: 700; border: 1px solid var(--wc); border-radius: 999px; padding: 0 6px; line-height: 1.5; vertical-align: 1px; }
 
     .wd-more { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 1px; border: 1.5px solid var(--wc); border-radius: 999px;
-      padding: 1px 3px 1px 8px; font-size: 11px; font-weight: 700; line-height: 1.4; background: var(--card); }
+      padding: 1px 3px 1px 8px; font-size: 12px; font-weight: 700; line-height: 1.4; background: var(--card); }
     .wd-tile .wd-more, .wd-mid .wd-more, .wd-face .wd-more { padding: 1px 2px; }
     .wd-tile .wd-more-t, .wd-mid .wd-more-t, .wd-face .wd-more-t { display: none; }
     .wd-go { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--wc); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -462,7 +479,7 @@
     .wd-next b { font-size: 20px; }
     .wd-band .band-card { margin: 0; padding: 0; background: transparent; box-shadow: none; border: 0; }
     .wd-band .b-lead, .wd-band .b-title { display: none; }
-    .wd-band .b-legend { font-size: 11px; margin-top: 4px; }
+    .wd-band .b-legend { font-size: 12px; margin-top: 4px; }
 
     .bd-spark { display: block; width: 100%; height: 56px; overflow: visible; margin: 4px 0 0; }
     .bd-spark .bd-bar { fill: var(--wc, var(--accent)); }
@@ -504,12 +521,9 @@
     .dt-list { list-style: none; margin: 8px 0; padding: 0; }
     .dt-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
     .app-row { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; }
+    .app-row[hidden] { display: none; }
     .app-row img { flex: none; border-radius: 12px; }
     .app-row p { margin: 0; }
-    .ss { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 13px; }
-    .ss th, .ss td { padding: 7px 2px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-    .ss th:first-child, .ss td:first-child { text-align: left; }
-    .ss th { font-size: 12px; font-weight: 400; }
     .dt-list li { align-items: center; }
     #wdDetail .dt-list .st-k { min-width: 5.6em; font-variant-numeric: tabular-nums; }
     #wdDetail .dt-list b { min-width: 6.4em; text-align: right; }
@@ -529,7 +543,7 @@
     .we-list .eye-btn { min-width: 44px; min-height: 44px; font: inherit; font-size: 16px; font-weight: 700; }
     .we-list label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
     .we-list input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
-    .we-off .we-name { text-decoration: line-through; opacity: .6; }
+    .we-off .we-name { text-decoration: line-through; color: var(--sub); }
     @media (max-width: 999px) { .board .wd { flex-basis: calc(var(--wb) * 2%); } }
     @media (max-width: 720px) {
       .board .wd { flex: 1 1 calc(50% - 6px); }
@@ -546,6 +560,7 @@
       html.standby:not(.sb-peek) #app > .subtabs, html.standby:not(.sb-peek) #app > footer.page,
       html.standby:not(.sb-peek) #app > .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
       html.standby:not(.sb-peek) .bd-refresh { display: none; }
+      html.standby:not(.sb-peek) #app:has(#tab-home:not([hidden])) .feed-notice { display: none; }
       html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
       html.standby:not(.sb-peek) .board { min-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
       html.standby:not(.sb-peek) .wd-grid { gap: 8px; }
@@ -627,9 +642,7 @@
 
     .keep-btn[aria-pressed="true"] { background: var(--badge-accent); color: #fff; border-color: var(--badge-accent); }
     .keep-btn[aria-pressed="true"] .kb-ray { display: inline; }
-    @media (prefers-color-scheme: dark) {
-      .keep-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-    }
+    :where(html[data-theme="dark"]) .keep-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
     .keep-note:empty { display: none; }
 
     header.page .stand-clock { margin: 0 auto 0 0; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: .02em; color: var(--ink); }
@@ -653,14 +666,14 @@
     .intake-chart .ic-line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
     .intake-chart .ic-dot { fill: var(--accent); }
     .intake-chart .ic-axis { stroke: var(--grid-line); stroke-width: 1; }
-    .intake-chart .ic-lab { fill: var(--sub); font-size: 11px; }
+    .intake-chart .ic-lab { fill: var(--sub); font-size: 12px; }
 
     .intake-state { margin: 0 0 10px; padding: 10px 12px; background: var(--card-2); color: var(--ink);
       border-radius: var(--r-md); font-size: 13px; line-height: 1.6; }
 
     #homeRefresh[aria-disabled="true"], #careRefresh[aria-disabled="true"] { opacity: .55; cursor: default; }
     #homeRefresh, #careRefresh { min-width: 6.5em; }
-    .care-fresh { font-size: 11px; color: var(--sub); }
+    .care-fresh { font-size: 12px; color: var(--sub); }
 
     .plan-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
       box-shadow: var(--sh-sm); padding: 6px 14px 12px; margin-bottom: 14px; }
@@ -675,9 +688,9 @@
     .plan-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 0 2px; }
     .plan-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 4px; }
     .plan-form input { min-height: 44px; padding: 0 10px; border: 1px solid var(--sub); border-radius: var(--r-sm);
-      background: var(--card-2); color: var(--ink); font: inherit; font-size: 14px; }
+      background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px; }
     .plan-form select { min-height: 44px; padding: 0 8px; border: 1px solid var(--sub); border-radius: var(--r-sm);
-      background: var(--card-2); color: var(--ink); font: inherit; font-size: 14px; }
+      background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px; }
     .plan-form .plan-text { flex: 1 1 160px; min-width: 0; }
 
     .plan-form input::placeholder { color: var(--sub); opacity: 1; }
@@ -685,7 +698,7 @@
     .plan-form input:focus-visible, .plan-form select:focus-visible, .plan-add:focus-visible, .plan-card summary:focus-visible {
       outline: 2px solid var(--accent); outline-offset: 1px; }
     .plan-field { display: flex; flex-direction: column; gap: 2px; }
-    .plan-card .plan-label { font-size: 11px; font-weight: 700; color: var(--sub); }
+    .plan-card .plan-label { font-size: 12px; font-weight: 700; color: var(--sub); }
 
     .plan-form .plan-add { margin-left: auto; }
 
@@ -710,14 +723,14 @@
     .setting-row select { min-height: 44px; }
     .setting-row input {
       flex: 1 1 150px; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--r-sm);
-      background: var(--card-2); color: var(--ink); font: inherit; font-size: 14px;
+      background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px;
     }
     .setting-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .setting-row button {
+    .setting-row button:not(.eye-btn) {
       background: var(--btn-bg); color: #fff; border: 0; border-radius: var(--r-sm);
       padding: 9px 18px; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
     }
-    .setting-row button:disabled { opacity: .55; cursor: default; }
+    .setting-row button:not(.eye-btn):disabled { opacity: .55; cursor: default; }
     .setting-msg { font-size: 12px; font-weight: 600; width: 100%; }
 
     .wiz-primary { background: var(--btn-bg); color: #fff; border: 0; border-radius: var(--r-sm);
@@ -726,7 +739,6 @@
     .wiz-primary:focus-visible, .wiz-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .wiz-link { background: transparent; border: 0; color: var(--accent); font: inherit; font-size: 14px; font-weight: 700;
       text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 8px; }
-    .adv-settings > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
     dialog.wiz { width: min(460px, calc(100vw - 24px)); max-width: calc(100vw - 24px); padding: 0; border: 1px solid var(--line);
       border-radius: 16px; background: var(--card); color: var(--ink); }
     dialog.wiz::backdrop { background: rgba(0, 0, 0, .45); }
@@ -752,7 +764,7 @@
     .wiz-actions .wiz-primary { margin-left: auto; }
     .setting-msg.ok { color: var(--good); }
     .setting-msg.err { color: var(--bad); }
-    footer.page { margin-top: 26px; font-size: 11px; color: var(--sub); }
+    footer.page { margin-top: 26px; font-size: 12px; color: var(--sub); }
 
     footer.page .foot-note { margin: 0 auto 6px; max-width: 42em; font-size: 12.5px; line-height: 1.7; text-align: left; }
     footer.page .foot-meta { margin: 0; text-align: center; }
@@ -767,7 +779,7 @@
       flex: 1 1 0; min-width: 60px; white-space: nowrap;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       padding: 7px 4px; border: 0; border-radius: var(--r-sm);
-      background: transparent; color: var(--sub); font: inherit; font-size: 11px; font-weight: 700;
+      background: transparent; color: var(--sub); font: inherit; font-size: 12px; font-weight: 700;
       cursor: pointer; min-height: 48px; transition: background .18s, color .18s;
     }
 
@@ -780,11 +792,9 @@
       box-shadow: inset 0 -3px 0 rgba(255,255,255,.55); }
     .tab-btn[aria-selected="true"] svg { stroke: #fff; }
 
-    @media (prefers-color-scheme: dark) {
-      .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--bg);
-        box-shadow: inset 0 -3px 0 rgba(0,0,0,.45); }
-      .tab-btn[aria-selected="true"] svg { stroke: var(--bg); }
-    }
+    :where(html[data-theme="dark"]) .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--bg);
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,.45); }
+    :where(html[data-theme="dark"]) .tab-btn[aria-selected="true"] svg { stroke: var(--bg); }
     .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .tab-panel { animation: tabfade .25s ease; }
     .tab-panel[hidden] { display: none; }
@@ -795,25 +805,10 @@
       background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
       box-shadow: var(--sh-sm); padding: 12px 14px;
     }
-    .kpi-card .k-label { font-size: 11px; color: var(--sub); font-weight: 600; }
+    .kpi-card .k-label { font-size: 12px; color: var(--sub); font-weight: 600; }
     .kpi-card .k-value { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; }
-    .kpi-card .k-sub { font-size: 11px; color: var(--sub); margin-top: 1px; }
+    .kpi-card .k-sub { font-size: 12px; color: var(--sub); margin-top: 1px; }
 
-    .ops-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
-                 box-shadow: var(--sh-sm); overflow: hidden; }
-    .ops-list { list-style: none; margin: 0; padding: 0; }
-    .ops-item { display: flex; gap: 10px; align-items: baseline; padding: 9px 14px;
-                border-bottom: 1px solid var(--line); font-size: 13px; }
-    .ops-item:last-child { border-bottom: none; }
-    .ops-when { color: var(--sub); font-size: 11px; flex: 0 0 auto; }
-
-    .ops-text { color: var(--ink); overflow-wrap: anywhere; }
-    .ops-more { color: var(--sub); font-size: 12px; padding: 8px 14px; border-top: 1px solid var(--line); }
-
-    @media (max-width: 480px) {
-      .ops-item { flex-direction: column; gap: 2px; padding: 12px 14px; }
-      .ops-when { font-size: 12px; }
-    }
     .diag-card { border-left: 3px solid var(--line); }
     .diag-card.st-ok { border-left-color: var(--good); }
     .diag-card.st-ok .k-value { color: var(--good); }
@@ -823,31 +818,12 @@
     .diag-card.st-unknown { border-left-color: var(--sub); border-left-style: dotted; }
     .diag-card.st-unknown .k-value { color: var(--sub); }
 
-    .msglog { display: grid; gap: 10px; }
-    .log-card {
-      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gc, var(--accent));
-      border-radius: var(--r-md); box-shadow: var(--sh-sm); padding: 12px 14px;
-    }
-    .log-card .l-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .log-card .l-date { font-size: 13px; font-weight: 700; }
-    .log-card .l-score { font-size: 13px; font-weight: 800; color: var(--gc); }
-    .log-card .l-badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 700; color: #fff; }
-    .log-card .l-summary { font-size: 13px; color: var(--ink); margin-top: 6px; white-space: pre-wrap; }
-    .log-card .l-meta { font-size: 11px; color: var(--sub); margin-top: 6px; }
-
-    .log-card .l-who { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
-    .log-card.acc-denied { --gc: var(--bad); }
-    .log-card .l-badge.acc-denied-badge { background: var(--badge-bad); }
-    #accessLog .chart-group { margin-top: 14px; }
-    #accessLog .l-head > span { max-width: 100%; overflow-wrap: anywhere; min-width: 0; }
-    #accessLog details > summary { cursor: pointer; font-size: 13px; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
-
     @media (max-width: 480px) {
       .wrap { padding: 12px 11px 32px; }
       .summary .score { font-size: 40px; }
       .charts { grid-template-columns: 1fr; }
 
-      .tab-btn { font-size: 11px; min-width: 0; padding: 7px 2px; }
+      .tab-btn { font-size: 12px; min-width: 0; padding: 7px 2px; }
 
     }
 
@@ -880,12 +856,10 @@
 
     .summary.today-eval { box-shadow: none; border: 1px dashed var(--band-edge); border-radius: 14px; }
 
-    .chart-card, .kpi-card, .form-card, .ops-panel, .log-card, .plan-card, .intake-chart, .next-chip { box-shadow: none; border-radius: 14px; }
-    @media (prefers-color-scheme: dark) {
+    .chart-card, .kpi-card, .form-card, .plan-card, .intake-chart, .next-chip { box-shadow: none; border-radius: 14px; }
 
-      .summary, .band-card { box-shadow: inset 0 0 0 1px var(--line), var(--sh-md); }
-      .summary.today-eval { box-shadow: none; }
-    }
+    :where(html[data-theme="dark"]) .summary, :where(html[data-theme="dark"]) .band-card { box-shadow: inset 0 0 0 1px var(--line), var(--sh-md); }
+    :where(html[data-theme="dark"]) .summary.today-eval { box-shadow: none; }
     .kpi-card .k-value { font-size: 26px; font-weight: 900; }
 
     @keyframes tabfade { from { opacity: 0; } to { opacity: 1; } }
@@ -899,7 +873,7 @@
       .tabbar { position: fixed; top: auto; left: 0; right: 0; bottom: 0; margin: 0; border-radius: 0;
         border-width: 1px 0 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 2px;
         box-shadow: 0 -2px 10px rgba(27,30,37,.08); overflow-x: visible; }
-      .tab-btn { flex-direction: column; gap: 3px; font-size: 11px; min-height: 54px; padding: 6px 2px; }
+      .tab-btn { flex-direction: column; gap: 3px; font-size: 12px; min-height: 54px; padding: 6px 2px; }
       header.page h1 { font-size: 21px; }
 
       header.page { flex-wrap: nowrap; align-items: center; padding-bottom: 4px; }
@@ -909,8 +883,8 @@
       .auth-status .as-short { display: inline; }
       .auth-status .as-long { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     }
-    @media (max-width: 720px) and (prefers-color-scheme: dark) {
-      .tabbar { border-top-color: var(--band-edge); box-shadow: none; }
+    @media (max-width: 720px) {
+      :where(html[data-theme="dark"]) .tabbar { border-top-color: var(--band-edge); box-shadow: none; }
     }
 
     .gate { position: fixed; inset: 0; z-index: 100; background: var(--bg);
@@ -976,7 +950,7 @@
     .plan-card .sl-now { margin: 14px 0 2px; font-size: 14px; }
     .plan-card .sl-fine { margin: 4px 0 6px; font-size: 12px; color: var(--sub); }
 
-    .kpi-card .k-delta { font-size: 11px; margin-top: 2px; color: var(--sub); }
+    .kpi-card .k-delta { font-size: 12px; margin-top: 2px; color: var(--sub); }
     .kpi-card .k-value.sl-pair { font-size: 18px; line-height: 1.4; }
     .kpi-card.sl-wide { grid-column: span 2; }
 
@@ -996,17 +970,17 @@
     .sl-pin { position: absolute; top: -7px; bottom: -7px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); }
     .sl-mean { position: absolute; top: -7px; bottom: -7px; width: 0; margin-left: -1px; border-left: 2px dashed var(--pred); }
     .sl-scale { display: flex; justify-content: space-between; }
-    .plan-card .sl-scale { font-size: 11px; color: var(--sub); }
+    .plan-card .sl-scale { font-size: 12px; color: var(--sub); }
     .plan-card .sl-ref-state { margin-top: 2px; font-size: 13px; }
-    .plan-card .sl-ref-src { margin-top: 1px; font-size: 11px; color: var(--sub); }
+    .plan-card .sl-ref-src { margin-top: 1px; font-size: 12px; color: var(--sub); }
     .plan-card .sl-ms-head { margin: 14px 0 2px; font-size: 13px; font-weight: 700; }
     .sl-ms { margin: 4px 0 0; padding-left: 1.2em; font-size: 13px; }
-    .plan-card .sl-ms-src { font-size: 11px; color: var(--sub); }
+    .plan-card .sl-ms-src { font-size: 12px; color: var(--sub); }
     .plan-card .sl-disc { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); }
 
     .sl-ins .plan-item { align-items: flex-start; }
     .plan-card .sl-chip { flex: 0 0 auto; margin-top: 2px; padding: 1px 8px; border: 1px solid var(--sub); border-radius: 999px;
-      font-size: 11px; font-weight: 700; color: var(--sub); }
+      font-size: 12px; font-weight: 700; color: var(--sub); }
     .sl-ins-text { flex: 1 1 200px; min-width: 0; }
 
     .sl-rhythm { display: block; width: 100%; max-width: 480px; height: auto; margin: 4px auto 0; }
@@ -1082,7 +1056,7 @@
       <button class="tab-btn" type="button" role="tab" id="tab-status-tab" data-tab="tab-status" aria-controls="tab-status" aria-selected="false" aria-label="ようす（赤ちゃんの今のようす）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M9.5 14.5c1.4 1.2 3.6 1.2 5 0"/><path d="M12 3.5c-1 1-1 2.5 0 3"/></svg><span class="tab-lbl">ようす</span>
       </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-settings-tab" data-tab="tab-settings" aria-controls="tab-settings" aria-selected="false" aria-label="設定（設定・改善要望・送信ログ）">
+      <button class="tab-btn" type="button" role="tab" id="tab-settings-tab" data-tab="tab-settings" aria-controls="tab-settings" aria-selected="false" aria-label="設定（かんたん設定・赤ちゃんの見た目・アプリとして使う）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.9-1.5-1.9-3.3-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 1.5h-4l-.5 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-1.9 3.3 1.9 1.5a7.6 7.6 0 0 0 0 3l-1.9 1.5 1.9 3.3 2.3-.9a7.6 7.6 0 0 0 2.6 1.5L10 22.5h4l.5-2.6a7.6 7.6 0 0 0 2.6-1.5l2.3.9 1.9-3.3z"/></svg><span class="tab-lbl">設定</span>
       </button>
     </nav>
@@ -1097,13 +1071,15 @@
       <button class="sub-btn" type="button" role="tab" id="tab-sleep-tab" data-tab="tab-sleep" aria-controls="tab-sleep" aria-selected="false" aria-label="睡眠（今日の見通し・推移・同じ月齢の目安）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="tab-lbl">睡眠</span>
       </button>
-      <button class="sub-btn" type="button" role="tab" id="tab-gina-tab" data-tab="tab-gina" aria-controls="tab-gina" aria-selected="false" aria-label="評価（評価した日の帯・グラフ・評価ログ）">
+      <button class="sub-btn" type="button" role="tab" id="tab-gina-tab" data-tab="tab-gina" aria-controls="tab-gina" aria-selected="false" aria-label="評価（評価した日の帯・グラフ）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span class="tab-lbl">評価</span>
       </button>
       <button class="sub-btn" type="button" role="tab" id="tab-care-tab" data-tab="tab-care" aria-controls="tab-care" aria-selected="false" aria-label="予定・メモ（ケアの目安・わが家の予定・メモ）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/></svg><span class="tab-lbl">予定・<wbr>メモ</span>
       </button>
     </div>
+
+    <p id="feedNotice" class="intake-state feed-notice" role="status" hidden></p>
 
     <section id="tab-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-home-tab" tabindex="0">
 
@@ -1134,7 +1110,7 @@
           <span id="bdFoot" role="status"></span>
 
       <div class="care-head-r home-refresh bd-refresh">
-        <span id="homeFresh" class="care-fresh"></span>
+
         <button id="homeRefresh" class="eye-btn" type="button">最新に更新</button>
       </div>
 
@@ -1163,15 +1139,6 @@
       <div id="homePlan" class="plan-card"></div>
       </div>
       </div>
-
-      <details id="sysDetails" class="sys-details">
-        <summary>システムの状態<span id="sysSum" class="sys-sum"></span></summary>
-        <div id="diagPanel" class="week-kpi diag-panel"></div>
-
-        <p id="diagRef" class="asof-note" hidden></p>
-        <h2 class="sec" id="opsHead">動作の記録</h2>
-        <div id="opsEvents" class="ops-panel"></div>
-      </details>
     </section>
 
     <p class="u-sr" id="wdHint">くわしい画面を開く</p>
@@ -1236,7 +1203,7 @@
     </section>
 
     <section id="tab-milk" class="tab-panel" role="tabpanel" aria-labelledby="tab-milk-tab" tabindex="0" hidden>
-      <div id="careDisabled" class="empty" hidden>予測の表示は停止中です（設定タブの「予測表示」で戻せます）。</div>
+      <div id="careDisabled" class="empty" hidden>予測の表示は停止中です。</div>
       <div id="careEmpty" class="empty" hidden>予測に使える記録がまだありません。ぴよログ連携を設定すると、こまめな取り込みで少しずつ精度が上がります。</div>
       <div class="care-head">
         <h2 class="sec">つぎの見通し</h2>
@@ -1403,8 +1370,8 @@
       <div class="charts">
         <div class="chart-card">
           <h3>総合スコア</h3>
-          <p class="hint">0〜100点（高いほどスケジュール一致）。記録がそろっている日だけを点にし、そうでない日は細かい破線でつないでいます。旧基準（4軸）で計算できる日は点線を重ねます</p>
-          <div class="chart-box"><canvas id="cScore" role="img" aria-label="総合スコアの推移。実線が現在の基準（6軸）。記録がそろっている日だけを点で示し、そうでない日は破線でつなぐ。旧基準（4軸）で計算できる日は点線も表示"></canvas></div>
+          <p class="hint">0〜100点（高いほどスケジュール一致）。記録が少ない日は点を付けず、前後を破線でつないでいます</p>
+          <div class="chart-box"><canvas id="cScore" role="img" aria-label="総合スコアの推移。実線が現在の基準（6軸）。記録がそろっている日だけを点で示し、そうでない日は破線でつなぐ"></canvas></div>
         </div>
       </div>
       <h3 class="chart-group">1日のリズム</h3>
@@ -1435,12 +1402,12 @@
         </div>
         <div class="chart-card">
           <h3>夜間授乳の内訳</h3>
-          <p class="hint">下から <strong>深夜（0〜4時）→ 早朝（4〜6時）→ ラストミルク後の夜</strong> の順に積んでいます。<strong>合計が同じでも中身は動きます</strong>（早朝が減って深夜へ寄る等）。時間帯の別は<strong>スコアには影響しません</strong>（上のグラフの合計だけが評価対象）。この内訳は 2026-07-27 の改修以降に取り込んだ日にだけ入るため、それ以前の日は空欄です</p>
+          <p class="hint">下から <strong>深夜（0〜4時）→ 早朝（4〜6時）→ ラストミルク後の夜</strong> の順に積んでいます。<strong>合計が同じでも中身は動きます</strong>（早朝が減って深夜へ寄る等）。時間帯の別は<strong>スコアには影響しません</strong>（点数に入るのは上のグラフの回数だけです）。記録が無い日は空欄です</p>
           <div class="chart-box"><canvas id="cNightSplit" role="img" aria-label="夜間授乳の内訳の推移。深夜0時から4時と、早朝4時から6時の回数を積み上げた棒グラフ"></canvas></div>
         </div>
         <div class="chart-card">
           <h3>朝いちばんの授乳</h3>
-          <p class="hint">4時以降で最初の授乳の時刻（下ほど遅い）。点線＝6:00 で、<strong>点が点線より下にある日は早朝（4〜6時）の授乳が無かった日</strong>です。<strong>早朝の授乳を減らす取り組みは、回数ではなくこの時刻に現れます</strong>（回数は深夜が増えて相殺するため動きません）。この記録も改修以降に取り込んだ日にだけ入ります</p>
+          <p class="hint">4時以降で最初の授乳の時刻（下ほど遅い）。点線＝6:00 で、<strong>点が点線より下にある日は早朝（4〜6時）の授乳が無かった日</strong>です。<strong>早朝の授乳を減らす取り組みは、回数ではなくこの時刻に現れます</strong>（回数は深夜が増えて相殺するため動きません）</p>
           <div class="chart-box"><canvas id="cFirstFeed" role="img" aria-label="朝いちばんの授乳時刻の推移。午前4時以降で最初の授乳の時刻"></canvas></div>
         </div>
       </div>
@@ -1476,9 +1443,6 @@
         </div>
       </div>
       </div>
-      <h2 class="sec">日次評価ログ</h2>
-      <p class="settings-note">各日の評価サマリー（LINE 通知のもとになった内容）を新しい順に表示します。</p>
-      <div id="msgLog" class="msglog"></div>
     </section>
 
     <section id="tab-care" class="tab-panel" role="tabpanel" aria-labelledby="tab-care-tab" tabindex="0" hidden>
@@ -1493,16 +1457,31 @@
 
     <section id="tab-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings-tab" tabindex="0" hidden>
 
-      <div class="settings-card wiz-entry" id="wizEntry">
-        <h2 class="sec" style="margin-top:8px">✏️ かんたん設定</h2>
-        <p class="settings-note" id="wizSum" aria-live="polite">読み込んでいます</p>
-        <button type="button" id="wizOpen" class="wiz-primary" hidden>かんたん設定をはじめる</button>
+      <div class="set-sec" id="wizEntry">
+        <h2 class="sec">かんたん設定</h2>
+        <div class="settings-card">
+          <p class="settings-note" id="wizSum" aria-live="polite">読み込んでいます</p>
+          <button type="button" id="wizOpen" class="wiz-primary" hidden>かんたん設定をはじめる</button>
+        </div>
       </div>
-      <details class="settings-card adv-settings" id="advSettings">
-        <summary>⚙ くわしい設定（ぴよログ連携・予測表示・在庫・使える人・配信など）</summary>
-        <p class="settings-note">値は保存後にマスクされ画面へ再表示されません（「設定済み」のみ表示）。秘匿情報（LINE トークン等）はここでは扱いません。ぴよログのフィード URL はパスワードと同じ扱いで、所有者のみ登録でき、保存後は伏せ字でしか表示されません（<strong>欄を空にして保存すると解除</strong>＝取り込みを停止します。登録は次の取り込み〔間隔は「システムの状態」の「ぴよログ連携」に表示〕から反映されます）。<strong>変更可否は書込ポリシー（所有者のみ／認証者なら誰でも／特定メール）で決まります</strong>（権限がない項目は参照のみ・サーバが真の防御）。</p>
-        <div id="settingsList"></div>
-      </details>
+
+      <div class="set-sec" id="advSettings" hidden>
+        <h2 class="sec">ぴよログ連携と見る人</h2>
+        <div class="settings-card">
+          <p class="settings-note">持ち主だけに表示しています。ぴよログの URL はパスワードと同じ扱いで、保存したあとは伏せ字で表示します。<strong>URL を空にして保存すると取り込みが止まり、見る人を空にすると家族は見られなくなります</strong>。</p>
+          <div id="settingsList"></div>
+        </div>
+      </div>
+
+      <h2 class="sec" id="themeHead">画面の明るさ</h2>
+      <div class="form-card" id="themeCard">
+        <div class="seg" role="group" aria-labelledby="themeHead" id="themeSeg">
+          <button type="button" data-theme-pref="system" aria-pressed="true">端末に<wbr>合わせる</button>
+          <button type="button" data-theme-pref="light" aria-pressed="false">ライト</button>
+          <button type="button" data-theme-pref="dark" aria-pressed="false">ダーク</button>
+        </div>
+        <p class="settings-note" id="themeNote">この端末にだけ保存します。夜（19〜7 時）の置き画面は、選んだ明るさにかかわらず暗くなります。</p>
+      </div>
 
       <h2 class="sec">赤ちゃんの見た目</h2>
       <div class="form-card" id="avatarCard">
@@ -1512,40 +1491,12 @@
         <fieldset class="av-group" id="avOutfitSet"><legend>服</legend><p class="settings-note" id="avOutfitNote">「いつもの絵」は服を着替えません。服を選ぶと、顔も着替えられる顔に変わります。</p><div class="av-opts" id="avOutfits"></div></fieldset>
         <p class="form-msg" id="avMsg" role="status" aria-live="polite"></p>
       </div>
-      <h2 class="sec">アプリとして使う</h2>
-      <div class="form-card">
-        <div class="app-row"><img src="assets/app/icon-192.png" data-brand-icon="pwa192" alt="" width="56" height="56"><p class="settings-note" id="appNote" tabindex="-1" aria-live="polite">ホーム画面から、全画面で開けます。</p></div>
-        <button type="button" id="appInstall" class="btn-secondary" hidden>この端末に入れる</button>
-      </div>
-      <h2 class="sec">この端末のログイン</h2>
-      <div class="form-card">
-        <p class="settings-note">直近 14 日の回数です。試した＝自動でログインを試した、自動＝そのうち入れた、押した＝ボタンで入った、画面＝ログインの画面が出た。この端末の中だけで数え、どこへも送りません。</p>
-        <div id="signinStats"></div>
-      </div>
-      <h2 class="sec">ドキュメント</h2>
-      <div class="form-card docs-card">
-        <p class="settings-note">設計・運用・意思決定の文書を新しいタブで開きます（ログイン中のアカウントで読み込みます）。</p>
-        <button type="button" id="openDocs" class="btn-secondary">ドキュメントを開く</button>
-        <p id="docsMsg" class="form-msg" aria-live="polite"></p>
-      </div>
-      <h2 class="sec">改善要望</h2>
-      <div class="form-card">
-        <label for="fbText">改善要望・気づいたこと</label>
-        <textarea id="fbText" maxlength="1000" placeholder="評価のトーンや通知タイミングなど、気づいたことを書いてください（夫婦のみ閲覧）"></textarea>
-        <div class="form-foot">
-          <button id="fbBtn" type="button">送信</button>
-          <span id="fbMsg" class="form-msg" role="status" aria-live="polite"></span>
-          <span id="fbCount" class="counter u-tnum">0 / 1000</span>
-        </div>
-      </div>
-      <h2 class="sec">送信ログ（LINE 通知の履歴）</h2>
-      <p class="settings-note">朝・週次の通知の結果を新しい順に表示します。実際に送信した行だけでなく、<strong>送らなかった行（当日送信済み・記録なし・宛先未設定など）も残ります</strong>（T-218＝「通知が来なかった理由」を後から追えるようにするため）。同じ対象日が複数行になることがあります（再送・失敗→成功・スキップなど）。週次サマリーの行は「今週のサマリー…」と表示されます。</p>
-      <div id="notifLog" class="msglog"></div>
 
-      <div id="accessLogWrap" hidden>
-        <h2 class="sec">閲覧の記録</h2>
-        <p class="settings-note">ダッシュボードを開いた人と時刻です（同じ人の同じ操作は 10 分に 1 回だけ記録・断られた試みも記録）。この欄は所有者にだけ表示されます。</p>
-        <div id="accessLog" class="msglog"></div>
+      <h2 class="sec">アプリについて</h2>
+      <div class="form-card" id="appCard">
+        <div class="app-row" id="appInstallRow"><img src="assets/app/icon-192.png" data-brand-icon="pwa192" alt="" width="56" height="56"><p class="settings-note" id="appNote" tabindex="-1" aria-live="polite">ホーム画面から、全画面で開けます。</p></div>
+        <button type="button" id="appInstall" class="btn-secondary" hidden>この端末に入れる</button>
+        <a class="app-link" href="privacy.html">プライバシーポリシー（この端末に残すもの）</a>
       </div>
     </section>
 
@@ -1566,7 +1517,7 @@
 
     <footer class="page">
       <p class="foot-note">ジーナ式スケジュールと照らして<strong>翌日の調整案を考えるための記録ツール</strong>です。診断・治療を目的とするものではありません。気になることは健診・かかりつけの医師や助産師にご相談ください。</p>
-      <p class="foot-meta">タイムゾーン Asia/Tokyo ／ 見られるのは Google でログインした方です（範囲は所有者が設定します）。開いた人と時刻は記録されます。ログインしたままの端末を人に渡さないでください</p>
+      <p class="foot-meta">タイムゾーン Asia/Tokyo ／ 見られるのは Google でログインした方です（範囲は持ち主が設定します）。開いた人と時刻は記録されます。ログインしたままの端末を人に渡さないでください</p>
     </footer>
   </div>
 
@@ -1581,7 +1532,6 @@
     var THIN_COV = 0;
 
     function isThin(d) { return !!(d && d.coverage != null && d.coverage < THIN_COV); }
-    var NOTIF_LOG = [];
 
     var PRED = { enabled: false, bandLabel: '', reason: 'unavailable' };
     var TEMP = null;
@@ -1649,7 +1599,7 @@
 
     var GRADE_HEX_LIGHT = { '優': '#1d7a4d', '良': '#2e7d32', '可': '#8a6510', '要調整': '#a8530a', '要見直し': '#b3261e' };
     var GRADE_HEX_DARK = { '優': '#4cae7e', '良': '#5bbf6a', '可': '#d4a843', '要調整': '#e08544', '要見直し': '#e87f7f' };
-    function isDark() { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+    function isDark() { return !!(window.GinaTheme && window.GinaTheme.isDark()); }
     function gradePoint(d) {
       var t = isDark() ? GRADE_HEX_DARK : GRADE_HEX_LIGHT;
       return (d && t[d.grade]) || cssVar('--accent');
@@ -1817,10 +1767,6 @@
           + 'その日の時刻は「ジーナ式」タブの一日の帯で見られます</div>');
       }
 
-      if (!selfBasis && d.legacyScore != null && d.legacyScore !== d.score) {
-        parts.push('<div class="note-info">2026-07-26 に就寝・ラストミルクを加えた6軸へ基準を変更しました'
-          + '（記録の内容は同じです）。旧基準では ' + d.legacyScore + '点でした</div>');
-      }
       box.innerHTML = parts.join('');
     }
 
@@ -2016,7 +1962,7 @@
       if (!(c.feeds || c.pee || c.poop)) {
         var fst = (DIAG && DIAG.feed && DIAG.feed.status) || '';
         none = '<p class="b-none">' + (fst === 'unconfigured'
-          ? '今日の記録はまだありません（設定・記録タブでぴよログ連携を登録すると、ここに並びます）'
+          ? '今日の記録はまだありません（持ち主が設定タブでぴよログ連携を登録すると、ここに並びます）'
           : '今日の記録はまだありません（ぴよログ連携で取り込んだ記録がここに並びます）') + '</p>';
       }
       if (t.truncated) none += '<p class="b-none">記録が多いため、帯には種類ごとに先頭から描ける分だけを描いています</p>';
@@ -2212,24 +2158,17 @@
 
       var pointColors = CHART.score.map(function (v, i) { return v == null ? accent : gradePoint(SERIES[i]); });
 
-      var legacyData = CHART.legacy;
-      var hasLegacy = legacyData.some(function (v) { return v != null; });
-
       var bridged = function (ctx, value) { return (ctx.p0.skip || ctx.p1.skip) ? value : undefined; };
       var scoreSets = [Object.assign(lineDataset(scoreData, accent, accentFill()),
         { fill: true, pointBackgroundColor: pointColors, pointBorderColor: pointColors,
           segment: { borderDash: function (ctx) { return bridged(ctx, [2, 3]); } } })];
-      if (hasLegacy) {
-        scoreSets.push(Object.assign(lineDataset(legacyData, cssVar('--sub')),
-          { borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5, fill: false }));
-      }
       charts.push(new Chart(el('cScore'), {
         type: 'line',
         data: { labels: labels, datasets: scoreSets },
         options: baseOpts(function (o) {
           o.scales.y.min = 0; o.scales.y.max = 100; o.scales.y.ticks.stepSize = 25;
           o.plugins.tooltip.callbacks = { label: function (c) {
-            return c.datasetIndex === 1 ? '旧基準（4軸）' + c.parsed.y + '点' : 'スコア ' + c.parsed.y + '点';
+            return 'スコア ' + c.parsed.y + '点';
           } };
         })
       }));
@@ -2452,74 +2391,36 @@
       }));
     }
 
-    function setupForm() {
-      var ta = el('fbText'), btn = el('fbBtn'), msg = el('fbMsg'), cnt = el('fbCount');
-      ta.addEventListener('input', function () { cnt.textContent = ta.value.length + ' / 1000'; });
-      btn.addEventListener('click', function () {
-        var text = ta.value.replace(/^\s+|\s+$/g, '');
-        msg.className = 'form-msg';
-        if (!text) { msg.textContent = '内容を入力してください。'; msg.classList.add('err'); return; }
-        btn.disabled = true; msg.textContent = '送信中…'; msg.classList.remove('ok', 'err');
-        if (!(window.google && google.script && google.script.run)) {
-          btn.disabled = false; msg.textContent = '送信機能を利用できません（GAS 環境外）。'; msg.classList.add('err'); return;
-        }
-        google.script.run
-          .withSuccessHandler(function (res) {
-            btn.disabled = false;
-            if (res && res.ok) {
-              ta.value = ''; cnt.textContent = '0 / 1000';
-              msg.textContent = '送信しました。ありがとうございます。'; msg.classList.add('ok');
-            } else {
-              var r = (res && res.reason) || 'unknown';
-              msg.textContent = (r === 'unauthorized') ? '送信権限がありません。'
-                : (r === 'rate_limited') ? '短時間に送信が集中しました。しばらく待ってからお試しください。'
-                : '送信できませんでした（' + r + '）。';
-              msg.classList.add('err');
-            }
-          })
-          .withFailureHandler(function (err) {
-            btn.disabled = false;
-            msg.textContent = '送信に失敗しました。時間をおいて再度お試しください。'; msg.classList.add('err');
-          })
-          .submitFeedback(text);
-      });
-    }
-
+    var SETTINGS_SHOWN = ['PIYOLOG_FEED_URL', 'DASHBOARD_VIEWERS'];
     function setupSettings() {
-      var box = el('settingsList');
-      if (!box) return;
-      if (!(window.google && google.script && google.script.run)) {
-        try { renderWizEntry(null); } catch (eW0) {   }
-        box.innerHTML = '<p class="settings-note">設定機能はダッシュボード（GAS 配信）でのみ利用できます。</p>';
-        return;
+      var box = el('settingsList'), adv = el('advSettings');
+      if (!box || !adv) return;
+      function stop(text) {
+        adv.hidden = true;
+        try { renderWizEntry(null); } catch (eW) {   }
+        if (text) el('wizSum').textContent = text;
       }
+      if (!(window.google && google.script && google.script.run)) { stop('設定を取得できませんでした。'); return; }
       google.script.run
         .withSuccessHandler(function (res) {
-          if (!res || !res.ok) {
-            try { renderWizEntry(null); } catch (eW1) {   }
-            box.textContent = (res && res.reason === 'unauthorized') ? '設定の閲覧権限がありません。' : '設定を取得できませんでした。';
-            return;
-          }
+          if (!res || !res.ok) { stop((res && res.reason === 'unauthorized') ? '' : '設定を取得できませんでした。'); return; }
           box.innerHTML = '';
           var canWrite = !!res.canWrite;
-          if (res.isOwner) { try { loadAccessLog(); } catch (eA) {   } }
+          SETTINGS_SHOWN.forEach(function (key) {
 
-          Object.keys(res.settings).forEach(function (key) {
-            if (WIZ_KEYS.indexOf(key) >= 0) return;
-            box.appendChild(settingRow(key, res.settings[key], canWrite));
+            if (res.settings[key]) box.appendChild(settingRow(key, res.settings[key], canWrite));
           });
+          adv.hidden = !box.firstChild;
+          try { renderFeedNotice(); } catch (eN) {   }
           try { setupWizard_(wizStateOf(res)); } catch (eW) {   }
         })
         .withFailureHandler(function (e) {
 
-          try { renderWizEntry(null); } catch (eW2) {   }
-          box.textContent = (e && e.reason === 'readonly') ? 'このアカウントは閲覧だけです。設定・予定・メモ・改善要望は登録した方だけが使えます。' : '設定の取得に失敗しました。';
-          if (e && e.reason === 'readonly') { var fb = el('fbBtn'); if (fb) fb.disabled = true; }
+          stop((e && e.reason === 'readonly') ? 'このアカウントは閲覧だけです。設定・予定・メモは、登録された人だけが使えます。' : '設定を取得できませんでした。');
         })
         .getSettingsStatus();
     }
 
-    var WIZ_KEYS = ['CHILD_NAME', 'CHILD_BIRTH_DATE', 'DASHBOARD_TITLE'];
     var WIZ_STORE_KEY = 'gina.wizard.v1';
     var WIZ_LATER_MS = 3 * 86400000;
     var WIZ_LATER_MAX = 3;
@@ -2578,8 +2479,9 @@
     function renderWizEntry(st) {
       var sum = el('wizSum'), btn = el('wizOpen');
       if (!sum || !btn) return;
+      el('wizEntry').hidden = !!(st && !st.canWrite);
       if (!st || !st.canWrite) {
-        sum.textContent = '設定は登録した方が行います。';
+        sum.textContent = '設定は持ち主が行います。';
         btn.hidden = true;
         return;
       }
@@ -2640,7 +2542,7 @@
         head = '保存しました';
         var needFeed = !st.feedSet && st.isOwner;
         lead = needFeed ? 'つぎに、ぴよログとつなぐと、記録がホームに並びます。' : (w.birth ? '呼び名と生まれた日を保存しました。' : '呼び名を保存しました。');
-        body = needFeed ? '<p class="wiz-hint">ぴよログの設定で発行した URL を「くわしい設定」に貼り付けます。</p>' : '';
+        body = needFeed ? '<p class="wiz-hint">ぴよログの設定で発行した URL を「ぴよログ連携と見る人」に貼り付けます。</p>' : '';
         next = needFeed ? 'ぴよログとつなぐ' : '閉じる';
         showLater = needFeed;
       }
@@ -2715,7 +2617,6 @@
       var goFeed = !w.st.feedSet && w.st.isOwner;
       closeWizard();
       if (goFeed) {
-        var adv = el('advSettings'); if (adv) adv.open = true;
         try { activateTab('tab-settings', true); } catch (eA) {   }
         var fu = document.getElementById('set_PIYOLOG_FEED_URL');
         if (fu) { try { fu.scrollIntoView({ block: 'center' }); fu.focus(); } catch (eF) {   } }
@@ -2751,48 +2652,12 @@
       if (wizShouldAutoOpen(st, wizLoad_(), Date.now(), standby)) openWizard(st);
     }
 
-    var ACCESS_ACTION_JA = { whoami: 'ログイン', dashboard: '画面を開いた', sleep: '睡眠タブ', feedGrowth: '成長の記録', listCareBoard: '予定・メモ',
-      docs: 'ドキュメント', accessLog: '閲覧の記録', getSettingsStatus: '設定', saveSetting: '設定の保存', saveProfile: 'かんたん設定の保存', submitFeedback: '改善要望',
-      refreshFeedNow: '手動の取り込み', addCalendarEntry: '予定の追加', setCalendarStatus: '予定の更新', addMemo: 'メモの追加',
-      setMemoStatus: 'メモの更新', setMemoQty: 'メモの数量', '(unknown)': '不明な操作' };
-    var ACCESS_ROLE_JA = { owner: '所有者', viewer: '閲覧者リスト', public: '公開の閲覧', denied: '断った' };
-    function accessWhen(iso) {
-      var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ''));
-      return m ? (Number(m[2]) + '/' + Number(m[3]) + ' ' + m[4] + ':' + m[5]) : String(iso || '');
+    function emptySaveWarning(key, wasSet, val) {
+      if (val || !wasSet) return '';
+      if (key === 'PIYOLOG_FEED_URL') return 'URL を空で保存すると、ぴよログからの取り込みが止まります。止めるときは、もう一度「空で保存する」を押してください。';
+      if (key === 'DASHBOARD_VIEWERS') return '空で保存すると、持ち主のほかは誰も見られなくなります。よければ、もう一度「空で保存する」を押してください。';
+      return '';
     }
-    function accessCard(head, who, meta, denied) {
-      return '<div class="log-card' + (denied ? ' acc-denied' : '') + '"><div class="l-head"><span class="l-date">' + escHtml(head) + '</span>'
-        + (who ? '<span class="l-who">' + escHtml(who) + '</span>' : '')
-        + (denied ? '<span class="l-badge acc-denied-badge">断った</span>' : '') + '</div>'
-        + '<div class="l-meta">' + escHtml(meta) + '</div></div>';
-    }
-    function renderAccessLog(res) {
-      var box = el('accessLog'), wrap = el('accessLogWrap');
-      if (!box || !wrap) return;
-      wrap.hidden = false;
-      if (!res || !res.ok) { box.textContent = '閲覧の記録を読み込めませんでした。'; return; }
-      var h = ['<p class="settings-note">公開の閲覧: <strong>' + (res.publicView ? 'オン（Google アカウントなら誰でも閲覧だけできます）' : 'オフ（登録した方だけが閲覧できます）') + '</strong></p>'];
-      if (!res.entries || !res.entries.length) { h.push('<p class="settings-note">まだ記録はありません。</p>'); box.innerHTML = h.join(''); return; }
-      h.push('<h3 class="chart-group">人ごと</h3>');
-      (res.people || []).forEach(function (p) {
-        h.push(accessCard(p.email, '', (ACCESS_ROLE_JA[p.role] || p.role) + '・' + p.count + ' 回・最後 ' + accessWhen(p.last), p.role === 'denied'));
-      });
-      var FIRST = 20;
-      h.push('<h3 class="chart-group">新しい順（' + res.entries.length + ' 件）</h3>');
-      var cards = res.entries.map(function (x) {
-        return accessCard(accessWhen(x.at), x.email, (ACCESS_ACTION_JA[x.action] || x.action) + '・' + (ACCESS_ROLE_JA[x.role] || x.role), x.role === 'denied');
-      });
-      h.push('<div class="msglog">' + cards.slice(0, FIRST).join('') + '</div>');
-      if (cards.length > FIRST) h.push('<details><summary>残り ' + (cards.length - FIRST) + ' 件を見る</summary><div class="msglog">' + cards.slice(FIRST).join('') + '</div></details>');
-      box.innerHTML = h.join('');
-    }
-    function loadAccessLog() {
-      google.script.run
-        .withSuccessHandler(renderAccessLog)
-        .withFailureHandler(function () { renderAccessLog(null); })
-        .accessLog(100);
-    }
-
     function settingRow(key, meta, canWrite) {
       var row = document.createElement('div'); row.className = 'setting-row';
       var type = (meta && meta.type) || 'text';
@@ -2804,7 +2669,7 @@
 
       if (!canWrite) {
         var ro = document.createElement('span'); ro.className = 'setting-msg';
-        ro.textContent = (meta && meta.adminOnly) ? '所有者（管理者）のみ変更可' : '変更権限がありません';
+        ro.textContent = (meta && meta.adminOnly) ? '持ち主だけが変えられます' : '変更権限がありません';
         row.appendChild(lab); row.appendChild(status); row.appendChild(ro);
         return row;
       }
@@ -2813,7 +2678,7 @@
       var extraCtl = null;
       if (type === 'policy') {
         input = document.createElement('select'); input.id = 'set_' + key;
-        [['owner', '所有者のみ'], ['anyone', '認証者なら誰でも'], ['emails', '特定ユーザー（メール指定）']].forEach(function (o) {
+        [['owner', '持ち主だけ'], ['anyone', 'ログインした人なら誰でも'], ['emails', '決めた人だけ（メールで指定）']].forEach(function (o) {
           var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1];
           if (((meta && meta.value) || 'owner') === o[0]) op.selected = true;
           input.appendChild(op);
@@ -2856,12 +2721,23 @@
       msg.setAttribute('role', 'status');
       msg.setAttribute('aria-live', 'polite');
       input.setAttribute('aria-describedby', msg.id);
+      input.addEventListener('input', function () {
+        if (btn.getAttribute('data-confirm') === '1') { btn.removeAttribute('data-confirm'); btn.textContent = '保存'; msg.textContent = ''; msg.className = 'setting-msg'; }
+      });
       btn.addEventListener('click', function () {
         var val = (input.value || '');
         if (typeof val === 'string') val = val.replace(/^\s+|\s+$/g, '');
         msg.className = 'setting-msg'; msg.textContent = '';
 
         if (type !== 'text' && type !== 'secret' && !val) { msg.textContent = '値を入力してください。'; msg.classList.add('err'); return; }
+
+        var warn = emptySaveWarning(key, /(^|\s)set(\s|$)/.test(status.className), val);
+        if (warn && btn.getAttribute('data-confirm') !== '1') {
+          btn.setAttribute('data-confirm', '1'); btn.textContent = '空で保存する';
+          msg.textContent = warn; msg.classList.add('err');
+          return;
+        }
+        btn.removeAttribute('data-confirm'); btn.textContent = '保存';
         btn.disabled = true;
         google.script.run
           .withSuccessHandler(function (res) {
@@ -2884,7 +2760,7 @@
             } else {
               var m = {
                 unauthorized: '保存権限がありません。', write_forbidden: '変更権限がありません（書込ポリシーにより拒否）。',
-                admin_only: 'この項目は所有者（管理者）のみ変更できます。', not_settable: 'この項目は設定できません。',
+                admin_only: 'この項目は持ち主だけが変えられます。', not_settable: 'この項目は設定できません。',
                 format: '形式が不正です（YYYY-MM-DD）。', invalid_date: '存在しない日付です。',
                 future: '未来の日付は設定できません。', too_old: '日付が古すぎます。',
                 invalid_policy: '権限の値が不正です。', invalid_email: 'メール形式が不正です。',
@@ -2908,8 +2784,6 @@
     }
 
     function watchTheme() {
-      if (!window.matchMedia) return;
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
       var handler = function () {
         var panel = el('tab-gina');
         if (panel && !panel.hidden) {
@@ -2919,8 +2793,8 @@
           charts = []; chartsDrawn = false;
         }
       };
-      if (mq.addEventListener) mq.addEventListener('change', handler);
-      else if (mq.addListener) mq.addListener(handler);
+      document.addEventListener('gina:theme', handler);
+      document.addEventListener('gina:theme', function () { try { syncThemeColor_(); } catch (e) {   } });
     }
 
     function renderWeekKpi() {
@@ -2984,19 +2858,15 @@
     }
 
     function refreshFeedCard(key, nowSet, masked) {
-      if (key !== 'PIYOLOG_FEED_URL' && key !== 'FEED_PAUSED') return;
+      if (key !== 'PIYOLOG_FEED_URL') return;
       if (!DIAG || typeof DIAG !== 'object') return;
       DIAG.feed = DIAG.feed || {};
-      if (key === 'PIYOLOG_FEED_URL') {
-        DIAG.feed.configured = !!nowSet;
-        DIAG.feed.status = nowSet ? 'unknown' : 'unconfigured';
-        DIAG.feed.masked = masked || '';
-        if (!nowSet) { DIAG.feed.lastOkAt = ''; DIAG.feed.lastOkAgeMin = null; DIAG.feed.period = ''; }
-      } else if (nowSet) {
-        DIAG.feed.status = 'paused';
-      }
-      try { renderDiagnostics(); } catch (e) {   }
-      try { renderSysSummary(); } catch (e2) {   }
+      DIAG.feed.configured = !!nowSet;
+      DIAG.feed.status = nowSet ? 'unknown' : 'unconfigured';
+      DIAG.feed.lastStatus = '';
+      DIAG.feed.masked = masked || '';
+      if (!nowSet) { DIAG.feed.lastOkAt = ''; DIAG.feed.lastOkAgeMin = null; DIAG.feed.period = ''; }
+      try { renderHomeLive(); } catch (e) {   }
     }
 
     function careTime(min, dayOffset) {
@@ -3046,11 +2916,16 @@
       });
       if (stamp) {
         STANDBY_FRESH = stamp;
-        ['careFresh', 'homeFresh'].forEach(function (id) {
+        ['careFresh'].forEach(function (id) {
           var n = document.getElementById(id);
-          if (n) n.textContent = '最終確認 ' + stamp;
+          if (n) n.textContent = stamp + ' に記録を確認';
         });
       }
+    }
+
+    function refreshStampOk_(res, feed) {
+      if (res && typeof res.checkedOk === 'boolean') return res.checkedOk && /^(ok)?$/.test(feedState_(feed));
+      return /^(ok)?$/.test(feedState_(feed));
     }
     function refreshNow(trigger) {
       if (REFRESH_BUSY) return;
@@ -3064,14 +2939,15 @@
         .withSuccessHandler(function (res) {
           setRefreshUi_(false);
           if (!res || !res.ok) return;
-          if (res.feed) { DIAG.feed = res.feed; try { renderDiagnostics(); } catch (e) {   } }
+          if (res.feed) DIAG.feed = res.feed;
           if (res.prediction) { PRED = res.prediction; try { renderCare(); } catch (e2) {   } }
           if (res.intake) { INTAKE = res.intake; try { renderIntake(); } catch (e4) {   } }
 
           if (res.today) { TODAY = res.today; TODAY_AT = Date.now(); }
           if (res.todayEval) { TODAY_EVAL = res.todayEval; try { renderTodayEval(); } catch (eTe) {   } }
           try { renderHomeLive(); } catch (e3) {   }
-          setRefreshUi_(false, nowHHMM_());
+
+          setRefreshUi_(false, refreshStampOk_(res, DIAG.feed) ? nowHHMM_() : '');
           try { renderBoard(); } catch (eSb) {   }
         })
         .withFailureHandler(function () {
@@ -3186,9 +3062,6 @@
                    refStock ? '一般的な目安（1 日 ' + stk.perDay + ' 回）で数えると、およそ ' + stk.days + ' 日'
                             : 'この使い方だとおよそ ' + stk.days + ' 日']),
           refStock ? 'unknown' : (stk.notice ? 'stale' : 'ok')));
-      } else {
-        dcards.push(careCard('手持ちの見通し', '—',
-          '在庫の枚数を設定タブで入れると、持ち日数のめやすが出ます', 'unknown'));
       }
       c.innerHTML = dcards.join('');
 
@@ -3350,7 +3223,7 @@
 
     var PLAN = null;
     var PLAN_REASON_TEXT = {
-      write_forbidden: 'この画面からの書き込みは、所有者だけに設定されています',
+      write_forbidden: 'この画面からの書き込みは、持ち主だけに設定されています',
       rate_limited: '短い時間に続けて保存されたため、少し時間をおくと保存できます',
       capacity: 'メモが上限に達しています（済にしたメモは数に入りません）',
       busy: 'ほかの保存と重なりました。もう一度押すと保存できます',
@@ -3538,255 +3411,16 @@
       });
     }
 
-    function renderDiagnostics() {
-      var box = el('diagPanel');
-      if (!box) return;
-      var d = DIAG || {};
-      var quotaText = (d.monthlyPushCount == null) ? '—'
-        : (d.monthlyPushCount + ' / ' + (d.monthlyQuota == null ? '?' : d.monthlyQuota) + '通');
-
-      var monthLabel = '';
-      if (d.monthBucket && /^\d{6}$/.test(String(d.monthBucket))) {
-        var mb = String(d.monthBucket);
-        monthLabel = mb.slice(0, 4) + '年' + String(parseInt(mb.slice(4, 6), 10)) + '月分';
-      }
-      var lastSentSub = '実際に LINE を送った日時';
-      if (d.lastSent && String(d.lastSent).length > 10) lastSentSub = String(d.lastSent).slice(11, 16) + ' に送信';
-
-      var cards = [
-        { label: '通知数', value: quotaText, sub: (monthLabel ? monthLabel + '・アプリ内カウント' : 'アプリ内カウント'), st: 'unknown' },
-        { label: '最終通知', value: (d.lastSent ? String(d.lastSent).slice(0, 10) : '—'), sub: lastSentSub, st: 'unknown' }
-      ];
-
-      var f = d.feed || {};
-      var fst = (f.status === 'ok') ? 'ok' : (f.status === 'delayed' || f.status === 'stale') ? 'stale' : 'unknown';
-      var fval = (f.lastOkAt ? String(f.lastOkAt).slice(5, 16) : '—');
-
-      var fAge = '';
-      if (f.lastOkAgeMin != null) {
-        var mi = Math.max(0, Math.round(f.lastOkAgeMin));
-        fAge = (mi < 60) ? (mi + ' 分前')
-             : (mi < 1440) ? (Math.round(mi / 60) + ' 時間前')
-             : (Math.round(mi / 1440) + ' 日前');
-      }
-
-      var fDrop = (f.lastResult && f.lastResult.droppedMedical)
-        ? '・体温など ' + f.lastResult.droppedMedical + ' 件は対象外' : '';
-
-      var fg = (f.lastResult && f.lastResult.growth) || null;
-      var fgBad = fg ? (Number(fg.droppedUnit) || 0) + (Number(fg.droppedRange) || 0) : 0;
-      var fGrowth = (fg && (Number(fg.rows) || fgBad))
-        ? '・体重\u00a0' + (Number(fg.rows) || 0) + '\u00a0件' + (fgBad ? '（読めない\u00a0' + fgBad + '\u00a0件）' : '') : '';
-      var fsub = (FEED_STATUS_LABEL[f.status] || FEED_STATUS_LABEL.unknown)
-        + (fAge ? '・' + fAge : '')
-        + (f.period ? '・' + f.period + ' 窓' : '')
-        + fDrop + fGrowth;
-
-      cards.push({ label: 'ぴよログ連携（' + (f.everyMinutes ? f.everyMinutes + ' 分ごと' : '定期') + '）', value: fval, sub: fsub, st: fst });
-
-      var so = d.sleepObs || null;
-
-      var NB = "\u00a0";
-      if (so && so.ok) {
-
-        var obsWin = so.windowDays || so.days;
-        var obsVal = so.daysWithIntervals + NB + "/" + NB + obsWin + NB + "日";
-        var obsSub = "ねむりの区間が読めた日数（直近" + NB + obsWin + NB + "日）"
-          + "・昼の区間あり" + NB + so.daysWithDayNap + NB + "日"
-          + "・対にならなかった記録 ねむり" + NB + so.unpairedSleep + "・目ざめ" + NB + so.unpairedWake;
-        cards.push({ label: "ねむりの記録の読み取り", value: obsVal, sub: obsSub, st: "unknown" });
-
-        var ax = so.axisObs || null;
-        if (ax && ax.ok) {
-          cards.push({ label: "連携の記録だけで判定したら",
-            value: ax.unknown2Days + NB + "/" + NB + ax.windowDays + NB + "日",
-            sub: "判定できない項目が" + NB + "2" + NB + "つ以上になる日（記録の無い日も数えています）", st: "unknown" });
-        } else {
-
-          var axWhy = !ax ? "retry" : (ax.reason === "no_age" ? "age" : (ax.reason === "no_rows" ? "rows" : "retry"));
-          cards.push({ label: "連携の記録だけで判定したら", value: "—",
-            sub: axWhy === "age" ? "まだ測れていません（生年月日を設定すると出ます）"
-              : (axWhy === "rows" ? "まだ測れていません（記録がそろうと出ます）"
-                : "まだ測れていません（次の取り込みで測り直します）"), st: "unknown" });
-        }
-      } else if (so) {
-        cards.push({ label: "ねむりの記録の読み取り", value: "—",
-          sub: (so.reason === "no_rows" ? "対象の日にまだ記録がありません" : "まだ測れていません"), st: "unknown" });
-      }
-      box.innerHTML = cards.map(function (c) {
-        return '<div class="kpi-card diag-card st-' + c.st + '"><div class="k-label">' + escHtml(c.label) + '</div>'
-          + '<div class="k-value u-tnum">' + escHtml(c.value) + '</div>'
-          + (c.sub ? '<div class="k-sub">' + escHtml(c.sub) + '</div>' : '') + '</div>';
-      }).join('');
-      renderDiagRef(d);
-    }
-
-    function renderDiagRef(d) {
-      var p = el('diagRef');
-      if (!p) return;
-      if (!d || !d.lastEvalDate) { p.hidden = true; p.textContent = ''; return; }
-
-      p.textContent = '参考: 評価はぴよログ連携の記録から 1 時間ごとに出しています。最新の評価は ' + shortDate(d.lastEvalDate) + ' の記録です'
-        + (d.gapDays != null ? '（' + d.gapDays + ' 日前）' : '');
-      p.hidden = false;
-    }
-
-    var OPS_LABEL = {
-      ingest_fatal:      '記録の取り込みが最後まで進みませんでした（翌晩に自動で再試行します）',
-      format_error:      '取り込んだファイルの形式を読み取れませんでした（そのファイルは保留にして先へ進みます）',
-      archive_fail:      '取り込み済みファイルの自動整理が続けて失敗しています（取り込みと配信は続いています）',
-      eval_cache_corrupt:'保存済みの評価データを読み取れませんでした（次の取り込みで作り直されます）',
-      send_fail:         'LINE への送信が届きませんでした（次の配信で再度お届けします）',
-      quota_stop:        '今月の LINE 通知が上限に達したため送信を休止しました（翌月に自動で再開します）',
-      permanent_partial: '途中までで止まっている記録の日があります（配信と評価はそのまま続きます）',
-      axis_constant:     '評価の一部がずっと同じ結果になっています（設定の見直し候補・配信は続きます）',
-      trigger_missing:   '配信の予約が入っていませんでした（次の取り込みで自動的に入れ直します）',
-      trigger_degraded:  '配信設定に読み取れない値があり、既定の設定で動いています（配信は出ます）',
-      trigger_healed:    '配信の予約が消えていたため自動で入れ直しました（対応は不要です）',
-      no_arrival:        'ぴよログの自動送信が届きませんでした（次回の送信を待ちます）',
-      no_usable_day:     '記録は届いていますが、まだその日の途中までのため評価できていません（夜おそめの書き出しで揃います）',
-      write_fail:        '記録の保存に失敗しました（翌晩に自動で再試行します）',
-      future_rows_deleted:'動作確認用に入っていた架空の日付の行を片づけました（記録には影響しません）',
-
-      feed_no_url:       'ぴよログ連携の URL が設定されていません（設定タブで登録すると定期的な取り込みが始まります）',
-      feed_rate_limited: 'ぴよログ側の受付が混み合っていたため、今回の取り込みを見送りました（次回に自動で再試行します）',
-      feed_unauthorized: 'ぴよログ連携の URL が受け付けられませんでした（失効の可能性・設定タブで新しい URL を登録すると再開します）',
-      feed_error:        'ぴよログからの取り込みが完了しませんでした（次回に自動で再試行します）',
-      feed_parse_error:  'ぴよログの応答を読み取れませんでした（次回に自動で再試行します・続く場合はぴよログ側の記録の形が変わった可能性）',
-      feed_unknown_type: '取り込み対象外の種類の記録がありました（記録は保存せず、件数だけ残しています）',
-      feed_unit_unknown: '量の単位を読み取れない授乳記録がありました（回数として扱い、量は空のままにしています）',
-      feed_truncated:    '一度に届いた記録が多かったため一部を次回に回しました（取り込みは続いています）',
-      feed_stale:        'ぴよログからの取り込みが続けて失敗しています（自動で再試行を続けます）',
-      feed_gap:          '取り込みの記録に空いている日があります（評価はある記録だけで計算しています）',
-      feed_lock_busy:    '別の取り込みが動いていたため今回は見送りました（次回に自動で再試行します）',
-      notes_capacity:    'メモが上限に達したため、新しいメモは追加されませんでした（済にしたメモは数に入りません）',
-      feed_recovered:    'ぴよログからの取り込みが再開しました（対応は不要です）',
-      feed_schema_mismatch:'ぴよログから届いた記録をひとつも読み取れませんでした（ぴよログ側の記録の形が変わった可能性・次回に自動で再試行します）',
-      feed_record_dropped:'読み取れない記録がいくつかありました（読めた分だけ保存し、取り込みは続いています）',
-      feed_void_capped:  'ぴよログで消えた記録が一度に多く見つかったため、評価から外さずに残しました（消した記録が多い場合は、そのままで評価に入ります）',
-      feed_temp_unreadable:'体温の記録に読み取れないものがありました（読めた記録だけで平熱を計算しています）',
-      feed_growth_unreadable:'体重の記録に読み取れないものがありました（読めた記録だけで授乳量の目安を計算しています・ひとつも読めなかった回は体重を使わずに出しています）'
-    };
-
-    var OPS_AXIS_JA = { wakeUp: '起床', bedtime: '就寝', lastFeed: 'ラストミルク',
-                        nightFeed: '夜間授乳', lunchNap: 'ランチ昼寝', napTotal: '昼寝合計' };
-
     var FEED_STATUS_LABEL = {
+      unauthorized: '止まっています（新しい URL を保存すると再開します）',
       ok: '取り込めています', delayed: '少し遅れています（自動で再試行中）', stale: '止まっているかも（自動で再試行中）',
-      unconfigured: '未設定（設定タブで登録できます）', paused: '一時停止中（設定タブで戻せます）',
+      unconfigured: '未設定（持ち主が設定タブで登録すると始まります）', paused: '一時停止中（記録の取り込みを止めています）',
       unknown: 'まだ取り込みがありません（登録後の最初の取り込みを待っています）'
     };
 
     function feedNextIngestText_() {
       var n = (DIAG && DIAG.feed && Number(DIAG.feed.everyMinutes)) || 0;
       return n > 0 ? '最大 ' + n + ' 分後' : '次の定期の取り込み';
-    }
-    function opsDetailText(code, detail) {
-      var d = String(detail == null ? '' : detail).trim();
-      if (!d) return '';
-      if (code === 'permanent_partial') return d + ' 日';
-      if (code === 'future_rows_deleted') return d + ' 行';
-      if (code === 'quota_stop') return '上限 ' + d + ' 通';
-      if (code === 'axis_constant') {
-
-        var axes = d.split(' ')[0].split('/').map(function (k) { return OPS_AXIS_JA[k] || k; });
-        return axes.join('・');
-      }
-      return '';
-    }
-    function renderOpsEvents(d) {
-      var box = el('opsEvents');
-      if (!box) return;
-      var ev = (d && d.opsEvents) || [];
-      if (!ev.length) {
-
-        box.innerHTML = (d && d.lastEvalDate)
-          ? '<div class="empty">記録しておくべき出来事はありません（最終取込 ' + escHtml(d.lastEvalDate) + ' 時点）</div>'
-          : '<div class="empty">まだ記録が届いていないため、判定できていません</div>';
-        return;
-      }
-      var rest = (d && d.opsTotal != null) ? Math.max(0, d.opsTotal - ev.length) : 0;
-      var items = ev.map(function (e) {
-        var label = OPS_LABEL[e.code] || e.code;
-        var when = String(e.ts || '').slice(0, 16);
-        var det = opsDetailText(e.code, e.detail);
-
-        var rep = (e.count > 1) ? (' ×' + e.count) : '';
-        var repTitle = (e.count > 1) ? (String(e.firstTs || '').slice(5, 16) + ' から ' + e.count + ' 回') : '';
-        return '<li class="ops-item"><time class="ops-when u-tnum" datetime="' + escHtml(String(e.ts || '')) + '"'
-          + (repTitle ? ' title="' + escHtml(repTitle) + '"' : '') + '>'
-          + escHtml(when) + escHtml(rep) + '</time>'
-          + '<span class="ops-text">' + escHtml(label) + (det ? '（' + escHtml(det) + '）' : '') + '</span></li>';
-      }).join('');
-      box.innerHTML = '<ul class="ops-list" role="list" aria-labelledby="opsHead">' + items + '</ul>'
-        + (rest > 0 ? '<div class="ops-more">ほかに ' + rest + ' 種類（すべて記録シート ops_log に残しています）</div>' : '');
-    }
-
-    function boolish(v) { return v === true || v === 1 || /^true$/i.test(String(v)); }
-    function reasonLabel(r) {
-      if (!r) return '';
-
-      var m = { quota_exceeded: '通数上限のため送信スキップ', no_token: 'トークン未設定', no_recipients: '宛先未設定', already_sent: '当日送信済み',
-                stale_reminder: 'エクスポート催促（廃止・T-422）', stale_quota_exceeded: '催促を通数上限のためスキップ（廃止・T-422）',
-                invalid_date_key: '日付キーが不正のためスキップ', no_data: '集計対象の記録なし',
-                no_eval_cache: '前日の評価データなし', eval_cache_corrupt: '前日の評価データが壊れていました',
-                stale_no_token: '催促: トークン未設定（廃止・T-422）', stale_no_recipients: '催促: 宛先未設定（廃止・T-422）',
-                stale_invalid_date_key: '催促: 日付キー不正（廃止・T-422）' };
-      return m[r] || ('理由: ' + r);
-    }
-    function renderNotifLog() {
-      var box = el('notifLog');
-      if (!box) return;
-      if (!NOTIF_LOG.length) {
-        box.innerHTML = '<div class="empty">まだ送信記録がありません。朝・週次の通知が始まると、送信した日時・内容・結果がここに記録されます。</div>';
-        return;
-      }
-      var rows = NOTIF_LOG.slice().reverse();
-      box.innerHTML = rows.map(function (r) {
-        var sentN = Number(r.sent) || 0;
-        var skipped = boolish(r.skipped);
-        var status, statusColor;
-
-        if (skipped) { status = '送信スキップ'; statusColor = 'var(--badge-warn)'; }
-        else if (sentN > 0) { status = '送信 ' + sentN + '件'; statusColor = 'var(--badge-good)'; }
-        else { status = '送信失敗'; statusColor = 'var(--badge-bad)'; }
-        var when = r.timestamp ? escHtml(r.timestamp) : escHtml(r.date);
-        var scoreText = (r.overall == null || r.overall === '') ? '' : '<span class="l-score u-tnum">' + escHtml(r.overall) + '点</span>';
-        var alt = r.altText ? '<div class="l-summary">' + escHtml(r.altText) + '</div>' : '';
-        var meta = [];
-        if (r.date) meta.push('対象日 ' + escHtml(r.date));
-        var rl = reasonLabel(r.reason);
-        if (rl) meta.push(rl);
-        var metaHtml = meta.length ? '<div class="l-meta">' + meta.join('　/　') + '</div>' : '';
-        return '<div class="log-card"><div class="l-head"><span class="l-date u-tnum">' + when + '</span>'
-          + scoreText + '<span class="l-badge" style="background:' + statusColor + '">' + escHtml(status) + '</span></div>'
-          + alt + metaHtml + '</div>';
-      }).join('');
-    }
-
-    function renderMsgLog() {
-      var box = el('msgLog');
-      if (!box) return;
-      if (!SERIES.length) { box.innerHTML = '<div class="empty">まだ記録がありません。ぴよログの記録が蓄積されると表示されます。</div>'; return; }
-      var rows = SERIES.slice().reverse().slice(0, 30);
-      box.innerHTML = rows.map(function (d) {
-        var cls = gradeClassOf(d);
-        var badge = (d.score == null)
-          ? '<span class="l-badge" style="background:var(--badge-warn)">' + (d.gated ? '蓄積期間' : '評価準備中') + '</span>'
-          : '<span class="l-badge" style="background:' + gradeColorOf(d) + '">' + escHtml(d.grade || '判定') + '</span>';
-        var scoreText = (d.score == null) ? '' : '<span class="l-score u-tnum">' + escHtml(d.score) + '点</span>';
-
-        var thinBadge = (d.score != null && !d.partialDay && isThin(d))
-          ? '<span class="l-badge" style="background:var(--badge-warn)">参考値</span>' : '';
-        var summary = d.summary ? '<div class="l-summary">' + escHtml(d.summary) + '</div>' : '';
-        var meta = [];
-        if (d.wakeActual) meta.push('起床 ' + escHtml(d.wakeActual));
-        if (d.napTotalMin != null && d.napTotalMin !== '') meta.push('昼寝 ' + escHtml(d.napTotalMin) + '分');
-        if (d.nightFeedCount != null && d.nightFeedCount !== '') meta.push('夜間授乳 ' + escHtml(d.nightFeedCount) + '回');
-        var metaHtml = meta.length ? '<div class="l-meta">' + meta.join('　/　') + '</div>' : '';
-        return '<div class="log-card ' + cls + '"><div class="l-head"><span class="l-date u-tnum">' + escHtml(d.date) + '</span>'
-          + scoreText + thinBadge + badge + '</div>' + summary + metaHtml + '</div>';
-      }).join('');
     }
 
     var HOME_TAB_NAME = { 'tab-milk': 'ミルク・おむつ', 'tab-sleep': '睡眠', 'tab-gina': '評価', 'tab-care': '予定・メモ' };
@@ -3926,65 +3560,20 @@
       box.innerHTML = h.join('');
     }
 
-    function renderSysSummary() {
-      var s = el('sysSum');
-      if (!s) return;
-      var d = DIAG || {};
-      var f = d.feed || {};
-      var bits = ['ぴよログ連携: ' + (FEED_STATUS_LABEL[f.status] || FEED_STATUS_LABEL.unknown)];
-
-      s.textContent = bits.join('／');
-    }
-
     function renderHomeLive() {
       try { renderTodayBand(); } catch (e) {   }
       try { renderNextChips(); } catch (e2) {   }
       try { renderTodayNumbers(); } catch (e3) {   }
-      try { renderSysSummary(); } catch (e5) {   }
       try { renderBoard(); } catch (e6) {   }
+      try { renderFeedNotice(); } catch (e8) {   }
 
       if (!document.hidden && Date.now() - STANDBY_SLEEP_AT >= 600000) { try { loadSleepQuiet_(); } catch (e7) {   } }
     }
-
-    function setupDocs() {
-      var b = el('openDocs');
-      if (!b) return;
-      b.addEventListener('click', function () {
-        var w = window.open('', '_blank');
-        var msg = el('docsMsg');
-        if (w) w.document.write('<p style="font-family:sans-serif;padding:24px">文書を読み込んでいます…</p>');
-        msg.className = 'form-msg'; msg.textContent = '読み込んでいます…';
-        GinaGate.call('docs', []).then(function (r) {
-
-          if (!w) { msg.className = 'form-msg err'; msg.textContent = '新しいタブを開けませんでした（ポップアップを許可してください）。'; return; }
-          w.opener = null;
-          w.document.open();
-          w.document.write('<!doctype html><meta charset="utf-8"><title>ドキュメント</title><style>html,body{margin:0;height:100%}body{display:flex;flex-direction:column}iframe{border:0;width:100%;flex:1}button{align-self:flex-end;margin:6px;min-height:44px;padding:0 18px;font:inherit}</style>');
-          w.document.close();
-          var fr = w.document.createElement('iframe');
-          fr.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
-          fr.setAttribute('title', 'ドキュメント');
-          fr.srcdoc = (r && r.html) || '';
-          var cl = w.document.createElement('button');
-          cl.type = 'button'; cl.textContent = '閉じる';
-          cl.addEventListener('click', function () { w.close(); });
-          w.document.body.appendChild(cl);
-          w.document.body.appendChild(fr);
-          msg.className = 'form-msg ok'; msg.textContent = '新しいタブで開きました。';
-        }, function () {
-          if (w) w.close();
-          msg.className = 'form-msg err'; msg.textContent = '文書を読み込めませんでした。通信を確かめてもう一度押してください。';
-        });
-      });
-    }
-
     function setupHome() {
       var panel = el('tab-home');
       if (!panel || !panel.addEventListener) return;
       panel.addEventListener('click', function (e) {
         var b = e.target && e.target.closest ? e.target.closest('[data-goto]') : null;
-
-        if (b && b.getAttribute('data-goto') === 'tab-settings') { var adv0 = el('advSettings'); if (adv0) adv0.open = true; }
         if (!b) return;
         activateTab(b.getAttribute('data-goto'), true);
         try { window.scrollTo(0, 0); } catch (e2) {   }
@@ -4251,11 +3840,7 @@
         if (panel.hidden) { GR_THEME_STALE = true; return; }
         grRedraw();
       }
-      if (window.matchMedia) {
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        if (mq.addEventListener) mq.addEventListener('change', redrawTheme);
-        else if (mq.addListener) mq.addListener(redrawTheme);
-      }
+      document.addEventListener('gina:theme', redrawTheme);
       if (panel && typeof MutationObserver === 'function') {
         new MutationObserver(function () { if (!panel.hidden && GR_THEME_STALE) redrawTheme(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
       }
@@ -4837,11 +4422,7 @@
         slRedraw();
         try { renderSleepForecast(); } catch (e) {   }
       }
-      if (window.matchMedia) {
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        if (mq.addEventListener) mq.addEventListener('change', redrawTheme);
-        else if (mq.addListener) mq.addListener(redrawTheme);
-      }
+      document.addEventListener('gina:theme', redrawTheme);
       if (panel && typeof MutationObserver === 'function') {
         new MutationObserver(function () { if (!panel.hidden && SL_THEME_STALE) redrawTheme(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
       }
@@ -4989,7 +4570,6 @@
       try { renderSummary(); } catch (e) { el('summary').innerHTML = '<div class="empty">サマリーの表示に失敗しました。</div>'; }
       try { renderTodayEval(); } catch (e) {   }
       try { renderWeekKpi(); } catch (e) {   }
-      try { renderDiagnostics(); } catch (e) {   }
       try { renderCare(); } catch (e) {   }
       try { renderIntake(); } catch (e) {   }
       try { renderBoard(); } catch (e) {   }
@@ -5003,16 +4583,9 @@
         if (rb) rb.addEventListener('click', function () { refreshNow('click'); });
       });
 
-      try { renderOpsEvents(DIAG || {}); } catch (e) {   }
-      try { renderSysSummary(); } catch (e) {   }
-      try { renderNotifLog(); } catch (e) {   }
-      try { renderMsgLog(); } catch (e) {   }
-
-      setupForm();
       setupSettings();
       try { setupTrend(); } catch (e) {   }
       try { setupPlan(); } catch (e) {   }
-      try { setupDocs(); } catch (e) {   }
       try { setupHome(); } catch (e) {   }
       setupTabs();
       watchTheme();
@@ -5024,7 +4597,7 @@
       try { syncThemeColor_(); } catch (eT2) {   }
       try { setupAppBack(); } catch (eB) {   }
       try { setupAppInstall(); } catch (eA) {   }
-      try { renderSigninStats(); } catch (eS) {   }
+      try { setupThemeSeg(); } catch (eTh) {   }
     }
 
     var APP_PROMPT = null;
@@ -5040,12 +4613,35 @@
     function appMode_() {
       return !!window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches);
     }
+
+    function renderThemeSeg_() {
+      var seg = el('themeSeg'); if (!seg || !window.GinaTheme) return;
+      var p = window.GinaTheme.pref();
+      Array.prototype.forEach.call(seg.querySelectorAll('button[data-theme-pref]'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-theme-pref') === p ? 'true' : 'false');
+      });
+    }
+    function setupThemeSeg() {
+      var seg = el('themeSeg'); if (!seg || !window.GinaTheme) return;
+      seg.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button[data-theme-pref]') : null;
+        if (!b) return;
+        window.GinaTheme.set(b.getAttribute('data-theme-pref'));
+        renderThemeSeg_();
+      });
+      window.addEventListener('storage', function (e) { if (e.key === 'gina.theme.v1') renderThemeSeg_(); });
+      renderThemeSeg_();
+    }
     function renderAppInstall() {
       var b = el('appInstall'), n = el('appNote'); if (!b || !n) return;
+      var row = el('appInstallRow');
+      var inShell = !!(window.GinaGate && GinaGate.isNativeShell && GinaGate.isNativeShell(window));
+      if (row) row.hidden = inShell;
+      if (inShell) { b.hidden = true; return; }
       var inApp = appMode_();
       b.hidden = inApp || !APP_PROMPT;
       n.textContent = inApp ? 'アプリとして開いています。'
-        : APP_DONE ? '入れました。ホーム画面の「育児ログ」から開けます。'
+        : APP_DONE ? '入れました。ホーム画面の「' + brandName_() + '」から開けます。'
         : (APP_PROMPT ? 'ホーム画面から、全画面で開けます。' : 'ホーム画面から、全画面で開けます。Android の Chrome では、右上の ⋮ から「ホーム画面に追加」を選びます。');
     }
     function setupAppInstall() {
@@ -5076,16 +4672,6 @@
         armed = false;
         if (!appBack_()) window.history.back();
       });
-    }
-
-    function renderSigninStats() {
-      var box = el('signinStats'); if (!box || !GinaGate.stats) return;
-      var s = GinaGate.stats(), days = Object.keys(s).filter(function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort().reverse();
-      var n = function (v) { v = Number(v); return isFinite(v) && v > 0 ? Math.round(v) : 0; };
-      box.innerHTML = days.length ? '<table class="ss u-tnum"><thead><tr><th scope="col">日付</th><th scope="col">試した</th><th scope="col">自動</th><th scope="col">平均</th><th scope="col">押した</th><th scope="col">画面</th></tr></thead><tbody>' + days.map(function (k) {
-        var d = s[k] || {}, auto = n(d.auto), m = /^\d{4}-(\d{2})-(\d{2})/.exec(k);
-        return '<tr><td>' + (+m[1]) + '/' + (+m[2]) + '</td><td>' + n(d.attempt) + '</td><td>' + auto + '</td><td>' + (auto ? (n(d.ms) / auto / 1000).toFixed(1) + '秒' : '—') + '</td><td>' + n(d.button) + '</td><td>' + n(d.gate) + '</td></tr>';
-      }).join('') + '</tbody></table>' : '<p class="settings-note">まだ記録がありません</p>';
     }
 
     var DASH_TITLE = '';
@@ -5128,9 +4714,7 @@
         applyPayload(p);
 
         [renderTodayBand, renderNextChips, renderTodayNumbers, renderEvalAsOf, renderDayBand,
-          renderSummary, renderTodayEval, renderWeekKpi, renderDiagnostics, renderCare, renderIntake, renderSysSummary,
-          renderNotifLog].forEach(function (f) { try { f(); } catch (e) {   } });
-        try { renderOpsEvents(DIAG || {}); } catch (e2) {   }
+          renderSummary, renderTodayEval, renderWeekKpi, renderCare, renderIntake].forEach(function (f) { try { f(); } catch (e) {   } });
       }, function () {   });
     }
 
@@ -5153,7 +4737,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) { try { if (d.open) d.close(); } catch (e) {   } d.replaceChildren(); });
       el('app').hidden = true;
       el('app').replaceChildren();
-      SERIES = []; KPI7 = []; SCORE_TREND = null; CHART = { labels: [] }; NOTIF_LOG = []; PRED = null; INTAKE = null; DIAG = {};
+      SERIES = []; KPI7 = []; SCORE_TREND = null; CHART = { labels: [] }; PRED = null; INTAKE = null; DIAG = {};
       TODAY = { ok: false }; TODAY_EVAL = { ok: false, axes: [] }; SLEEP = null; GROWTH = null; PLAN = null; WD_RECENT = {}; DASH_TITLE = ''; TEMP = null;
       try { applyDashTitle_(); } catch (e2) {   }
     }
@@ -5247,12 +4831,41 @@
       return out;
     }
 
-    function standbyFootText(fresh, feedStatus) {
-      var bits = [];
-      if (fresh) bits.push(fresh + ' に記録を確認');
-      if (feedStatus && feedStatus !== 'ok') bits.push('ぴよログ連携: ' + (FEED_STATUS_LABEL[feedStatus] || FEED_STATUS_LABEL.unknown));
+    function feedState_(feed) {
+      feed = feed || {};
+      return (feed.lastStatus === 'unauthorized' && feed.status !== 'paused' && feed.status !== 'unconfigured') ? 'unauthorized' : (feed.status || '');
+    }
+
+    function feedLastOkText_(feed) {
+      var m = /^\d{4}-(\d{2})-(\d{2}) (\d{1,2}:\d{2})/.exec(String((feed || {}).lastOkAt || ''));
+      return m ? '最後に取り込めたのは ' + (+m[1]) + '/' + (+m[2]) + ' ' + m[3] : '';
+    }
+
+    function standbyFootText(fresh, feed) {
+      var bits = [], st = feedState_(feed), last = feedLastOkText_(feed);
+      if (!st || st === 'ok') { if (fresh) bits.push(fresh + ' に記録を確認'); }
+      else {
+        bits.push('ぴよログ連携: ' + (FEED_STATUS_LABEL[st] || FEED_STATUS_LABEL.unknown));
+        if (last && st !== 'unknown') bits.push(last);
+      }
       bits.push('見通しは推定です');
       return bits.join('　／　');
+    }
+
+    function feedNotice_(feed, owner) {
+      var st = feedState_(feed), last = feedLastOkText_(feed), t = '';
+      if (st === 'unauthorized') {
+        t = owner ? 'ぴよログの URL が使えなくなっています。設定タブの「ぴよログ連携と見る人」で新しい URL を保存すると再開します。'
+                  : 'ぴよログからの取り込みが止まっています。持ち主が新しい URL を保存すると再開します。';
+      } else if (st === 'stale') t = 'ぴよログからの取り込みが止まっているかもしれません（自動で再試行中）。';
+      return t ? t + (last ? last + ' です。' : '') : '';
+    }
+    function renderFeedNotice() {
+      var n = el('feedNotice'), adv = el('advSettings');
+      if (!n) return;
+      var t = feedNotice_((DIAG || {}).feed, !!(adv && !adv.hidden));
+      if (n.textContent !== t) n.textContent = t;
+      n.hidden = !t;
     }
 
     function boardNext(t, pred, nowMin) {
@@ -5721,7 +5334,7 @@
       });
       wdBody_('r_temp', tempTileBody(TEMP));
 
-      var f = el('bdFoot'), ft = standbyFootText(STANDBY_FRESH, ((DIAG || {}).feed || {}).status);
+      var f = el('bdFoot'), ft = standbyFootText(STANDBY_FRESH, (DIAG || {}).feed);
       if (f && f.textContent !== ft) f.textContent = ft;
       try { renderStatus(); } catch (eSt) {   }
       document.documentElement.classList.toggle('sb-night', KEEP.on && !!m.night);
@@ -6038,7 +5651,6 @@
       SCORE_TREND = p.scoreTrend || null;
       CHART = p.chartSeries || CHART;
       THIN_COV = (typeof p.thinCoverage === 'number') ? p.thinCoverage : THIN_COV;
-      NOTIF_LOG = p.notifLog || [];
       PRED = p.prediction || PRED;
       INTAKE = p.intake || INTAKE;
       TEMP = p.temperature || null;
@@ -6058,7 +5670,7 @@
       signedout: '別のタブでログアウトしました。続けるには、もう一度ログインします。',
       loading: '記録を読み込んでいます…（10 秒ほどかかることがあります）',
       expired: 'ログインの有効期限が切れました。もう一度ログインすると、続きから表示します。',
-      denied: 'このアカウントは登録されていません。持ち主に「設定・記録」タブの「ダッシュボードを見てよい Google アカウント」へ追加してもらってください。',
+      denied: 'このアカウントは登録されていません。持ち主に、設定タブの「ぴよログ連携と見る人」で追加してもらってください。',
       gis: 'Google のログイン部品を読み込めませんでした。通信を確かめて、もう一度試してください。',
       config: 'ログインの設定がまだです（OAuth クライアント ID が未設定）。持ち主が config.js を設定すると使えます。',
       local: '手元の確認用の画面です。ここではログインしません。記録は本番のページで見られます。',
