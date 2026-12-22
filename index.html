@@ -342,6 +342,94 @@
       .sub-btn { flex: 1 0 30%; padding: 0 6px; }
     }
 
+    .fd-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--sh-sm); padding: 14px; margin-bottom: 14px; }
+    .fd-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .fd-stage { min-height: 64px; padding: 6px 4px 8px; font: inherit; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card-2); color: var(--ink); cursor: pointer; text-align: center; }
+    .fd-stage[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .fd-stage b { display: block; font-size: 14px; }
+    .fd-stage span { display: block; font-size: 12px; }
+    .fd-now { color: var(--accent); font-weight: 700; }
+    .fd-bar { height: 6px; margin: 4px 6px 0; border: 1px solid var(--band-edge); border-radius: 3px; overflow: hidden; }
+    .fd-bar i { display: block; height: 100%; background: var(--accent); transition: width .4s ease; }
+    .fd-guide { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 12px 0 0; font-size: 13px; }
+    .fd-guide dt { font-weight: 700; white-space: nowrap; }
+    .fd-guide dd { margin: 0; }
+    .fd-week + .fd-week { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+    .fd-week h3, .fd-card h3 { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+    .fd-card h3 + .fd-list { margin-bottom: 14px; }
+    .fd-list { list-style: none; margin: 0; padding: 0; }
+    .fd-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; min-height: 54px; }
+    .fd-row + .fd-row { border-top: 1px solid var(--line); }
+    .fd-name { flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 1.4; }
+    .fd-name small { display: block; font-size: 12px; color: var(--sub); }
+    .fd-tg { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; min-width: 76px; padding: 0 8px; font: inherit; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--band-edge); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+    .fd-tg.fd-like { min-width: 66px; }
+    .fd-tg svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .fd-tg[aria-pressed="true"] { background: var(--badge-accent); border-color: var(--badge-accent); color: #fff; }
+    .fd-tg.fd-like[aria-pressed="true"] svg { fill: currentColor; }
+    :where(html[data-theme="dark"]) .fd-tg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .fd-ate[aria-pressed="false"] .fd-ck { display: none; }
+    .fd-tg:disabled { cursor: default; }
+    .fd-steps { margin: 0 0 10px; padding-left: 1.4em; font-size: 13px; }
+    .fd-paste textarea { width: 100%; min-height: 96px; padding: 10px; border: 1px solid var(--band-edge); border-radius: var(--r-sm); background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px; }
+    .fd-paste summary { min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .fd-paste summary::before { content: "＋"; margin-right: 6px; } .fd-paste details[open] > summary::before { content: "−"; }
+    .fd-lead { font-size: 14px; margin: 0 0 12px; }
+    .fd-prior { margin: 14px 0; } .fd-prior:empty { margin: 14px 0 0; } .fd-prior .eye-btn { min-height: 44px; } .fd-prior .eye-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+    #foodMsg:not(:empty) { position: sticky; bottom: 12px; z-index: 5; margin: 12px 0 0; padding: 10px 14px; background: var(--card); border: 1px solid var(--band-edge); border-radius: var(--r-sm); box-shadow: var(--sh-sm); }
+    .fd-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .fd-acts .eye-btn { min-height: 44px; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cal-head h2 { margin: 0; font-size: 16px; }
+    .cal-head .eye-btn { min-width: 44px; min-height: 44px; font-size: 20px; line-height: 1; }
+    .cal-head .eye-btn[aria-disabled="true"] { opacity: .45; border-color: var(--line); cursor: default; }
+    .cal-kinds { margin-bottom: 10px; }
+    .cal-kinds button { font-size: 12px; padding: 0 2px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .cal-dow { font-size: 12px; color: var(--sub); text-align: center; }
+    .cal-day { min-height: 54px; padding: 3px 1px; display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card-2); color: var(--ink); cursor: pointer; }
+    .cal-day:disabled { background: transparent; color: var(--sub); cursor: default; }
+    .cal-day .cal-n { font-size: 13px; line-height: 1.3; }
+    .cal-day[data-today="1"] .cal-n { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .cal-day[aria-pressed="true"] { border-color: var(--accent); background: var(--card); box-shadow: inset 0 0 0 1px var(--accent); }
+    .cal-dots { display: grid; grid-template-columns: 8px 8px; gap: 6px; min-height: 9px; }
+    .cal-v { font-size: 12px; line-height: 1.3; min-height: 1.3em; font-weight: 700; }
+    .cal-v[data-k] { color: var(--kc); }
+    .cal-mk { display: inline-block; width: 8px; height: 8px; background: var(--kc); border-radius: 50%; }
+    .cal-mk[data-k="poop"], .cal-mk[data-k="solid"] { border-radius: 1px; }
+    .cal-mk[data-k="solid"] { transform: rotate(45deg) scale(.88); }
+    .cal-mk[data-k="sleep"] { height: 4px; align-self: center; border-radius: 1px; }
+    [data-k="milk"] { --kc: var(--c-milk); } [data-k="pee"] { --kc: var(--c-diaper); } [data-k="poop"] { --kc: var(--c-temp); }
+    [data-k="solid"] { --kc: var(--c-weight); } [data-k="sleep"] { --kc: var(--c-sleep); }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 12px; color: var(--ink); }
+    .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .cal-lanes { margin: 10px 0; }
+    #calDay h3, #foodReadMsg { scroll-margin: 80px 0 calc(var(--tabbar-h) + 24px); }
+    .cal-lane { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: center; gap: 8px; min-height: 26px; font-size: 12px; }
+    .cal-tr { position: relative; height: 16px; border-bottom: 1px solid var(--band-edge); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 25% 100%; }
+    .cal-tr i { position: absolute; bottom: 0; background: var(--kc); }
+    .cal-hrs { position: relative; height: 18px; font-size: 12px; color: var(--sub); }
+    .cal-hrs span { position: absolute; transform: translateX(-50%); }
+    .cal-hrs span:first-child { transform: none; } .cal-hrs span:last-child { transform: translateX(-100%); }
+    .cal-sum { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 6px 10px; margin: 0; font-size: 13px; }
+    .cal-sum dt { display: flex; align-items: center; gap: 6px; font-weight: 700; align-self: start; }
+    .cal-sum dd { margin: 0; } .cal-sum dd small { display: block; font-size: 12px; color: var(--sub); }
+    @media (min-width: 721px) {
+      .fd-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+      .cal-day { min-height: 62px; }
+      .cal-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+      .cal-wrap[hidden] { display: none; }
+    }
+    @media (max-width: 720px) {
+      #foodMsg:not(:empty) { bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom)); }
+      #calDay h3 { scroll-margin-bottom: calc(var(--tabbar-h) + 240px); }
+    }
+    @media (max-width: 720px) and (max-height: 820px) { #calDay h3 { scroll-margin-bottom: calc(var(--tabbar-h) + 110px); } }
+    @media (max-width: 480px) { #calBody > .fd-card:first-child { padding: 14px 8px; } .cal-grid { gap: 2px; } }
+    @media (prefers-reduced-motion: reduce) { .fd-bar i { transition: none; } }
+
     .av-stack { position: relative; display: inline-block; aspect-ratio: 1 / 1; }
     .av-stack > .av-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
     .wd-ic-img .av-stack { width: 28px; height: 28px; }
@@ -361,7 +449,9 @@
     .av-stack.st-img, .av-stack.wd-baby { -webkit-mask-image: none; mask-image: none; }
 
     .wd-ic-img .av-stack, .we-ic .av-stack, .st-meters .av-stack { overflow: hidden; }
-    .wd-ic-img .av-layer, .we-ic .av-layer, .st-meters .av-layer { transform: scale(1.45); transform-origin: 50% 9%; }
+    .wd-ic-img .av-layer, .we-ic .av-layer, .st-meters .av-layer { transform: scale(1.45); transform-origin: 50% 3%; }
+
+    .av-stack[data-av-outfit="cotton"] > .av-layer:last-child { -webkit-mask-image: radial-gradient(ellipse 24% 25.5% at 50% 37%, black 97%, transparent), linear-gradient(transparent 49%, black 49%); mask-image: radial-gradient(ellipse 24% 25.5% at 50% 37%, black 97%, transparent), linear-gradient(transparent 49%, black 49%); }
 
     .st-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
     .st-stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -396,8 +486,8 @@
       html.standby:not(.sb-peek) .st-facts b { font-size: 24px; }
     }
 
-    .board, dialog.drawer { --c-sleep: #3b3f8c; --c-milk: #a8530a; --c-diaper: #0f6b78; --c-weight: #1d7a4d; --c-temp: #8c4a46; --c-plan: #7a3b8c; --c-baby: #b03a6a; --c-time: #4a5568; }
-    :where(html[data-theme="dark"]) .board, :where(html[data-theme="dark"]) dialog.drawer { --c-sleep: #b3b7ff; --c-milk: #e8a868; --c-diaper: #5cc4d0; --c-weight: #4cae7e; --c-temp: #e3a9a4; --c-plan: #cfa6ea; --c-baby: #f29bb9; --c-time: #a7abbe; }
+    #tab-food, #tab-cal, .board, dialog.drawer { --c-sleep: #3b3f8c; --c-milk: #a8530a; --c-diaper: #0f6b78; --c-weight: #1d7a4d; --c-temp: #8c4a46; --c-plan: #7a3b8c; --c-baby: #b03a6a; --c-time: #4a5568; }
+    :where(html[data-theme="dark"]) #tab-food, :where(html[data-theme="dark"]) #tab-cal, :where(html[data-theme="dark"]) .board, :where(html[data-theme="dark"]) dialog.drawer { --c-sleep: #b3b7ff; --c-milk: #e8a868; --c-diaper: #5cc4d0; --c-weight: #4cae7e; --c-temp: #e3a9a4; --c-plan: #cfa6ea; --c-baby: #f29bb9; --c-time: #a7abbe; }
     html.standby.sb-night:not(.sb-peek) .board, html.standby.sb-night:not(.sb-peek) dialog.drawer { --c-sleep: #b3b7ff; --c-milk: #e8a868; --c-diaper: #5cc4d0; --c-weight: #4cae7e; --c-temp: #e3a9a4; --c-plan: #cfa6ea; --c-baby: #f29bb9; --c-time: #a7abbe; }
     .wd[data-cat="sleep"] { --wc: var(--c-sleep); } .wd[data-cat="milk"] { --wc: var(--c-milk); }
     .wd[data-cat="diaper"] { --wc: var(--c-diaper); } .wd[data-cat="weight"] { --wc: var(--c-weight); } .wd[data-cat="temp"] { --wc: var(--c-temp); }
@@ -856,7 +946,7 @@
 
     .summary.today-eval { box-shadow: none; border: 1px dashed var(--band-edge); border-radius: 14px; }
 
-    .chart-card, .kpi-card, .form-card, .plan-card, .intake-chart, .next-chip { box-shadow: none; border-radius: 14px; }
+    .chart-card, .kpi-card, .form-card, .plan-card, .intake-chart, .next-chip, .fd-card { box-shadow: none; border-radius: 14px; }
 
     :where(html[data-theme="dark"]) .summary, :where(html[data-theme="dark"]) .band-card { box-shadow: inset 0 0 0 1px var(--line), var(--sh-md); }
     :where(html[data-theme="dark"]) .summary.today-eval { box-shadow: none; }
@@ -1050,11 +1140,14 @@
     </header>
 
     <nav class="tabbar" role="tablist" aria-label="ダッシュボードのビュー切替">
-      <button class="tab-btn" type="button" role="tab" id="tab-data-tab" data-group="data" aria-controls="tab-home" aria-selected="true" aria-label="データ（まとめ・ミルク・おむつ・睡眠・ジーナ式・予定・メモ）">
+      <button class="tab-btn" type="button" role="tab" id="tab-data-tab" data-group="data" aria-controls="tab-home" aria-selected="true" aria-label="データ（まとめ・ミルク・おむつ・睡眠・カレンダー・評価・予定・メモ）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="tab-lbl">データ</span>
       </button>
       <button class="tab-btn" type="button" role="tab" id="tab-status-tab" data-tab="tab-status" aria-controls="tab-status" aria-selected="false" aria-label="ようす（赤ちゃんの今のようす）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M9.5 14.5c1.4 1.2 3.6 1.2 5 0"/><path d="M12 3.5c-1 1-1 2.5 0 3"/></svg><span class="tab-lbl">ようす</span>
+      </button>
+      <button class="tab-btn" type="button" role="tab" id="tab-food-tab" data-tab="tab-food" aria-controls="tab-food" aria-selected="false" aria-label="離乳食（食べたもの・これからの計画）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-5.5 8.3V21h-7v-1.7A9 9 0 0 1 3 11z"/><path d="M13 11l6-8"/></svg><span class="tab-lbl">離乳食</span>
       </button>
       <button class="tab-btn" type="button" role="tab" id="tab-settings-tab" data-tab="tab-settings" aria-controls="tab-settings" aria-selected="false" aria-label="設定（かんたん設定・赤ちゃんの見た目・アプリとして使う）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.9-1.5-1.9-3.3-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 1.5h-4l-.5 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-1.9 3.3 1.9 1.5a7.6 7.6 0 0 0 0 3l-1.9 1.5 1.9 3.3 2.3-.9a7.6 7.6 0 0 0 2.6 1.5L10 22.5h4l.5-2.6a7.6 7.6 0 0 0 2.6-1.5l2.3.9 1.9-3.3z"/></svg><span class="tab-lbl">設定</span>
@@ -1071,11 +1164,14 @@
       <button class="sub-btn" type="button" role="tab" id="tab-sleep-tab" data-tab="tab-sleep" aria-controls="tab-sleep" aria-selected="false" aria-label="睡眠（今日の見通し・推移・同じ月齢の目安）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="tab-lbl">睡眠</span>
       </button>
+      <button class="sub-btn" type="button" role="tab" id="tab-cal-tab" data-tab="tab-cal" aria-controls="tab-cal" aria-selected="false" aria-label="カレンダー（日ごとの記録）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span class="tab-lbl">カレンダー</span>
+      </button>
       <button class="sub-btn" type="button" role="tab" id="tab-gina-tab" data-tab="tab-gina" aria-controls="tab-gina" aria-selected="false" aria-label="評価（評価した日の帯・グラフ）">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span class="tab-lbl">評価</span>
       </button>
       <button class="sub-btn" type="button" role="tab" id="tab-care-tab" data-tab="tab-care" aria-controls="tab-care" aria-selected="false" aria-label="予定・メモ（ケアの目安・わが家の予定・メモ）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/></svg><span class="tab-lbl">予定・<wbr>メモ</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="tab-lbl">予定・<wbr>メモ</span>
       </button>
     </div>
 
@@ -1086,7 +1182,7 @@
       <section id="board" class="board" aria-label="ひと目ボード">
 
         <div class="wd-grid" id="wdGrid">
-          <div class="wd wd-face" id="wd-baby" data-wd="baby" data-cat="baby" data-name="ようす" style="--wb:12" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/baby/calm.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">ようす</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-baby"></span></div>
+          <div class="wd wd-face" id="wd-baby" data-wd="baby" data-cat="baby" data-name="ようす" style="--wb:12" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"></span><span class="wd-t">ようす</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-baby"></span></div>
           <div class="wd wd-big" id="wd-clock" data-wd="clock" data-cat="time" data-name="時計" style="--wb:14"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/clock.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">時計</span></span><span class="wd-b" id="wdb-clock"></span></div>
           <div class="wd wd-big" id="wd-sleepNow" data-wd="sleepNow" data-cat="sleep" data-name="ねむり" style="--wb:26" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/awake.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">ねむり</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-sleepNow"></span></div>
           <div class="wd wd-big" id="wd-feedLast" data-wd="feedLast" data-cat="milk" data-name="前回のミルク" style="--wb:20" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/milk.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">前回の<wbr>ミルク</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-feedLast"></span></div>
@@ -1182,7 +1278,7 @@
       <div class="st-wrap">
         <div class="st-stage">
           <div class="st-figure" id="stFigure" data-mood="happy">
-            <span id="stArt" class="st-art"><img class="st-img" src="assets/baby/happy.webp" alt="" width="512" height="512" decoding="async"></span>
+            <span id="stArt" class="st-art"></span>
             <span class="st-zz" aria-hidden="true">z<span>z</span><span>z</span></span>
           </div>
           <p class="st-msg" id="stMsg" role="status"></p>
@@ -1353,6 +1449,25 @@
       </div>
     </section>
 
+    <section id="tab-cal" class="tab-panel" role="tabpanel" aria-labelledby="tab-cal-tab" tabindex="0" hidden>
+      <div id="calState" class="empty" role="status">読み込んでいます</div>
+      <div id="calBody" class="cal-wrap" hidden>
+        <div class="fd-card">
+          <div class="cal-head">
+            <button type="button" class="eye-btn" id="calPrev" aria-label="前の月">‹</button>
+            <h2 id="calTitle" aria-live="polite"></h2>
+            <button type="button" class="eye-btn" id="calNext" aria-label="次の月">›</button>
+          </div>
+          <div class="seg cal-kinds" id="calKinds" role="group" aria-label="カレンダーに出すもの">
+            <button type="button" data-kind="all" aria-pressed="true">ぜんぶ</button><button type="button" data-kind="milk" aria-pressed="false">ミルク</button><button type="button" data-kind="diaper" aria-pressed="false">おむつ</button><button type="button" data-kind="solid" aria-pressed="false">離乳食</button><button type="button" data-kind="sleep" aria-pressed="false">睡眠</button>
+          </div>
+          <div id="calGrid" class="cal-grid" role="group" aria-label="日を選ぶ（矢印キーで移動）"></div>
+          <div id="calLegend" class="cal-legend"></div>
+        </div>
+        <div id="calDay" class="fd-card"></div>
+      </div>
+    </section>
+
     <section id="tab-gina" class="tab-panel" role="tabpanel" aria-labelledby="tab-gina-tab" tabindex="0" hidden>
       <p id="ginaAsOf" class="asof-note"></p>
 
@@ -1455,6 +1570,40 @@
       <div id="planMemo" class="plan-card"></div>
     </section>
 
+    <section id="tab-food" class="tab-panel" role="tabpanel" aria-labelledby="tab-food-tab" tabindex="0" hidden>
+      <div id="foodState" class="empty" role="status">読み込んでいます</div>
+      <div id="foodBody" hidden>
+        <h2 class="sec">これからの計画</h2>
+        <div id="foodPlan" class="fd-card"></div>
+        <div class="fd-card fd-paste" id="foodPaste">
+          <details>
+            <summary id="foodPasteSum">ぴよログのメモを貼って読み取る</summary>
+            <p class="settings-note">メモは自動では届きません。ときどき貼ると、食べたものがまとめて入ります。</p>
+            <ol class="fd-steps">
+              <li>ぴよログの「メニュー → 記録の出力 → データのエクスポート」でテキストを出して、コピーする</li>
+              <li>「コピーしたものを貼る」を押す（欄に貼って「読み取る」でも同じ）</li>
+            </ol>
+            <label class="u-sr" for="foodText">ぴよログのエクスポートを貼る欄</label>
+            <textarea id="foodText" autocomplete="off" placeholder="ここに貼り付け"></textarea>
+            <div class="fd-acts">
+              <button type="button" class="eye-btn" id="foodClip">コピーしたものを貼る</button>
+              <button type="button" class="plan-add" id="foodRead">読み取る</button>
+            </div>
+            <p id="foodReadMsg" class="form-msg ok" role="status"></p>
+            <p class="settings-note">離乳食のメモから食べものの名前だけを読み取ります。メモの文は残しません。</p>
+          </details>
+        </div>
+        <h2 class="sec">食べたもの</h2>
+        <div class="fd-card">
+          <div id="foodStage"></div>
+          <div id="foodPrior" class="fd-prior"></div>
+          <div id="foodList"></div>
+        </div>
+        <p id="foodNote" class="settings-note"></p>
+        <p id="foodMsg" class="form-msg err" role="status"></p>
+      </div>
+    </section>
+
     <section id="tab-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings-tab" tabindex="0" hidden>
 
       <div class="set-sec" id="wizEntry">
@@ -1488,8 +1637,14 @@
         <p class="settings-note">「ようす」の赤ちゃんの顔と服を選びます。この端末にだけ保存します。</p>
         <div class="av-now" id="avNow"></div>
         <fieldset class="av-group" id="avFaceSet"><legend>顔</legend><div class="av-opts" id="avFaces"></div></fieldset>
-        <fieldset class="av-group" id="avOutfitSet"><legend>服</legend><p class="settings-note" id="avOutfitNote">「いつもの絵」は服を着替えません。服を選ぶと、顔も着替えられる顔に変わります。</p><div class="av-opts" id="avOutfits"></div></fieldset>
+        <fieldset class="av-group" id="avOutfitSet"><legend>服</legend><div class="av-opts" id="avOutfits"></div></fieldset>
         <p class="form-msg" id="avMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <h2 class="sec" id="lockHead" hidden>Face ID で開く</h2>
+      <div class="form-card" id="lockCard" hidden>
+        <p class="settings-note" id="lockNote" aria-live="polite"></p>
+        <button type="button" id="lockChange" class="btn-secondary">変更する</button>
       </div>
 
       <h2 class="sec">アプリについて</h2>
@@ -4475,13 +4630,328 @@
         .sleep();
     }
 
-    var TAB_IDS = ['tab-home', 'tab-status', 'tab-milk', 'tab-sleep', 'tab-gina', 'tab-care', 'tab-settings'];
+    var FOOD = null, foodSaved = '', foodAt = 0, foodStageSel = null, foodQueue = [], foodBusy = false, foodErr = '', foodSeq = 0, foodPrior = false, foodSeenKeep = {}, foodFails = [], foodDrawn = false;
+    var CAL = null, calAt = 0, calSel = null, calKind = 'all', calSeq = 0, calWant = '';
+    var FC_STALE_MS = 300000;
+    var FC_REASON = {
+      hidden: 'この画面は、登録した人だけに表示します', read_only: 'この画面は、登録した人だけに表示します',
+      write_forbidden: 'この画面からの書き込みは、持ち主だけに設定されています',
+      rate_limited: '続けて操作が重なりました。少し時間をおくと使えます', busy: 'ほかの保存と重なりました。もう一度押すと保存できます',
+      empty_paste: '貼り付けた文がまだありません', too_long: '一度に読み取れるのは 1 か月分までです',
+      no_dates: '日付の行が見つかりませんでした。エクスポートの文を最初から貼ると読み取れます',
+      no_food_lines: '離乳食の記録は見つかりませんでした', no_foods: '離乳食の記録はありましたが、食べものの名前は読み取れませんでした', capacity_food: '記録が上限に達しています'
+    };
+    function fcReason(r, other) { return FC_REASON[r] || other || '読み込めませんでした。開き直すともう一度読み込みます'; }
+    function fcRun(name, args, ok, ng) {
+      if (!(window.google && google.script && google.script.run)) { ng('unavailable'); return; }
+      var r = google.script.run
+        .withSuccessHandler(function (res) { if (res && res.ok) ok(res); else ng((res && res.reason) || 'unavailable'); })
+        .withFailureHandler(function (e) { ng((e && e.reason) || 'unavailable'); });
+      r[name].apply(r, args);
+    }
+    function fcState(id, bodyId, text) { el(id).hidden = !text; el(id).textContent = text || ''; if (text) el(bodyId).hidden = true; else el(bodyId).hidden = false; }
+
+    function loadFoodTab() { foodSeenKeep = {}; if (FOOD) renderFood(); foodFetch(); }
+    function foodFetch() {
+      if (foodBusy) return;
+      if (FOOD && Date.now() - foodAt < FC_STALE_MS) return;
+      if (!FOOD) fcState('foodState', 'foodBody', '読み込んでいます');
+      var seq = foodSeq;
+      fcRun('weaning', [], function (b) { if (seq === foodSeq) { foodShow(b); foodSettle(); } }, function (r) { if (!FOOD) fcState('foodState', 'foodBody', fcReason(r)); });
+    }
+    function foodShow(b) {
+      FOOD = b; foodSaved = JSON.stringify(b); foodAt = Date.now();
+      if (foodStageSel == null) foodStageSel = b.stages[Math.max(b.stage, 0)].id;
+      fcState('foodState', 'foodBody', '');
+      renderFood();
+    }
+    function foodMsg(text) { foodErr = text || ''; foodProg(); }
+
+    function foodMsgReset() { if (!foodBusy && !foodQueue.length) { foodFails = []; foodMsg(''); } }
+
+    function foodSettle() {
+      if (!foodFails.length || foodFails.some(function (x) { var f = x.id && foodOf(x.id); return !f || f[x.key] !== x.on || (x.key === 'ate' && f.seen); })) return;
+      foodFails = []; foodMsg(''); calStale();
+    }
+
+    function foodProg() {
+      var n = foodQueue.length;
+      el('foodMsg').className = 'form-msg' + (n ? '' : ' err');
+      el('foodMsg').textContent = n ? '保存しています（あと ' + n + ' 件）' : foodErr;
+    }
+    function foodOf(id) { return FOOD.foods.filter(function (f) { return f.id === id; })[0]; }
+    var FD_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="fd-ck" d="M7.5 12.5l3 3 6-6.5"/></svg>';
+    var FD_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>';
+    function foodRow(f, where) {
+      var sub = [];
+      if (f.allergen) sub.push('アレルギーに気をつけたい食品');
+      if (f.seen) sub.push('メモにありました。食べましたか');
+      else if (where === 'seen' && !f.ate) sub.push('記録に入れていません');
+      else if (f.ate && f.last) sub.push(f.days > 1 || f.prior ? '最後 ' + shortDate(f.last) + (f.days > 1 ? '・' + f.days + ' 日' : '') : 'はじめて ' + shortDate(f.last));
+      else if (where === 'list' && !f.ate && FOOD.plan.weeks[0].next.indexOf(f.id) >= 0) sub.push(FOOD.plan.weeks[0].label + 'の計画');
+      function tg(field, on, label, icon) {
+        return '<button type="button" class="fd-tg fd-' + field + '" data-food="' + escHtml(f.id) + '" data-field="' + field + '" data-where="' + where + '" aria-pressed="' + (on ? 'true' : 'false') + '"'
+          + ' aria-label="' + escHtml(f.name) + 'を' + label + '"' + (FOOD.canWrite ? '' : ' disabled') + '>' + icon + label + '</button>';
+      }
+      return '<li class="fd-row"><span class="fd-name">' + escHtml(f.name) + (sub.length ? '<small>' + escHtml(sub.join('・')) + '</small>' : '') + '</span>'
+        + tg('ate', f.ate, 'たべた', FD_CHECK) + (where === 'seen' && !f.ate ? tg('no', !f.seen, 'ちがう', '') : tg('like', f.like, 'すき', FD_HEART)) + '</li>';
+    }
+    function renderFood() {
+      var b = FOOD, h = [], first = !foodDrawn, y0 = el('foodList').getBoundingClientRect().top;
+
+      var a = document.activeElement, keep = null;
+      if (a && a.getAttribute && el('tab-food').contains(a)) {
+        if (a.getAttribute('data-food')) keep = '[data-food="' + a.getAttribute('data-food') + '"][data-field="' + a.getAttribute('data-field') + '"][data-where="' + a.getAttribute('data-where') + '"]';
+        else if (a.getAttribute('data-stage')) keep = '[data-stage="' + a.getAttribute('data-stage') + '"]';
+        else if (a.hasAttribute('data-prior')) keep = '[data-prior]';
+      }
+      var sel = b.stages.filter(function (s) { return s.id === foodStageSel; })[0] || b.stages[0];
+      h.push('<div class="fd-stages" role="group" aria-label="見る時期">');
+      b.stages.forEach(function (s, i) {
+        var all = b.foods.filter(function (f) { return f.stage === s.id; }), n = all.filter(function (f) { return f.ate; }).length;
+        h.push('<button type="button" class="fd-stage" data-stage="' + s.id + '" aria-pressed="' + (s.id === sel.id) + '"><b>' + escHtml(s.label) + '</b>'
+          + '<span class="u-tnum">' + n + '/' + all.length + '</span><span class="fd-bar" aria-hidden="true"><i style="width:' + (all.length ? Math.round(n / all.length * 100) : 0) + '%"></i></span>'
+          + (i === b.stage ? '<span class="fd-now">いま</span>' : '') + '</button>');
+      });
+      h.push('</div>');
+      h.push('<dl class="fd-guide"><dt>時期</dt><dd>' + escHtml(sel.when) + '</dd><dt>回数</dt><dd>' + escHtml(sel.meals) + '</dd><dt>固さ</dt><dd>' + escHtml(sel.texture) + '</dd><dt>1 回の量</dt><dd>' + escHtml(sel.amount) + '</dd></dl>');
+      el('foodStage').innerHTML = h.join('');
+
+      h = [];
+      var any = false, now = b.stages[Math.max(b.stage, 0)];
+      h.push('<p class="fd-lead">' + (b.stage < 0 ? '離乳食は 5〜6 か月ごろから。始まる前でも、計画を見ておけます。'
+        : 'いまは<b>' + escHtml(now.label) + '</b>。' + escHtml(now.meals) + '・' + escHtml(now.texture)
+          + (b.solids.week ? '（今日 ' + b.solids.today + ' 回・この 7 日 ' + b.solids.week + ' 回）' : '')) + '</p>');
+      var seen = b.foods.filter(function (f) { if (f.seen) foodSeenKeep[f.id] = true; return foodSeenKeep[f.id]; });
+      if (seen.length) h.push('<div class="fd-week"><h3>メモにあった食品</h3><ul class="fd-list">' + seen.map(function (f) { return foodRow(f, 'seen'); }).join('') + '</ul></div>');
+      b.plan.weeks.forEach(function (w) {
+
+        var fs = b.foods.filter(function (f) { return w.done.indexOf(f.id) >= 0 || w.next.indexOf(f.id) >= 0; });
+        if (!fs.length) return;
+        if (w.next.length) any = true;
+        h.push('<div class="fd-week"><h3>' + escHtml(w.label) + '</h3><ul class="fd-list">' + fs.map(function (f) { return foodRow(f, 'plan'); }).join('') + '</ul></div>');
+      });
+      if (!any && !b.foods.some(function (f) { return f.seen; })) h.push('<p class="settings-note">' + (b.stage === b.stages.length - 1 ? 'ここにある食品は、ひととおり食べました。' : 'いまの時期の食品は、ひととおり食べました。次の時期になると、続きが出ます。') + '</p>');
+      if (b.plan.liked.length) h.push('<p class="settings-note">すきなもの: ' + escHtml(b.plan.liked.map(function (id) { return foodOf(id).name; }).join('、')) + '。はじめての食品は、すきなものと一緒の日に。</p>');
+      el('foodPlan').innerHTML = h.join('');
+
+      if (!b.canWrite || !b.canPrior) foodPrior = false;
+      el('foodPrior').innerHTML = !b.canWrite ? '<p class="settings-note">見るだけの画面です。</p>' : !b.canPrior ? ''
+        : '<button type="button" class="eye-btn" data-prior aria-pressed="' + foodPrior + '">前から食べているものを付ける</button>'
+          + (foodPrior ? '<p class="settings-note">下の一覧で「たべた」を押すと、日付なしで入ります。終わったら、もう一度押すと戻ります。</p>' : '');
+      h = ['<div class="fd-cols">'];
+      Object.keys(b.groups).forEach(function (g) {
+        var fs = b.foods.filter(function (f) { return f.stage === sel.id && f.group === g; });
+        if (fs.length) h.push('<div><h3>' + escHtml(b.groups[g]) + '</h3><ul class="fd-list">' + fs.map(function (f) { return foodRow(f, 'list'); }).join('') + '</ul></div>');
+      });
+      el('foodList').innerHTML = h.join('') + '</div>';
+      el('foodPaste').hidden = !b.canWrite;
+      el('foodPasteSum').textContent = 'ぴよログのメモを貼って読み取る' + (b.memoUpTo ? '（' + shortDate(b.memoUpTo) + ' まで読み取り済み）' : '');
+      el('foodNote').textContent = b.cautions.join('') + b.source + 'です。進み方は赤ちゃんに合わせてください。';
+      if (keep) { var t = el('tab-food').querySelector(keep); if (t) t.focus({ preventScroll: true }); }
+
+      foodDrawn = true;
+      if (!first && y0 < window.innerHeight * .6) window.scrollBy(0, el('foodList').getBoundingClientRect().top - y0);
+    }
+
+    function foodToggle(id, field, where) {
+      var f = foodOf(id), on = field !== 'no' && !f[field], key = field === 'no' ? 'ate' : field;
+      f[key] = on;
+      if (field === 'like' && on) f.ate = true;
+      if (key === 'ate' && !on) f.like = false;
+      if (key === 'ate') f.seen = false;
+      foodMsgReset();
+      foodFails.forEach(function (x) { if (x.id === id && x.key === key) x.on = on; });
+      foodSend('setFoodCheck', [id, key, on, foodPrior && where === 'list'], null, function (r) {
+        if (foodQueue.some(function (q) { return q.args[0] === id && q.args[1] === key; })) return;
+        foodFails.push({ id: id, key: key, on: on });
+
+        if (!foodQueue.some(function (q) { return q.args[0] === id; })) {
+          var g = foodOf(id), old = JSON.parse(foodSaved).foods.filter(function (x) { return x.id === id; })[0];
+          g.ate = old.ate; g.like = old.like; g.seen = old.seen;
+          renderFood();
+        }
+        foodMsg(fcReason(r, '保存できませんでした。もう一度押すと保存できます'));
+      });
+      renderFood();
+    }
+    function foodSend(name, args, ok, ng) { foodSeq++; foodQueue.push({ name: name, args: args, ok: ok, ng: ng }); foodFlush(); foodProg(); }
+
+    function foodFlush() {
+      if (foodBusy || !foodQueue.length) return;
+      foodBusy = true;
+      var job = foodQueue.shift(), failed = false;
+      foodProg();
+      function done() {
+        foodBusy = false;
+        if (foodQueue.length) { foodFlush(); return; }
+        foodShow(JSON.parse(foodSaved)); foodSettle();
+        if (failed) { foodAt = 0; foodFetch(); }
+      }
+      fcRun(job.name, job.args, function (b) { foodSaved = JSON.stringify(b); calStale(); done(); if (job.ok) job.ok(b); },
+        function (r) { failed = true; job.ng(r); done(); });
+    }
+    function foodImport() {
+      var btn = el('foodRead'), ta = el('foodText');
+      if (btn.disabled) return;
+      foodMsgReset(); el('foodReadMsg').textContent = '';
+      if (ta.value.trim() && !/\d{4}\/\d{1,2}\/\d{1,2}/.test(ta.value)) { foodMsg(FC_REASON.no_dates); return; }
+      btn.disabled = true; btn.textContent = '読み取っています';
+      function end() { btn.disabled = false; btn.textContent = '読み取る'; }
+      foodSend('importFoodMemo', [ta.value], function (b) {
+        end(); ta.value = '';
+        var n = b.imported;
+        el('foodReadMsg').textContent = n.days + ' 日分から ' + n.foods + ' 品を読み取りました' + (n.pending ? '。うち ' + n.pending + ' 品は、上の「メモにあった食品」でチェックすると記録に入ります' : '') + (n.skipped ? '（食べなかった・これからの話などの文 ' + n.skipped + ' 件は入れていません）' : '');
+        el('foodReadMsg').scrollIntoView({ block: 'nearest' });
+      }, function (r) { end(); foodFails.push({}); foodMsg(fcReason(r, '読み取れませんでした。もう一度押すと試せます')); });
+    }
+    function setupFood() {
+      el('tab-food').addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-stage], [data-food], [data-prior]') : null;
+        if (!t || !FOOD) return;
+        if (t.getAttribute('data-stage')) { foodStageSel = t.getAttribute('data-stage'); renderFood(); }
+        else if (t.hasAttribute('data-prior')) { foodPrior = !foodPrior; renderFood(); }
+        else foodToggle(t.getAttribute('data-food'), t.getAttribute('data-field'), t.getAttribute('data-where'));
+      });
+      el('foodRead').addEventListener('click', foodImport);
+      if (!(navigator.clipboard && navigator.clipboard.readText)) el('foodClip').hidden = true;
+      el('foodClip').addEventListener('click', function () {
+        navigator.clipboard.readText().then(function (s) { el('foodText').value = s; foodImport(); }, function () { el('foodText').focus(); });
+      });
+      el('calPrev').addEventListener('click', function () { calMove(-1); });
+      el('calNext').addEventListener('click', function () { calMove(1); });
+      el('calKinds').addEventListener('click', function (e) {
+        var k = e.target.getAttribute('data-kind');
+        if (!k || !CAL) return;
+        calKind = k;
+        Array.prototype.forEach.call(el('calKinds').children, function (b) { b.setAttribute('aria-pressed', b === e.target ? 'true' : 'false'); });
+        renderCal();
+      });
+      el('calGrid').addEventListener('click', function (e) {
+        var c = e.target.closest ? e.target.closest('[data-day]') : null;
+        if (c && !c.disabled && CAL) { calSel = c.getAttribute('data-day'); renderCal(); calFocus(); el('calDay').firstChild.scrollIntoView({ block: 'nearest' }); }
+      });
+      el('calGrid').addEventListener('keydown', function (e) {
+        var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+        if (!step || !CAL) return;
+        e.preventDefault();
+        var i = CAL.days.map(function (d) { return d.date; }).indexOf(calSel) + step;
+        if (CAL.days[i]) { calSel = CAL.days[i].date; renderCal(); calFocus(); }
+      });
+    }
+    function calFocus() { var c = el('calGrid').querySelector('[data-day="' + calSel + '"]'); if (c) c.focus({ preventScroll: true }); }
+
+    function calStale() { CAL = null; calSeq++; if (el('tab-cal').hidden === false) loadCalTab(); }
+    function loadCalTab(month) {
+      if (!month && CAL && Date.now() - calAt < FC_STALE_MS) return;
+      if (month) calWant = month;
+      var seq = ++calSeq;
+      if (!CAL) fcState('calState', 'calBody', '読み込んでいます');
+      else el('calTitle').textContent = '読み込んでいます';
+      fcRun('calendarMonth', calWant ? [calWant] : [], function (c) {
+        if (seq !== calSeq) return;
+        CAL = c; calAt = Date.now();
+        if (!c.days.some(function (d) { return d.date === calSel; })) calSel = c.days.length ? c.days[c.days.length - 1].date : null;
+        fcState('calState', 'calBody', '');
+        renderCal();
+      }, function (r) {
+        if (seq !== calSeq) return;
+        calWant = CAL ? CAL.month : '';
+        if (!CAL) fcState('calState', 'calBody', fcReason(r)); else { renderCal(); el('calDay').textContent = fcReason(r); }
+      });
+    }
+    function calMove(n) {
+      if (!CAL || (n < 0 ? !CAL.hasPrev : !CAL.hasNext)) return;
+      var m = CAL.month.split('-'), d = new Date(Date.UTC(+m[0], +m[1] - 1 + n, 1));
+      loadCalTab(d.toISOString().slice(0, 7));
+    }
+    var CAL_KINDS = [['milk', 'ミルク・母乳'], ['pee', 'おしっこ'], ['poop', 'うんち'], ['solid', '離乳食'], ['sleep', '睡眠']];
+    function calHas(d, k) {
+      return k === 'milk' ? d.feeds > 0 : k === 'pee' ? d.pee > 0 : k === 'poop' ? d.poop > 0 : k === 'solid' ? (d.solid > 0 || d.foods.length > 0) : d.sleep.length > 0;
+    }
+
+    function calCell(d, kind) {
+      if (kind === 'milk') return d.ml ? String(d.ml) : (d.feeds ? d.feeds + '回' : '');
+      if (kind === 'diaper') return (d.pee || d.poop) ? d.pee + '/' + d.poop : '';
+      if (kind === 'solid') return d.solid ? d.solid + '回' : (d.foods.length ? '○' : '');
+      return d.sleepMin == null ? '' : (d.sleepMin / 60).toFixed(1);
+    }
+
+    function calAll(d) {
+      return ['milk', 'sleep'].map(function (k) { return '<span class="cal-v u-tnum" data-k="' + k + '">' + calCell(d, k) + '</span>'; }).join('')
+        + '<span class="cal-dots">' + ['poop', 'solid'].map(function (k) { return calHas(d, k) ? '<i class="cal-mk" data-k="' + k + '"></i>' : '<i></i>'; }).join('') + '</span>';
+    }
+    var CAL_UNIT = { milk: '数字は飲んだ量（mL）。母乳だけの日は回数', diaper: '数字は おしっこ/うんち の回数', solid: '離乳食の回数（○は回数の記録がない日）', sleep: '数字は 1 日の睡眠（時間）。記録がそろった日だけ' };
+    var CAL_ALL_LEGEND = '<span><b class="cal-v" data-k="milk">上の数字</b>ミルク（mL）</span><span><b class="cal-v" data-k="sleep">下の数字</b>睡眠（時間）</span>'
+      + '<span><i class="cal-mk" data-k="poop"></i>うんち（左）</span><span><i class="cal-mk" data-k="solid"></i>離乳食（右）</span><span>おしっこは日を選ぶと出ます</span>';
+    function calSpoken(d) {
+      var s = [];
+      if (d.feeds) s.push('授乳 ' + d.feeds + ' 回' + (d.ml ? d.ml + ' ミリリットル' : ''));
+      if (d.pee) s.push('おしっこ ' + d.pee + ' 回'); if (d.poop) s.push('うんち ' + d.poop + ' 回');
+      if (d.solid) s.push('離乳食 ' + d.solid + ' 回'); else if (d.foods.length) s.push('離乳食 ' + d.foods.join('、')); if (d.sleepMin != null) s.push('睡眠 ' + slDur(d.sleepMin));
+      return slMD(d.date) + '。' + (s.join('、') || '記録なし');
+    }
+    function renderCal() {
+      var c = CAL, m = c.month.split('-'), h = [], by = {};
+      c.days.forEach(function (d) { by[d.date] = d; });
+      var ttl = +m[0] + '年' + +m[1] + '月';
+      if (el('calTitle').textContent !== ttl) el('calTitle').textContent = ttl;
+      el('calPrev').setAttribute('aria-disabled', !c.hasPrev); el('calNext').setAttribute('aria-disabled', !c.hasNext);
+      ['月', '火', '水', '木', '金', '土', '日'].forEach(function (w) { h.push('<span class="cal-dow" aria-hidden="true">' + w + '</span>'); });
+      var lead = (new Date(Date.UTC(+m[0], +m[1] - 1, 1)).getUTCDay() + 6) % 7, last = new Date(Date.UTC(+m[0], +m[1], 0)).getUTCDate();
+      for (var i = 0; i < lead; i++) h.push('<span></span>');
+      for (var n = 1; n <= last; n++) {
+        var key = c.month + '-' + ('0' + n).slice(-2), d = by[key];
+        if (!d) { h.push('<button type="button" class="cal-day" disabled><span class="cal-n u-tnum">' + n + '</span></button>'); continue; }
+        var on = key === calSel;
+        h.push('<button type="button" class="cal-day" data-day="' + key + '" data-today="' + (key === c.today ? 1 : 0) + '"' + (key === c.today ? ' aria-current="date"' : '') + ' aria-pressed="' + on + '" tabindex="' + (on ? 0 : -1) + '" aria-label="' + escHtml(calSpoken(d)) + '">'
+          + '<span class="cal-n u-tnum">' + n + '</span>'
+          + (calKind === 'all'
+            ? calAll(d)
+            : '<span class="cal-v u-tnum">' + calCell(d, calKind) + '</span>') + '</button>');
+      }
+      el('calGrid').innerHTML = h.join('');
+      el('calLegend').innerHTML = calKind === 'all'
+        ? CAL_ALL_LEGEND
+        : '<span>' + CAL_UNIT[calKind] + '</span>';
+      renderCalDay(by[calSel]);
+    }
+    function renderCalDay(d) {
+      var box = el('calDay');
+      if (!d) { box.innerHTML = '<p class="settings-note">この月の記録はありません</p>'; return; }
+      var EV = { m: 'milk', e: 'milk', b: 'milk', p: 'pee', q: 'poop', f: 'solid' }, times = { milk: [], pee: [], poop: [], solid: [], sleep: [] };
+      var lanes = { milk: [], pee: [], poop: [], solid: [], sleep: [] };
+      d.ev.forEach(function (x) {
+        var k = EV[x[1]];
+        times[k].push(slClock(x[0]) + (x[2] ? '\u00a0' + x[2] + 'mL' : (x[1] === 'b' ? '\u00a0母乳' : '')));
+        lanes[k].push('<i data-k="' + k + '" style="left:' + (x[0] / 14.4).toFixed(2) + '%;width:3px;height:100%"></i>');
+      });
+      d.sleep.forEach(function (s) {
+        lanes.sleep.push('<i data-k="sleep" style="left:' + (s[0] / 14.4).toFixed(2) + '%;width:' + ((s[1] - s[0]) / 14.4).toFixed(2) + '%;height:70%"></i>');
+        times.sleep.push(slClock(s[0]) + '〜' + (s[1] === 1440 ? '24:00' : slClock(s[1])));
+      });
+      var total = {
+        milk: d.feeds + ' 回' + (d.ml ? '・' + d.ml + 'mL' : ''), pee: d.pee + ' 回', poop: d.poop + ' 回',
+        solid: d.foods.length && !d.solid ? d.foods.join('、') : d.solid + ' 回' + (d.foods.length ? '・' + d.foods.join('、') : ''),
+        sleep: d.sleepMin != null ? slDur(d.sleepMin) : (CAL.days.indexOf(d) >= CAL.days.length - 2 && !CAL.hasNext ? '合計は、記録がそろうと出ます' : '合計は出せません（記録がそろっていない日）')
+      };
+      box.innerHTML = '<h3>' + slMD(d.date) + '</h3><div class="cal-lanes" aria-hidden="true">'
+        + CAL_KINDS.map(function (k) { return '<div class="cal-lane"><span>' + k[1].split('・')[0] + '</span><div class="cal-tr">' + lanes[k[0]].join('') + '</div></div>'; }).join('')
+        + '<div class="cal-lane"><span></span><div class="cal-hrs u-tnum"><span style="left:0">0</span><span style="left:25%">6</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div></div></div>'
+        + '<dl class="cal-sum">' + CAL_KINDS.map(function (k) {
+          return '<dt><i class="cal-mk" data-k="' + k[0] + '"></i>' + k[1].split('・')[0] + '</dt><dd>' + escHtml(total[k[0]])
+            + (times[k[0]].length ? '<small class="u-tnum">' + escHtml(times[k[0]].join('　')) + '</small>' : '') + '</dd>';
+        }).join('') + '</dl>'
+        + (d.sleepMin != null ? '<p class="settings-note">睡眠の合計は、この日の昼寝と夜（翌朝まで）を足したものです。</p>' : '');
+    }
+
+    var TAB_IDS = ['tab-home', 'tab-status', 'tab-milk', 'tab-sleep', 'tab-cal', 'tab-gina', 'tab-care', 'tab-food', 'tab-settings'];
 
     var PLAN_TABS = ['tab-home', 'tab-gina', 'tab-care'];
     var TAB_STORE_KEY = 'gina.dash.tab';
     var activateTab = function () {   };
 
-    var DATA_TABS = ['tab-home', 'tab-milk', 'tab-sleep', 'tab-gina', 'tab-care'];
+    var DATA_TABS = ['tab-home', 'tab-milk', 'tab-sleep', 'tab-cal', 'tab-gina', 'tab-care'];
     var DATA_STORE_KEY = 'gina.dash.data';
     function setupTabs() {
       var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
@@ -4528,6 +4998,9 @@
           growthLoaded = true;
           try { loadGrowthTab(); } catch (e) {   }
         }
+
+        if (target === 'tab-food') { try { loadFoodTab(); } catch (e) {   } }
+        if (target === 'tab-cal') { try { loadCalTab(); } catch (e) {   } }
         if (target === 'tab-gina' && !chartsDrawn) {
           chartsDrawn = true;
           try { renderCharts(); } catch (e) {   }
@@ -4587,6 +5060,7 @@
       try { setupTrend(); } catch (e) {   }
       try { setupPlan(); } catch (e) {   }
       try { setupHome(); } catch (e) {   }
+      try { setupFood(); } catch (e) {   }
       setupTabs();
       watchTheme();
       try { watchFonts(); } catch (e) {   }
@@ -4598,6 +5072,7 @@
       try { setupAppBack(); } catch (eB) {   }
       try { setupAppInstall(); } catch (eA) {   }
       try { setupThemeSeg(); } catch (eTh) {   }
+      try { setupLockRow(); } catch (eLk) {   }
     }
 
     var APP_PROMPT = null;
@@ -4621,16 +5096,62 @@
         b.setAttribute('aria-pressed', b.getAttribute('data-theme-pref') === p ? 'true' : 'false');
       });
     }
+
+    function shellCaps_() {
+      var G = window.GinaGate;
+      return (G && G.nativeCaps) ? G.nativeCaps(window) : [];
+    }
+
+    function sendThemeToShell_() {
+      var G = window.GinaGate;
+      if (G && G.nativeRequest && window.GinaTheme) G.nativeRequest({ t: 'theme', value: window.GinaTheme.pref() });
+    }
     function setupThemeSeg() {
       var seg = el('themeSeg'); if (!seg || !window.GinaTheme) return;
+      var G = window.GinaGate;
+      var inShell = !!(G && G.isNativeShell && G.isNativeShell(window));
+      if (inShell && shellCaps_().indexOf('theme') < 0) {
+
+        ['themeHead', 'themeCard'].forEach(function (id) { var n = el(id); if (n) n.hidden = true; });
+        return;
+      }
       seg.addEventListener('click', function (e) {
         var b = e.target && e.target.closest ? e.target.closest('button[data-theme-pref]') : null;
         if (!b) return;
         window.GinaTheme.set(b.getAttribute('data-theme-pref'));
         renderThemeSeg_();
+        sendThemeToShell_();
       });
       window.addEventListener('storage', function (e) { if (e.key === 'gina.theme.v1') renderThemeSeg_(); });
       renderThemeSeg_();
+      sendThemeToShell_();
+    }
+
+    function renderLockRow_(r) {
+      var head = el('lockHead'), card = el('lockCard'), note = el('lockNote'), btn = el('lockChange');
+      if (!head || !card || !note || !btn) return;
+      var st = (window.GinaGate && GinaGate.lockState) ? GinaGate.lockState(r) : null;
+      var show = !!(st && (st.available || st.enabled));
+      head.hidden = card.hidden = !show;
+      if (!show) return;
+      head.textContent = st.label + ' で開く';
+      note.textContent = st.enabled
+        ? '使っています。アプリを開くたびに、' + st.label + ' で本人かどうかを確かめます。'
+        : '使っていません。使うと、アプリを開くたびに ' + st.label + ' で本人かどうかを確かめます。';
+    }
+    function setupLockRow() {
+      var G = window.GinaGate, btn = el('lockChange');
+      if (!btn || !G || !G.nativeRequest || shellCaps_().indexOf('lock') < 0) return;
+      var p = G.nativeRequest({ t: 'lock', op: 'status' });
+      if (p) p.then(renderLockRow_, function () { renderLockRow_(null); });
+      btn.addEventListener('click', function () {
+        var q = G.nativeRequest({ t: 'lock', op: 'ask' });
+        if (!q) return;
+        btn.disabled = true;
+
+        var done = function (r) { btn.disabled = false; if (G.lockState && G.lockState(r)) renderLockRow_(r); };
+        q.then(done, function () { done(null); });
+      });
     }
     function renderAppInstall() {
       var b = el('appInstall'), n = el('appNote'); if (!b || !n) return;
@@ -5133,15 +5654,13 @@
 
     function avatarCardSync_() {
       var sel = GinaAvatar.current(), card = el('avatarCard'); if (!card) return;
-      var classic = sel.face === 'classic';
       Array.prototype.forEach.call(card.querySelectorAll('input[name="avFace"]'), function (r) {
         r.checked = r.value === sel.face;
         var sw = r.parentNode.querySelector('.av-sw'); if (sw) sw.innerHTML = GinaAvatar.html('calm', 'mini', { face: r.value, outfit: sel.outfit });
       });
-      var dress = classic ? (GinaAvatar.firstDressable(AV_DEV) || sel.face) : sel.face;
       Array.prototype.forEach.call(card.querySelectorAll('input[name="avOutfit"]'), function (r) {
-        r.checked = r.value === (classic ? 'none' : sel.outfit);
-        var sw = r.parentNode.querySelector('.av-sw'); if (sw) sw.innerHTML = GinaAvatar.html('happy', 'mini', { face: dress, outfit: r.value });
+        r.checked = r.value === sel.outfit;
+        var sw = r.parentNode.querySelector('.av-sw'); if (sw) sw.innerHTML = GinaAvatar.html('happy', 'mini', { face: sel.face, outfit: r.value });
       });
       var now = el('avNow'); if (now) now.innerHTML = GinaAvatar.html('happy', 'card', sel, 'いまの見た目');
     }
@@ -5161,17 +5680,10 @@
       card.addEventListener('change', function (ev) {
         var t = ev.target, cur = GinaAvatar.current();
         if (!t || t.type !== 'radio') return;
-        var next = { face: cur.face, outfit: cur.outfit }, note = '';
-        if (t.name === 'avFace') {
-          next.face = t.value;
-          if (t.value === 'classic') next.outfit = 'none';
-        } else if (t.name === 'avOutfit') {
-          next.outfit = t.value;
-          if (cur.face === 'classic' && t.value !== 'none') {
-            var df = GinaAvatar.firstDressable(AV_DEV);
-            if (df) { next.face = df; note = '服を着せるため、顔を「' + ((GinaAvatar.CATALOG.faces.filter(function (f) { return f.id === df; })[0] || {}).label || df) + '」にしました。'; }
-          }
-        } else return;
+        var next = { face: cur.face, outfit: cur.outfit };
+        if (t.name === 'avFace') next.face = t.value;
+        else if (t.name === 'avOutfit') next.outfit = t.value;
+        else return;
         var ls = null; try { ls = window.localStorage; } catch (eL) {   }
         var ok = GinaAvatar.save(ls, next);
         avatarCardSync_();
@@ -5179,7 +5691,7 @@
         var msg = el('avMsg');
         if (msg) {
           msg.className = 'form-msg ' + (ok ? 'ok' : 'err');
-          msg.textContent = note + (ok ? '保存しました（この端末だけ）' : 'この端末には保存できませんでした。このまま開いている間だけ変わります');
+          msg.textContent = (ok ? '保存しました（この端末だけ）' : 'この端末には保存できませんでした。このまま開いている間だけ変わります');
           clearTimeout(AV_MSG_TIMER);
           if (ok) AV_MSG_TIMER = setTimeout(function () { msg.textContent = ''; }, 5000);
         }
@@ -5225,7 +5737,8 @@
     function weIcon_(w) {
       var st = w.querySelector('.wd-ic .av-stack');
       if (st) return st.outerHTML;
-      return '<img src="' + escHtml((Array.prototype.slice.call(w.querySelectorAll('.wd-ic img')).pop() || w).getAttribute('src') || '') + '" alt="">';
+      var im = Array.prototype.slice.call(w.querySelectorAll('.wd-ic img')).pop();
+      return im ? '<img src="' + escHtml(im.getAttribute('src') || '') + '" alt="">' : GinaAvatar.html('calm', 'icon');
     }
     function renderWdEdit() {
       var ul = el('wdEditList'); if (!ul || !BOARD_CFG) return;

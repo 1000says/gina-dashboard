@@ -7,28 +7,28 @@
   var ID_RE = /^[a-z0-9-]{1,24}$/;
   var MOODS = ['sleeping', 'milk', 'poop', 'pee', 'sleepy', 'cuddle', 'happy', 'calm'];
   var DEFAULT_MOOD = 'happy';
-  var CLASSIC_DIR = 'assets/baby/';
+  var SINGLE_DIR = 'assets/baby/';
   var AVATAR_DIR = 'assets/avatar/';
   var DEFAULT_SEL = { face: 'classic', outfit: 'none' };
 
   var CATALOG = {
 
     base: [
-      { id: 'plain', label: 'ふつう', perMood: false, ext: 'svg' }
+      { id: 'plain', label: 'ふつう', perMood: false }
     ],
     faces: [
-      { id: 'classic', label: 'いつもの絵', perMood: true, classic: true },
-      { id: 'round', label: 'うぶげ', perMood: true, ext: 'svg' },
-      { id: 'fluffy', label: 'ふわふわ', perMood: true, ext: 'svg' },
-      { id: 'bangs', label: 'まえがみ', perMood: true, ext: 'svg' },
-      { id: 'curl', label: 'くるりん', perMood: true, ext: 'svg' }
+      { id: 'classic', label: 'いつもの絵', perMood: true },
+      { id: 'round', label: 'うぶげ', perMood: true },
+      { id: 'fluffy', label: 'ふわふわ', perMood: true },
+      { id: 'bangs', label: 'まえがみ', perMood: true },
+      { id: 'curl', label: 'くるりん', perMood: true }
     ],
     outfits: [
       { id: 'none', label: 'はだぎ', perMood: false, none: true },
-      { id: 'romper', label: 'ロンパース', perMood: false, ext: 'svg' },
-      { id: 'bib', label: 'よだれかけ', perMood: false, ext: 'svg' },
-      { id: 'pajama', label: 'ねまき', perMood: false, ext: 'svg' },
-      { id: 'cotton', label: 'わたのきぐるみ', perMood: false, ext: 'svg' }
+      { id: 'romper', label: 'ロンパース', perMood: false, body: true },
+      { id: 'bib', label: 'よだれかけ', perMood: false, body: true },
+      { id: 'pajama', label: 'ねまき', perMood: false, body: true },
+      { id: 'cotton', label: 'わたのきぐるみ', perMood: false, body: true }
     ]
   };
 
@@ -121,30 +121,24 @@
   }
 
   function ready() {
-    return CATALOG.faces.some(function (e) { return !e.classic && !e.trial; });
+    return CATALOG.faces.some(function (e) { return !e.trial; });
   }
 
-  function firstDressable(dev) {
-    var fs = choices(CATALOG.faces, dev);
-    for (var i = 0; i < fs.length; i++) if (!fs[i].classic) return fs[i].id;
-    return null;
-  }
-
-  function classicLayers(mood) { return [CLASSIC_DIR + mood + '.webp']; }
+  function singleLayers(mood) { return [SINGLE_DIR + mood + '.webp']; }
 
   function layers(sel, mood) {
     mood = normMood(mood);
     var s = normalize(sel);
     var face = find(CATALOG.faces, s.face), outfit = find(CATALOG.outfits, s.outfit), base = CATALOG.base[0];
-    if (!face || face.classic || !base || failed[s.face + '|' + s.outfit + '|' + mood]) return classicLayers(mood);
+    if (!face || !base || failed[s.face + '|' + s.outfit + '|' + mood]) return singleLayers(mood);
     var out = [];
-    if (!supports(base, mood)) return classicLayers(mood);
-    out.push(AVATAR_DIR + 'base/' + fileOf(base, mood));
+    if (!supports(base, mood)) return singleLayers(mood);
+    if (!outfit || !outfit.body) out.push(AVATAR_DIR + 'base/' + fileOf(base, mood));
     if (outfit && !outfit.none) {
-      if (!supports(outfit, mood)) return classicLayers(mood);
+      if (!supports(outfit, mood)) return singleLayers(mood);
       out.push(AVATAR_DIR + 'outfit/' + outfit.id + '/' + fileOf(outfit, mood));
     }
-    if (!supports(face, mood)) return classicLayers(mood);
+    if (!supports(face, mood)) return singleLayers(mood);
     out.push(AVATAR_DIR + 'face/' + face.id + '/' + fileOf(face, mood));
     return out;
   }
@@ -152,7 +146,7 @@
   function assetPaths() {
     var out = [];
     function add(prefix, e) {
-      if (e.classic || e.none) return;
+      if (e.none) return;
       var ms = e.perMood ? (e.moods || MOODS) : [null];
       ms.forEach(function (m) { out.push(AVATAR_DIR + prefix + fileOf(e, m)); });
     }
@@ -199,7 +193,7 @@
     KEY: KEY, ID_RE: ID_RE, MOODS: MOODS, CATALOG: CATALOG, DEFAULT: DEFAULT_SEL,
     normalize: normalize, load: load, save: save, current: current,
     layers: layers, html: html, assetPaths: assetPaths, wireFallback: wireFallback,
-    choices: choices, ready: ready, firstDressable: firstDressable, setDev: setDev,
+    choices: choices, ready: ready, setDev: setDev,
     _failed: failed
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

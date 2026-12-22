@@ -13,7 +13,7 @@
   var SUB_KEY = 'gina.sub';
   var PROMPT_KEY = 'gina.promptAt';
 
-  var READ_ACTIONS = ['dashboard', 'sleep', 'feedGrowth', 'listCareBoard', 'docs', 'getSettingsStatus', 'accessLog', 'refreshFeedNow', 'whoami'];
+  var READ_ACTIONS = ['dashboard', 'sleep', 'feedGrowth', 'listCareBoard', 'weaning', 'calendarMonth', 'docs', 'getSettingsStatus', 'accessLog', 'refreshFeedNow', 'whoami'];
   var SILENT_WAIT_MS = 3000;
   var ASK_WAIT_MS = 300;
 
@@ -83,6 +83,28 @@
     var n = r && r.GINA_NATIVE;
     var h = r && r.webkit && r.webkit.messageHandlers && r.webkit.messageHandlers.ginaNative;
     return !!(n && n.v === 1 && h && typeof h.postMessage === 'function');
+  }
+
+  function nativeCaps(r) {
+    if (!isNativeShell(r)) return [];
+    var c = r.GINA_NATIVE.caps;
+    if (!Array.isArray(c)) return [];
+    var out = [];
+    for (var i = 0; i < c.length; i++) if (typeof c[i] === 'string') out.push(c[i]);
+    return out;
+  }
+
+  function nativeRequest(msg) {
+    var t = msg && msg.t;
+    if ((t !== 'theme' && t !== 'lock') || nativeCaps(root).indexOf(t) < 0) return null;
+    var p = postNative(msg);
+    return (p && typeof p.then === 'function') ? p : null;
+  }
+
+  function lockState(r) {
+    if (!r || typeof r !== 'object' || (r.available !== '0' && r.available !== '1') || (r.enabled !== '0' && r.enabled !== '1')) return null;
+    var label = (r.label === 'Face ID' || r.label === 'Touch ID') ? r.label : '生体認証';
+    return { available: r.available === '1', enabled: r.enabled === '1', label: label };
   }
 
   function nativeVerdict(token, reason, nowSec, ctx) {
@@ -518,6 +540,7 @@
   var api = {
     readClaims: readClaims, tokenUsable: tokenUsable, classifyResponse: classifyResponse, buildRequest: buildRequest,
     isLocalPreview: isLocalPreview, isNativeShell: isNativeShell, nativeVerdict: nativeVerdict,
+    nativeCaps: nativeCaps, nativeRequest: nativeRequest, lockState: lockState,
     isNative: function () { return state.native; }, shouldAdopt: shouldAdopt, tokenTrusted: tokenTrusted, refreshDelayMs: refreshDelayMs,
     bumpStats: bumpStats, RETRY_MS: RETRY_MS, EXP_MARGIN_SEC: EXP_MARGIN_SEC, REFRESH_LEAD_SEC: REFRESH_LEAD_SEC,
     call: call, ready: ready, renew: function () { if (!ready()) beginSignIn('expired'); }, stats: loadStats, installRunner: installRunner, initGis: initGis, signOut: signOut,
