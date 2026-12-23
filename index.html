@@ -326,9 +326,6 @@
 
     .care-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .care-head .sec { margin-bottom: 0; }
-    .care-head-r { display: flex; align-items: center; gap: 8px; }
-
-    .home-refresh { justify-content: flex-end; margin: 0 0 8px; }
 
     .subtabs { display: flex; gap: 4px; margin: -6px 0 14px; border-bottom: 1px solid var(--band-edge); overflow-x: auto; }
     .subtabs[hidden] { display: none; }
@@ -378,7 +375,7 @@
     .fd-lead { font-size: 14px; margin: 0 0 12px; }
     .fd-prior { margin: 14px 0; } .fd-prior:empty { margin: 14px 0 0; } .fd-prior .eye-btn { min-height: 44px; } .fd-prior .eye-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 
-    #foodMsg:not(:empty) { position: sticky; bottom: 12px; z-index: 5; margin: 12px 0 0; padding: 10px 14px; background: var(--card); border: 1px solid var(--band-edge); border-radius: var(--r-sm); box-shadow: var(--sh-sm); }
+    #foodMsg:not(:empty), #planMsg:not(:empty) { position: sticky; bottom: 12px; z-index: 5; margin: 12px 0 0; padding: 10px 14px; background: var(--card); border: 1px solid var(--band-edge); border-radius: var(--r-sm); box-shadow: var(--sh-sm); }
     .fd-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .fd-acts .eye-btn { min-height: 44px; }
     .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -423,7 +420,7 @@
       .cal-wrap[hidden] { display: none; }
     }
     @media (max-width: 720px) {
-      #foodMsg:not(:empty) { bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom)); }
+      #foodMsg:not(:empty), #planMsg:not(:empty) { bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom)); }
       #calDay h3 { scroll-margin-bottom: calc(var(--tabbar-h) + 240px); }
     }
     @media (max-width: 720px) and (max-height: 820px) { #calDay h3 { scroll-margin-bottom: calc(var(--tabbar-h) + 110px); } }
@@ -493,8 +490,10 @@
     .wd[data-cat="diaper"] { --wc: var(--c-diaper); } .wd[data-cat="weight"] { --wc: var(--c-weight); } .wd[data-cat="temp"] { --wc: var(--c-temp); }
     .wd[data-cat="plan"] { --wc: var(--c-plan); } .wd[data-cat="baby"] { --wc: var(--c-baby); } .wd[data-cat="time"] { --wc: var(--c-time); }
     .board { display: flex; flex-direction: column; gap: 10px; margin: 0 0 18px; }
-    .wd-grid { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
-    .board .wd { position: relative; flex: var(--wb) 1 calc(var(--wb) * 1%); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column;
+
+    .wd-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; align-content: start; }
+    .board .wd { position: relative; grid-column: var(--gx, auto) / span var(--gw, 1); grid-row: var(--gy, auto) / span var(--gh, 1); min-width: 0;
+      -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;     box-sizing: border-box; display: flex; flex-direction: column;
       background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 5px solid var(--wc); border-radius: 14px;
       padding: 8px 12px 10px; box-shadow: var(--sh-md); text-align: left; overflow: hidden; }
     .wd[hidden] { display: none; }
@@ -559,8 +558,10 @@
     .board .wd-s { color: var(--sub); }
     .wd-big .wd-b { container-type: inline-size; }
     .wd-big .wd-v { font-size: clamp(24px, 26cqi, 40px); white-space: nowrap; }
-    #wd-sleepNow .wd-v { font-size: clamp(24px, 15.5cqi, 40px); }
+    #wd-sleepNow .wd-v { font-size: clamp(18px, 15.5cqi, 40px); }
     .wd-tile .wd-v { font-size: 19px; white-space: nowrap; }
+    #wd-r_night .wd-b { container-type: inline-size; }
+    .board #wd-r_night .wd-v { font-size: clamp(12px, 13.5cqi, 20px); }
     .wd-face .wd-b { align-items: center; text-align: center; }
     .wd-baby { display: block; height: 96px; width: auto; max-width: 100%; object-fit: contain; }
     .wd-face .wd-s { font-weight: 700; }
@@ -592,7 +593,6 @@
     #wd-r_weight .bd-cmp, #wd-r_temp .bd-cmp { white-space: normal; }
     .bd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; flex-wrap: wrap; }
     .board .bd-foot { color: var(--sub); }
-    .bd-refresh { margin: 0; }
     .wd-edit-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; }
     .wd-edit-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
     .bd-exit { display: none; }
@@ -626,30 +626,48 @@
     .dt-goto { margin: 14px 0 4px; }
     .dt-goto .eye-btn { font: inherit; font-size: 15px; font-weight: 700; min-height: 48px; padding: 0 16px; }
     .we-list { list-style: none; margin: 8px 0 14px; padding: 0; }
-    .we-list li { display: flex; align-items: center; gap: 8px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
+    .we-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
     .we-ic { flex: none; position: relative; width: 38px; height: 38px; border-radius: 11px; border: 2px solid var(--wc); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
     .we-ic img { position: relative; width: 28px; height: 28px; object-fit: contain; }
-    .we-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; }
+    .we-name { flex: 1 1 calc(100% - 60px); min-width: 0; font-size: 15px; font-weight: 700; }
     .we-list .eye-btn { min-width: 44px; min-height: 44px; font: inherit; font-size: 16px; font-weight: 700; }
     .we-list label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
     .we-list input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
     .we-off .we-name { text-decoration: line-through; color: var(--sub); }
-    @media (max-width: 999px) { .board .wd { flex-basis: calc(var(--wb) * 2%); } }
     @media (max-width: 720px) {
-      .board .wd { flex: 1 1 calc(50% - 6px); }
-      .board .wd-band, .board .wd-list { flex-basis: 100%; }
       .wd-big .wd-v { font-size: 26px; }
-      #wd-sleepNow .wd-v { font-size: 26px; }
-      .board #wd-sleepNow { flex-basis: 100%; }
+      #wd-sleepNow .wd-v { font-size: clamp(18px, 15.5cqi, 26px); }
       .wd-more { padding: 1px 2px; } .wd-more-t { display: none; }
     }
+
+    .wd-s1 .bd-spark, .wd-s1 .bd-axrow, .wd-s1 .bd-numrow, .wd-s1:not(#wd-r_weight):not(#wd-r_temp) .bd-cmp, .wd-s1 .wd-ring, .wd-s1 .wd-pics, .wd-s1 .wd-baby, .wd-s1 .wd-next li:not(:first-child) { display: none; }
+
+    .wd-size { display: none; }
+    .bd-editing .wd-size { display: inline-flex; align-items: center; justify-content: center; position: absolute; z-index: 1; right: 4px; top: 4px; min-width: 44px; min-height: 44px; padding: 0 4px; background: var(--card); font: inherit; font-size: 13px; font-weight: 700; }
+    .bd-editing .wd-more { visibility: hidden; }
+    @media (min-width: 721px) { .bd-editing .board .wd-ic, .bd-editing .wd-more { display: none; } .bd-editing .board .wd-h { padding-right: 44px; } }
+    .bd-editing .board .wd { outline: 2px dashed var(--band-edge); outline-offset: -2px; touch-action: pan-y; cursor: grab; }
+    .bd-editing .board .wd.wd-to { outline: 3px solid var(--accent); }
+    .bd-editing .board .wd.wd-drag { z-index: 5; pointer-events: none; opacity: .92; box-shadow: 0 10px 28px rgba(27,30,37,.32); transition: none; }
+    :where(html[data-theme="dark"]).bd-editing .board .wd.wd-drag { box-shadow: 0 10px 28px rgba(0,0,0,.6); }
+    .eye-btn.fl-btn { position: fixed; z-index: 45; bottom: calc(var(--fl-b, 16px) + env(safe-area-inset-bottom)); min-height: 48px; padding: 0 18px; background: var(--card); font: inherit; font-size: 14px; font-weight: 700; box-shadow: var(--sh-md); }
+    .eye-btn.fl-btn[hidden] { display: none; }
+    .bd-drag .fl-btn { pointer-events: none; }
+    .fl-btn svg { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    #toTop { right: calc(12px + env(safe-area-inset-right)); }
+    .bd-hint { display: none; position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: calc(var(--fl-b, 16px) + 56px + env(safe-area-inset-bottom)); margin: 0; padding: 6px 14px; pointer-events: none; white-space: nowrap;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--sh-sm); font-size: 13px; font-weight: 700; color: var(--ink); }
+    .bd-editing:not(.bd-drag) .bd-hint { display: block; }
+    #bdDone { left: 50%; transform: translateX(-50%); }
+    .bd-editing #toTop { margin-bottom: 100px; }
+    @media (max-width: 720px) { .fl-btn, .bd-hint { --fl-b: calc(var(--tabbar-h) + 12px); } }
+    #app:has(#tab-food:not([hidden]) #foodMsg:not(:empty), #tab-care:not([hidden]) #planMsg:not(:empty)) #toTop { display: none; }
 
     .sb-back { display: none; }
     @media (min-width: 721px) {
       html.standby:not(.sb-peek) #app > header.page, html.standby:not(.sb-peek) #app > nav.tabbar,
       html.standby:not(.sb-peek) #app > .subtabs, html.standby:not(.sb-peek) #app > footer.page,
       html.standby:not(.sb-peek) #app > .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
-      html.standby:not(.sb-peek) .bd-refresh { display: none; }
       html.standby:not(.sb-peek) #app:has(#tab-home:not([hidden])) .feed-notice { display: none; }
       html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
       html.standby:not(.sb-peek) .board { min-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
@@ -672,10 +690,11 @@
       html.standby:not(.sb-peek) .wd-next { flex: 1; align-content: space-evenly; }
     }
     @media (min-width: 1000px) and (orientation: landscape) and (min-height: 750px) {
-      html.standby:not(.sb-peek) .board .wd-tile { min-height: 27vh; }
+      html.standby:not(.sb-peek) .board .wd-tile:not(.wd-s1) { min-height: 27vh; }
     }
     @media (min-width: 721px) and (max-height: 720px) { html.standby:not(.sb-peek) .wd-band .b-legend { display: none; } }
     @media (min-width: 721px) and (max-width: 1199px) {
+      .bd-cmp { white-space: normal; }
       .wd-h { gap: 5px; }
       .wd-ic-img { width: 28px; height: 28px; border-radius: 9px; }
       .wd-ic-img img { width: 24px; height: 24px; }
@@ -687,7 +706,7 @@
       html.standby:not(.sb-peek) .wd-t { font-size: clamp(13px, 1.1vw, 15px); }
       html.standby:not(.sb-peek) .wd-face .wd-t { white-space: nowrap; }
       html.standby:not(.sb-peek) .wd-big .wd-v { font-size: clamp(30px, min(26cqi, 7.4vh), 60px); }
-      html.standby:not(.sb-peek) #wd-sleepNow .wd-v { font-size: clamp(30px, min(15.5cqi, 7.4vh), 60px); }
+      html.standby:not(.sb-peek) #wd-sleepNow .wd-v { font-size: clamp(18px, min(15.5cqi, 7.4vh), 60px); }
       html.standby:not(.sb-peek) .wd-big .wd-s { font-size: 18px; }
       html.standby:not(.sb-peek) .wd-next li { font-size: 17px; }
       html.standby:not(.sb-peek) .wd-next b { font-size: 26px; }
@@ -761,9 +780,12 @@
     .intake-state { margin: 0 0 10px; padding: 10px 12px; background: var(--card-2); color: var(--ink);
       border-radius: var(--r-md); font-size: 13px; line-height: 1.6; }
 
-    #homeRefresh[aria-disabled="true"], #careRefresh[aria-disabled="true"] { opacity: .55; cursor: default; }
-    #homeRefresh, #careRefresh { min-width: 6.5em; }
-    .care-fresh { font-size: 12px; color: var(--sub); }
+    .fresh-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0 auto 0 0; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap;
+      color: var(--ink); background: var(--card); border: 1px solid var(--band-edge); border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .fresh-btn svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .fresh-btn[aria-disabled="true"] { cursor: default; border-style: dashed; }
+    .fresh-btn[aria-disabled="true"] svg { animation: gate-spin .9s linear infinite; }
+    .fresh-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .plan-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
       box-shadow: var(--sh-sm); padding: 6px 14px 12px; margin-bottom: 14px; }
@@ -930,7 +952,6 @@
 
     .auth-status { display: inline-flex; align-items: center; gap: 6px; }
     .auth-status:empty { display: none; }
-    .auth-status .as-short { display: none; }
     .auth-status:not(:empty)::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--band-edge);
       border-top-color: var(--accent); animation: gate-spin .9s linear infinite; }
     .whoami { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
@@ -966,13 +987,16 @@
       .tab-btn { flex-direction: column; gap: 3px; font-size: 12px; min-height: 54px; padding: 6px 2px; }
       header.page h1 { font-size: 21px; }
 
-      header.page { flex-wrap: nowrap; align-items: center; padding-bottom: 4px; }
+      header.page { flex-wrap: nowrap; align-items: center; gap: 8px; padding-bottom: 4px; }
+      header.page h1, .link-btn { white-space: nowrap; }
+      .fresh-btn { padding: 0 10px; }
       header.page p, .whoami { display: none; }
 
       .auth-status { white-space: nowrap; }
-      .auth-status .as-short { display: inline; }
       .auth-status .as-long { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     }
+
+    @media (max-width: 360px) { header.page { gap: 6px; } header.page h1 { font-size: 18px; } .fresh-btn { padding: 0 6px; gap: 4px; font-size: 12px; } }
     @media (max-width: 720px) {
       :where(html[data-theme="dark"]) .tabbar { border-top-color: var(--band-edge); box-shadow: none; }
     }
@@ -1120,6 +1144,10 @@
       <button type="button" id="sbBackBtn" class="eye-btn sb-back-btn">◀ 置き画面にもどる</button>
       <span class="sb-back-note">1 分さわらないと戻ります</span>
     </div>
+
+    <button type="button" id="toTop" class="eye-btn fl-btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>通常の画面に戻す</button>
+    <p id="bdHint" class="bd-hint" aria-hidden="true">長押しで移動・角のボタンで大きさ</p>
+    <button type="button" id="bdDone" class="eye-btn fl-btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>完了</button>
     <header class="page">
       <div class="page-title">
         <h1 id="pageTitle" data-brand="name">コトン</h1>
@@ -1127,6 +1155,9 @@
       </div>
 
       <p id="standClock" class="stand-clock u-tnum" aria-hidden="true" hidden></p>
+
+      <button type="button" id="refreshBtn" class="fresh-btn" aria-label="最新に更新"><span id="freshAt" class="u-tnum">最新に更新</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2"/><path d="M20 5v6h-6"/></svg></button>
+      <span id="freshLive" class="u-sr" role="status"></span>
       <div class="page-account">
 
         <span id="keepNote" class="keep-note" role="status"></span>
@@ -1182,40 +1213,34 @@
       <section id="board" class="board" aria-label="ひと目ボード">
 
         <div class="wd-grid" id="wdGrid">
-          <div class="wd wd-face" id="wd-baby" data-wd="baby" data-cat="baby" data-name="ようす" style="--wb:12" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"></span><span class="wd-t">ようす</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-baby"></span></div>
-          <div class="wd wd-big" id="wd-clock" data-wd="clock" data-cat="time" data-name="時計" style="--wb:14"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/clock.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">時計</span></span><span class="wd-b" id="wdb-clock"></span></div>
-          <div class="wd wd-big" id="wd-sleepNow" data-wd="sleepNow" data-cat="sleep" data-name="ねむり" style="--wb:26" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/awake.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">ねむり</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-sleepNow"></span></div>
-          <div class="wd wd-big" id="wd-feedLast" data-wd="feedLast" data-cat="milk" data-name="前回のミルク" style="--wb:20" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/milk.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">前回の<wbr>ミルク</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-feedLast"></span></div>
-          <div class="wd wd-list" id="wd-next" data-wd="next" data-cat="plan" data-name="つぎ（見込み）" style="--wb:24" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/calendar.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">つぎ（見込み）</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-next"></span></div>
-          <div class="wd wd-band" id="wd-band" data-wd="band" data-cat="time" data-name="今日の記録" style="--wb:44" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/clock.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の記録</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><div class="wd-b" id="wdb-band"><section id="todayBand" class="band-card" aria-label="今日の帯"></section></div></div>
-          <div class="wd wd-mid" id="wd-lastNight" data-wd="lastNight" data-cat="sleep" data-name="前の夜の睡眠" style="--wb:14" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/crib.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">前の夜の<wbr>睡眠</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-lastNight"></span></div>
-          <div class="wd wd-mid" id="wd-milkToday" data-wd="milkToday" data-cat="milk" data-name="今日のミルク" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/milk.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の<wbr>ミルク</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-milkToday"></span></div>
-          <div class="wd wd-mid" id="wd-napToday" data-wd="napToday" data-cat="sleep" data-name="今日の昼寝" style="--wb:12" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/nap.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の<wbr>昼寝</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-napToday"></span></div>
-          <div class="wd wd-mid" id="wd-diaperToday" data-wd="diaperToday" data-cat="diaper" data-name="今日のおむつ" style="--wb:12" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/diaper.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の<wbr>おむつ</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-diaperToday"></span></div>
-          <div class="wd wd-tile" id="wd-r_total" data-wd="r_total" data-cat="sleep" data-name="1日の睡眠" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/asleep.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">1日の<wbr>睡眠<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_total"></span></div>
-          <div class="wd wd-tile" id="wd-r_longest" data-wd="r_longest" data-cat="sleep" data-name="夜の最長" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/asleep.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">夜の最長<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_longest"></span></div>
-          <div class="wd wd-tile" id="wd-r_nap" data-wd="r_nap" data-cat="sleep" data-name="昼寝合計" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/nap.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">昼寝合計<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_nap"></span></div>
-          <div class="wd wd-tile" id="wd-r_night" data-wd="r_night" data-cat="sleep" data-name="夜の時刻" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/crib.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">夜の時刻<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_night"></span></div>
-          <div class="wd wd-tile" id="wd-r_ml" data-wd="r_ml" data-cat="milk" data-name="ミルク量" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/milk.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">ミルク量<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_ml"></span></div>
-          <div class="wd wd-tile" id="wd-r_nightFeed" data-wd="r_nightFeed" data-cat="milk" data-name="夜間授乳" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/nightfeed.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">夜間授乳<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_nightFeed"></span></div>
-          <div class="wd wd-tile" id="wd-r_weight" data-wd="r_weight" data-cat="weight" data-name="体重" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/scale.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">体重</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_weight"></span></div>
+          <div class="wd wd-face" id="wd-baby" data-wd="baby" data-cat="baby" data-name="ようす" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"></span><span class="wd-t">ようす</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-baby"></span></div>
+          <div class="wd wd-big" id="wd-clock" data-wd="clock" data-cat="time" data-name="時計"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/clock.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">時計</span></span><span class="wd-b" id="wdb-clock"></span></div>
+          <div class="wd wd-big" id="wd-sleepNow" data-wd="sleepNow" data-cat="sleep" data-name="ねむり" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/awake.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">ねむり</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-sleepNow"></span></div>
+          <div class="wd wd-big" id="wd-feedLast" data-wd="feedLast" data-cat="milk" data-name="前回のミルク" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/milk.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">前回の<wbr>ミルク</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-feedLast"></span></div>
+          <div class="wd wd-list" id="wd-next" data-wd="next" data-cat="plan" data-name="つぎ（見込み）" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/calendar.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">つぎ（見込み）</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-next"></span></div>
+          <div class="wd wd-band" id="wd-band" data-wd="band" data-cat="time" data-name="今日の記録" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/clock.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の記録</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><div class="wd-b" id="wdb-band"><section id="todayBand" class="band-card" aria-label="今日の帯"></section></div></div>
+          <div class="wd wd-mid" id="wd-lastNight" data-wd="lastNight" data-cat="sleep" data-name="前の夜の睡眠" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/crib.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">前の夜の<wbr>睡眠</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-lastNight"></span></div>
+          <div class="wd wd-mid" id="wd-milkToday" data-wd="milkToday" data-cat="milk" data-name="今日のミルク" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/milk.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の<wbr>ミルク</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-milkToday"></span></div>
+          <div class="wd wd-mid" id="wd-napToday" data-wd="napToday" data-cat="sleep" data-name="今日の昼寝" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/nap.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の<wbr>昼寝</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-napToday"></span></div>
+          <div class="wd wd-mid" id="wd-diaperToday" data-wd="diaperToday" data-cat="diaper" data-name="今日のおむつ" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/diaper.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">今日の<wbr>おむつ</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-diaperToday"></span></div>
+          <div class="wd wd-tile" id="wd-r_total" data-wd="r_total" data-cat="sleep" data-name="1日の睡眠" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/asleep.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">1日の<wbr>睡眠<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_total"></span></div>
+          <div class="wd wd-tile" id="wd-r_longest" data-wd="r_longest" data-cat="sleep" data-name="夜の最長" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/asleep.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">夜の最長<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_longest"></span></div>
+          <div class="wd wd-tile" id="wd-r_nap" data-wd="r_nap" data-cat="sleep" data-name="昼寝合計" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/nap.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">昼寝合計<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_nap"></span></div>
+          <div class="wd wd-tile" id="wd-r_night" data-wd="r_night" data-cat="sleep" data-name="夜の時刻" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/crib.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">夜の時刻<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_night"></span></div>
+          <div class="wd wd-tile" id="wd-r_ml" data-wd="r_ml" data-cat="milk" data-name="ミルク量" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/milk.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">ミルク量<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_ml"></span></div>
+          <div class="wd wd-tile" id="wd-r_nightFeed" data-wd="r_nightFeed" data-cat="milk" data-name="夜間授乳" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/nightfeed.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">夜間授乳<small class="wd-tag">7日</small></span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_nightFeed"></span></div>
+          <div class="wd wd-tile" id="wd-r_weight" data-wd="r_weight" data-cat="weight" data-name="体重" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/scale.webp" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">体重</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_weight"></span></div>
 
-          <div class="wd wd-tile" id="wd-r_temp" data-wd="r_temp" data-cat="temp" data-name="平熱" style="--wb:13" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/thermo.svg" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">平熱</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_temp"></span></div>
+          <div class="wd wd-tile" id="wd-r_temp" data-wd="r_temp" data-cat="temp" data-name="平熱" role="button" tabindex="0" aria-describedby="wdHint"><span class="wd-h"><span class="wd-ic wd-ic-img"><img src="assets/icons/thermo.svg" alt="" width="160" height="160" decoding="async"></span><span class="wd-t">平熱</span><span class="wd-more" aria-hidden="true"><span class="wd-more-t">くわしく</span><svg class="wd-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></span><span class="wd-b" id="wdb-r_temp"></span></div>
         </div>
         <div class="bd-foot">
           <span id="bdFoot" role="status"></span>
-
-      <div class="care-head-r home-refresh bd-refresh">
-
-        <button id="homeRefresh" class="eye-btn" type="button">最新に更新</button>
-      </div>
-
           <button type="button" id="wdEdit" class="eye-btn wd-edit-btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>並べ替え・表示</span>
           </button>
           <span class="bd-exit sb-switch">
             <button type="button" class="eye-btn" data-sb-view="tab-status">ようすを見る</button>
-            <button type="button" id="sbExit" class="eye-btn" data-sb-peek>通常の画面へ</button>
+            <button type="button" id="sbExit" class="eye-btn" data-sb-peek>ほかのタブも見る</button>
           </span>
         </div>
       </section>
@@ -1252,7 +1277,7 @@
         <button type="button" class="eye-btn" id="wdEditClose">閉じる</button>
       </div>
       <div class="drawer-body">
-        <p class="trend-note">上下のボタンで並び順を変え、チェックで表示を切り替えます。設定はこの端末に覚えます。</p>
+        <p class="trend-note">カードの長押しでも並べ替えられます。設定はこの端末に覚えます。</p>
         <p class="u-sr" id="wdEditLive" role="status"></p>
         <ul class="we-list" id="wdEditList"></ul>
         <p><button type="button" class="eye-btn" id="wdEditReset">はじめの並びに戻す</button></p>
@@ -1292,7 +1317,7 @@
           <p class="st-note">表情は記録と見込みから推しはかったものです。赤ちゃんの様子をいちばんに見てください。</p>
           <p class="bd-exit sb-switch">
             <button type="button" class="eye-btn" data-sb-view="tab-home">まとめを見る</button>
-            <button type="button" class="eye-btn" data-sb-peek>通常の画面へ</button>
+            <button type="button" class="eye-btn" data-sb-peek>ほかのタブも見る</button>
           </p>
         </div>
       </div>
@@ -1303,10 +1328,6 @@
       <div id="careEmpty" class="empty" hidden>予測に使える記録がまだありません。ぴよログ連携を設定すると、こまめな取り込みで少しずつ精度が上がります。</div>
       <div class="care-head">
         <h2 class="sec">つぎの見通し</h2>
-        <div class="care-head-r">
-          <span id="careFresh" class="care-fresh"></span>
-          <button id="careRefresh" class="eye-btn" type="button">最新に更新</button>
-        </div>
       </div>
       <div id="carePredict" class="week-kpi"></div>
       <h2 class="sec">今日のミルク</h2>
@@ -1565,9 +1586,11 @@
       <h2 class="sec">ケアの目安</h2>
       <div id="planCare" class="plan-card"></div>
       <h2 class="sec">わが家の予定</h2>
-      <div id="planOwn" class="plan-card"></div>
+
+      <div id="planOwn" class="plan-card"><div id="planOwnList"></div><div id="planOwnForm"></div></div>
       <h2 class="sec">メモ</h2>
-      <div id="planMemo" class="plan-card"></div>
+      <div id="planMemo" class="plan-card"><div id="planMemoList"></div><div id="planMemoForm"></div><p id="planMemoCount" class="settings-note"></p></div>
+      <p id="planMsg" class="form-msg" role="status"></p>
     </section>
 
     <section id="tab-food" class="tab-panel" role="tabpanel" aria-labelledby="tab-food-tab" tabindex="0" hidden>
@@ -3062,54 +3085,150 @@
         + (sub ? '<div class="k-sub">' + escHtml(sub) + '</div>' : '') + '</div>';
     }
 
-    var REFRESH_BUSY = false;
-    function setRefreshUi_(busy, stamp) {
+    var AUTO_REFRESH_MS = 290000;
+    var RETURN_REFRESH_MS = 60000;
+    var REFRESH_STALE_MS = 120000;
+    var REFRESH_BUSY = false, REFRESH_SEQ = 0, REFRESH_ASKED = '', FRESH_FAIL_TIMER = null;
+    var KIND_WAIT_MS = 100000;
+    var HOUR_MS = 3600000;
+
+    var AS_OF = {};
+    var BOOT_AT = '';
+    var READONLY = false;
+    var KIND_RUN = {};
+    var TAB_DATA = { 'tab-home': ['feed', 'sleep'], 'tab-status': ['feed', 'sleep'], 'tab-milk': ['feed', 'growth'], 'tab-sleep': ['sleep'], 'tab-cal': ['cal'],
+      'tab-gina': ['dash'], 'tab-care': ['plan'], 'tab-food': ['food'], 'tab-settings': ['feed'] };
+
+    var TAB_ALSO = { 'tab-home': ['dash', 'plan'], 'tab-status': ['dash'] };
+    function feedAt_() { return String(((DIAG || {}).feed || {}).lastOkAt || '').slice(0, 16); }
+
+    function oldestAsOf(kinds, asOf) {
+      var t = (kinds || []).map(function (k) { return asOf[k]; }).filter(Boolean).sort();
+      return t[0] || '';
+    }
+
+    function stampText(at) {
+      var m = /^\d{4}-(\d{2})-(\d{2}) (\d{1,2}:\d{2})/.exec(String(at || ''));
+      return m ? (+m[1]) + '/' + (+m[2]) + ' ' + m[3] + ' 時点' : '';
+    }
+    function openTab_() { return (document.querySelector('.tab-panel:not([hidden])') || {}).id || 'tab-home'; }
+    function renderStamp_() {
+      var kinds = TAB_DATA[openTab_()] || [], b = el('refreshBtn');
+      var t = kinds.indexOf('feed') >= 0 && !AS_OF.feed ? '' : stampText(oldestAsOf(kinds, AS_OF));
+      STANDBY_FRESH = t;
+      if (!b) return;
+      if (!FRESH_FAIL_TIMER) el('freshAt').textContent = REFRESH_BUSY && REFRESH_ASKED ? '取り込み中' : (t || '最新に更新');
+      b.setAttribute('aria-label', (t ? t + '。' : '') + '最新に更新');
+    }
+    function setRefreshUi_(busy) {
       REFRESH_BUSY = !!busy;
-      ['careRefresh', 'homeRefresh'].forEach(function (id) {
-        var b = document.getElementById(id);
-        if (b) { b.setAttribute('aria-disabled', busy ? 'true' : 'false'); b.textContent = busy ? '取り込み中…' : '最新に更新'; }
-      });
-      if (stamp) {
-        STANDBY_FRESH = stamp;
-        ['careFresh'].forEach(function (id) {
-          var n = document.getElementById(id);
-          if (n) n.textContent = stamp + ' に記録を確認';
-        });
-      }
+      var b = el('refreshBtn');
+      if (b) b.setAttribute('aria-disabled', busy ? 'true' : 'false');
+      renderStamp_();
+    }
+
+    function freshSay_(ok) {
+      clearTimeout(FRESH_FAIL_TIMER); FRESH_FAIL_TIMER = null;
+      renderStamp_();
+      if (el('freshLive')) el('freshLive').textContent = ok ? STANDBY_FRESH : '更新できませんでした';
+      if (ok || !el('freshAt')) return;
+      el('freshAt').textContent = '更新できません';
+      FRESH_FAIL_TIMER = setTimeout(function () { FRESH_FAIL_TIMER = null; renderStamp_(); }, 5000);
     }
 
     function refreshStampOk_(res, feed) {
       if (res && typeof res.checkedOk === 'boolean') return res.checkedOk && /^(ok)?$/.test(feedState_(feed));
       return /^(ok)?$/.test(feedState_(feed));
     }
-    function refreshNow(trigger) {
-      if (REFRESH_BUSY) return;
-      LAST_REFRESH_AT = Date.now();
-      setRefreshUi_(true);
-      if (typeof google === 'undefined' || !google.script || !google.script.run) {
-        setRefreshUi_(false);
-        return;
+    var DATA_LOADERS = {
+      sleep: function (done) { loadSleepQuiet_(done); },
+      growth: function (done) { loadGrowthTab(done); },
+      food: function (done) { foodFetch(done); },
+      cal: function (done) { loadCalTab('', done); },
+      dash: function (done) { reloadDashboard_(done); },
+      plan: function (done) { loadPlanBoard(done); }
+    };
+
+    function staleKind_(k, tab) {
+      var now = Date.now(), at = feedAt_();
+      if (k === 'dash') return now - KEEP.lastFull >= HOUR_MS || (tab === 'tab-gina' && (AS_OF.dash || '') < at);
+      if (k === 'plan') return !(PLAN && PLAN.ok) || now - PLAN_AT >= HOUR_MS || (tab === 'tab-care' && (AS_OF.plan || '') < at);
+      if (!({ sleep: SLEEP, growth: GROWTH, food: FOOD, cal: CAL })[k] || (AS_OF[k] || '') < at) return true;
+      if (k === 'sleep') return now - STANDBY_SLEEP_AT >= (READONLY ? AUTO_REFRESH_MS : HOUR_MS);
+      return (k === 'food' && now - foodAt >= FC_STALE_MS) || (k === 'cal' && now - calAt >= FC_STALE_MS);
+    }
+
+    function loadKind_(k, done) {
+      if (WIPED) { if (done) done(false); return; }
+      if (KIND_RUN[k]) { KIND_RUN[k].push(done); return; }
+      var wait = KIND_RUN[k] = [], ended = false;
+      var timer = setTimeout(function () { end(false); }, KIND_WAIT_MS);
+      function end(ok) {
+        if (ended) return;
+        ended = true; clearTimeout(timer); delete KIND_RUN[k];
+        try { renderStamp_(); } catch (e) {   }
+        if (done) done(!!ok);
+        if (!wait.length) return;
+        function all(r) { wait.forEach(function (f) { if (f) f(!!r); }); }
+        var ready = !window.GinaGate || !GinaGate.ready || GinaGate.ready();
+        if (ok && !WIPED && ready && AS_OF[k] && AS_OF[k] < feedAt_()) loadKind_(k, all); else all(ok);
       }
+      try { DATA_LOADERS[k](end); } catch (e2) { end(false); }
+    }
+
+    function refreshTab_(force, cb, skip) {
+      var tab = openTab_(), ok = true;
+      var kinds = (TAB_DATA[tab] || []).concat(TAB_ALSO[tab] || []).filter(function (k) { return DATA_LOADERS[k] && k !== skip && (force || staleKind_(k, tab)); });
+      var left = kinds.length;
+      if (!left) { if (cb) cb(true); return; }
+      kinds.forEach(function (k) { loadKind_(k, function (r) { if (!r) ok = false; if (--left === 0 && cb) cb(ok); }); });
+    }
+
+    function refreshNow(trigger) {
+      if (WIPED) return;
+
+      if (trigger === 'click') {
+        REFRESH_ASKED = openTab_(); clearTimeout(FRESH_FAIL_TIMER); FRESH_FAIL_TIMER = null;
+        renderStamp_(); if (el('freshLive')) el('freshLive').textContent = '取り込んでいます';
+      }
+      if (REFRESH_BUSY && Date.now() - LAST_REFRESH_AT < REFRESH_STALE_MS) return;
+      LAST_REFRESH_AT = Date.now();
+      var seq = ++REFRESH_SEQ, manual = trigger === 'click', did = '';
+      setRefreshUi_(true);
+      function end(ok) {
+        if (seq !== REFRESH_SEQ) return;
+        setRefreshUi_(false);
+        if (!REFRESH_ASKED) return;
+
+        if (!WIPED && (!manual || (did && did !== REFRESH_ASKED))) { refreshNow('click'); return; }
+        REFRESH_ASKED = ''; freshSay_(ok);
+      }
+      function rest(cb, skip) { if (REFRESH_ASKED) did = REFRESH_ASKED = openTab_(); refreshTab_(!!REFRESH_ASKED, cb, skip); }
+      if (typeof google === 'undefined' || !google.script || !google.script.run) { end(false); return; }
       google.script.run
         .withSuccessHandler(function (res) {
-          setRefreshUi_(false);
-          if (!res || !res.ok) return;
+          if (seq !== REFRESH_SEQ || WIPED) return;
+          if (!res || !res.ok) { end(false); return; }
           if (res.feed) DIAG.feed = res.feed;
           if (res.prediction) { PRED = res.prediction; try { renderCare(); } catch (e2) {   } }
           if (res.intake) { INTAKE = res.intake; try { renderIntake(); } catch (e4) {   } }
 
-          if (res.today) { TODAY = res.today; TODAY_AT = Date.now(); }
+          if (res.today) { TODAY = res.today; TODAY_AT = Date.now(); AS_OF.feed = feedAt_(); }
           if (res.todayEval) { TODAY_EVAL = res.todayEval; try { renderTodayEval(); } catch (eTe) {   } }
-          try { renderHomeLive(); } catch (e3) {   }
-
-          setRefreshUi_(false, refreshStampOk_(res, DIAG.feed) ? nowHHMM_() : '');
-          try { renderBoard(); } catch (eSb) {   }
+          try { renderStamp_(); renderHomeLive(); } catch (e3) {   }
+          var fed = refreshStampOk_(res, DIAG.feed);
+          rest(function (ok) { end(fed && ok); });
         })
-        .withFailureHandler(function () {
-          setRefreshUi_(false);
 
+        .withFailureHandler(function (e) {
+          if (seq !== REFRESH_SEQ) return;
+          if (!e || e.reason !== 'readonly') { end(false); return; }
+
+          READONLY = true;
+          if (REFRESH_ASKED || Date.now() - KEEP.lastFull >= AUTO_REFRESH_MS) loadKind_('dash', function (ok) { rest(function (r) { end(ok && r); }, 'dash'); });
+          else rest(end);
         })
-        .refreshFeedNow();
+        .refreshFeedNow(manual);
     }
     function nowHHMM_() {
       var d = new Date();
@@ -3376,7 +3495,14 @@
       }
     }
 
-    var PLAN = null;
+    var PLAN = null, PLAN_AT = 0;
+    var planErr = false, PLAN_OK_TIMER = null;
+    var planBusy = 0, planSeq = 0;
+    var planAsk = 0, planGot = 0;
+    var planIds = {};
+    var PLAN_SAVE_WAIT_MS = 90000;
+
+    var PLAN_UNSURE = { add: '保存できたか確かめられませんでした。一覧に無ければ、もう一度押すと保存できます', set: '保存できたか確かめられませんでした。表示が変わっていなければ、もう一度押すと保存できます' };
     var PLAN_REASON_TEXT = {
       write_forbidden: 'この画面からの書き込みは、持ち主だけに設定されています',
       rate_limited: '短い時間に続けて保存されたため、少し時間をおくと保存できます',
@@ -3392,41 +3518,115 @@
       unavailable: '読み込めませんでした'
     };
     var MEMO_KIND_JA = { shopping: '買い物', todo: 'やること', stock: '在庫' };
+
+    function planReqId_() {
+      var h = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+    }
     function planRun(fnName, args, onDone, btn) {
       if (!(window.google && google.script && google.script.run)) { planNotice('この環境では保存できません（GAS 環境外）', true); return; }
       if (btn) btn.disabled = true;
+      if (!planBusy) planErr = false;
+      planNotice('保存しています', null);
+      planBusy++; planSeq++;
+      var adds = /^add/.test(fnName), unsure = PLAN_UNSURE[adds ? 'add' : 'set'];
+      var key = fnName + JSON.stringify(args), reqId = '';
+      var ended = false, tidied = false, timer = setTimeout(function () { settle(null, unsure); }, PLAN_SAVE_WAIT_MS);
+      if (adds) {
+        reqId = (planIds[key] || {}).id || planReqId_();
+        planIds[key] = { id: reqId, saved: late };
+        args = [Object.assign({}, args[0], { req_id: reqId })];
+      }
+
+      function late(res) {
+        if (tidied) return;
+        tidied = true;
+        if (planErr === timer) planErr = false;
+        if (onDone) onDone(res); else if (!planBusy) planNotice('', null);
+      }
+      function settle(res, err) {
+        if (res && (planIds[key] || {}).id === reqId) delete planIds[key];
+        if (!ended) {
+          ended = true; clearTimeout(timer);
+          planBusy--;
+          if (btn) btn.disabled = false;
+          if (err) { planErr = timer; planNotice(err, true); }
+          else if (onDone) onDone(res);
+          else if (!planBusy) planNotice('', null);
+        } else if (!err) late(res);
+        if (res && res.duplicate) planNotice('前に押した分を保存できていました', false);
+        planSeq++;
+        if (!planBusy && !WIPED) loadPlanBoard();
+      }
       var runner = google.script.run
         .withSuccessHandler(function (res) {
-          if (btn) btn.disabled = false;
-          if (res && res.ok) { if (onDone) onDone(res); loadPlanBoard(); return; }
-          planNotice(PLAN_REASON_TEXT[(res && res.reason) || 'unavailable'] || PLAN_REASON_TEXT.unavailable, true);
+          if (res && res.ok) settle(res, ''); else settle(null, PLAN_REASON_TEXT[(res && res.reason) || 'unavailable'] || PLAN_REASON_TEXT.unavailable);
         })
-        .withFailureHandler(function () { if (btn) btn.disabled = false; planNotice(PLAN_REASON_TEXT.unavailable, true); });
+        .withFailureHandler(function (e) { settle(null, e && e.reason === 'readonly' ? PLAN_REASON_TEXT.write_forbidden : unsure); });
       runner[fnName].apply(runner, args);
     }
+
     function planNotice(text, isErr) {
       var m = el('planMsg');
-      if (!m) return;
-      m.className = 'form-msg' + (isErr ? ' err' : ' ok');
+      if (!m || (planErr && !isErr)) return;
+      clearTimeout(PLAN_OK_TIMER);
+      m.className = 'form-msg' + (isErr ? ' err' : (isErr === false ? ' ok' : ''));
       m.textContent = text;
+      if (isErr === false) PLAN_OK_TIMER = setTimeout(function () { m.textContent = ''; }, 5000);
     }
-    function loadPlanBoard() {
-      if (!(window.google && google.script && google.script.run)) {
-        var l0 = el('planLoading'); if (l0) l0.textContent = PLAN_REASON_TEXT.unavailable;
-        PLAN = { ok: false, reason: 'unavailable' };
-        try { renderPlan(); } catch (e0) {   }
-        try { renderHomePlan(); } catch (e1) {   }
-        return;
+
+    function planSent_(sent) {
+      var ids = Object.keys(sent);
+      if (ids.some(function (id) { return !el(id) || el(id).value !== sent[id]; })) return;
+      ids.forEach(function (id) { var f = el(id); if (f.tagName === 'SELECT') f.selectedIndex = 0; else f.value = f.defaultValue; });
+    }
+
+    function drawPlan_() {
+      var open = {};
+      function folds(f) { ['planCare', 'planMemo'].forEach(function (id) { Array.prototype.forEach.call(el(id).querySelectorAll('details'), function (d) { f(d, id + d.querySelector('summary').textContent.split('（')[0]); }); }); }
+      var on = '';
+      folds(function (d, key) { open[key] = d.open; if (d.querySelector('summary') === document.activeElement) on = key; });
+      var here = planKey_(document.activeElement);
+      renderPlan();
+      folds(function (d, key) { if (key in open) d.open = open[key]; if (on && on === key) d.querySelector('summary').focus({ preventScroll: true }); });
+      if (here && !planKey_(document.activeElement)) Array.prototype.some.call(el('tab-care').querySelectorAll('[data-act]'), function (b) { if (planKey_(b) !== here) return false; b.focus({ preventScroll: true }); return true; });
+    }
+
+    function planKey_(b) {
+      return b && b.getAttribute && b.getAttribute('data-act') ? ['data-act', 'data-id', 'data-ref', 'data-entry', 'data-text', 'data-status', 'aria-label'].map(function (k) { return b.getAttribute(k) || ''; }).join('|') : '';
+    }
+
+    function loadPlanBoard(done) {
+      function end(ok) { if (done) done(ok); }
+      function fail(reason) {
+        PLAN_AT = 0;
+        if (!(PLAN && PLAN.ok)) {
+          PLAN = { ok: false, reason: reason };
+          try { renderPlan(); } catch (e0) {   }
+          try { renderHomePlan(); } catch (e1) {   }
+        }
+        end(false);
       }
+      if (planBusy) { end(true); return; }
+      if (!(window.google && google.script && google.script.run)) { fail('unavailable'); return; }
+      var at = todayISOLocal() + ' ' + nowHHMM_();
+      var seq = planSeq, ask = ++planAsk;
       google.script.run
 
-        .withSuccessHandler(function (b) { PLAN = b; try { renderPlan(); } catch (e) {   } try { renderHomePlan(); } catch (e2) {   } })
-        .withFailureHandler(function () {
-          var l = el('planLoading'); if (l) { l.hidden = false; l.textContent = PLAN_REASON_TEXT.unavailable; }
-          PLAN = { ok: false, reason: 'unavailable' };
-          try { renderPlan(); } catch (e3) {   }
-          try { renderHomePlan(); } catch (e4) {   }
+        .withSuccessHandler(function (b) {
+          if (WIPED) { end(false); return; }
+          if (seq !== planSeq || ask < planGot) { end(true); return; }
+          if (!b || !b.ok) { fail((b && b.reason) || 'unavailable'); return; }
+          planGot = ask;
+          PLAN = b; PLAN_AT = Date.now();
+          var listed = (b.plans || []).concat(b.memos || []).map(function (x) { return x.id; });
+          Object.keys(planIds).forEach(function (k) { var p = planIds[k]; if (listed.indexOf(p.id) >= 0) { delete planIds[k]; p.saved(b); } });
+          try { renderHomePlan(); } catch (e2) {   }
+          AS_OF.plan = at;
+          try { drawPlan_(); } catch (e) {   }
+          renderStamp_(); end(true);
         })
+        .withFailureHandler(function () { if (seq !== planSeq) end(true); else fail('unavailable'); })
         .listCareBoard();
     }
     function planBtn(label, act, attrs) {
@@ -3481,13 +3681,11 @@
           + escHtml(x.title) + '</div>' + (x.status === 'done' ? '<div class="plan-meta">済んだ</div>' : '') + '</div>'
           + (acts ? '<div class="plan-acts">' + acts + '</div>' : '') + '</li>';
       }).join('') + '</ul>' : '<p class="settings-note" style="margin-top:10px">予定はまだありません。</p>');
-      if (w) {
-        oh.push('<div class="plan-form"><label class="u-sr" for="planTitle">予定の名前</label>'
+      el('planOwnList').innerHTML = oh.join('');
+      planForm_('planOwnForm', w, '<div class="plan-form"><label class="u-sr" for="planTitle">予定の名前</label>'
           + '<input id="planTitle" class="plan-text" type="text" maxlength="60" placeholder="例: 2 回目の接種の予約日">'
           + '<label class="u-sr" for="planDate">日付</label><input id="planDate" type="date">'
           + '<button type="button" class="plan-add" data-act="addPlan">追加</button></div>');
-      }
-      el('planOwn').innerHTML = oh.join('');
 
       var mh = [];
       var memos = b.memos || [];
@@ -3522,7 +3720,9 @@
         mh.push('<div class="plan-chips">' + (b.quickItems || []).map(function (q) {
           return planBtn('＋' + q, 'quick', ' data-text="' + escHtml(q) + '"');
         }).join('') + '</div>');
-        mh.push('<div class="plan-form">'
+      }
+      el('planMemoList').innerHTML = mh.join('');
+      planForm_('planMemoForm', w, '<div class="plan-form">'
           + '<label class="u-sr" for="memoKind">種類</label><select id="memoKind"><option value="shopping">買い物</option><option value="todo">やること</option><option value="stock">在庫</option></select>'
           + '<label class="u-sr" for="memoText">メモ</label><input id="memoText" class="plan-text" type="text" maxlength="120" placeholder="例: おしりふき">'
           + '<span class="plan-field"><label class="plan-label" for="memoQty">数量</label><input id="memoQty" class="plan-qty" type="number" min="0" max="9999" step="1" inputmode="numeric"></span>'
@@ -3530,10 +3730,12 @@
           + (b.units || []).map(function (u) { return '<option value="' + escHtml(u) + '">' + escHtml(u) + '</option>'; }).join('') + '</select></span>'
           + '<button type="button" class="plan-add" data-act="addMemo">追加</button></div>'
           + '<p class="plan-meta">買い物・やること・在庫のための欄です（症状や診断は書かない欄です）</p>');
-      }
-      mh.push('<p class="settings-note">未完了 ' + (b.memoOpen || 0) + ' / ' + (b.memoLimit || 0) + ' 件</p>');
-      mh.push('<p id="planMsg" class="form-msg" role="status" aria-live="polite"></p>');
-      el('planMemo').innerHTML = mh.join('');
+      el('planMemoCount').textContent = '未完了 ' + (b.memoOpen || 0) + ' / ' + (b.memoLimit || 0) + ' 件';
+    }
+
+    function planForm_(id, w, html) {
+      var f = el(id);
+      if (!w) f.innerHTML = ''; else if (!f.innerHTML) f.innerHTML = html;
     }
     function setupPlan() {
       var panel = el('tab-care');
@@ -3550,11 +3752,13 @@
         } else if (act === 'plan') {
           planRun('setCalendarStatus', [btn.getAttribute('data-id'), btn.getAttribute('data-status')], null, btn);
         } else if (act === 'addPlan') {
-          planRun('addCalendarEntry', [{ kind: 'plan', title: el('planTitle').value, date: el('planDate').value }],
-            function () { planNotice('予定を追加しました', false); }, btn);
+          var np = { planTitle: el('planTitle').value, planDate: el('planDate').value };
+          planRun('addCalendarEntry', [{ kind: 'plan', title: np.planTitle, date: np.planDate }],
+            function () { planSent_(np); planNotice('予定を追加しました', false); }, btn);
         } else if (act === 'addMemo') {
-          planRun('addMemo', [{ kind: el('memoKind').value, text: el('memoText').value, qty: el('memoQty').value, unit: el('memoUnit').value }],
-            function () { planNotice('メモを追加しました', false); }, btn);
+          var nm = { memoKind: el('memoKind').value, memoText: el('memoText').value, memoQty: el('memoQty').value, memoUnit: el('memoUnit').value };
+          planRun('addMemo', [{ kind: nm.memoKind, text: nm.memoText, qty: nm.memoQty, unit: nm.memoUnit }],
+            function () { planSent_(nm); planNotice('メモを追加しました', false); }, btn);
         } else if (act === 'quick' || act === 'restock') {
           planRun('addMemo', [{ kind: 'shopping', text: btn.getAttribute('data-text') }],
             function () { planNotice('買い物メモに追加しました', false); }, btn);
@@ -3721,8 +3925,6 @@
       try { renderTodayNumbers(); } catch (e3) {   }
       try { renderBoard(); } catch (e6) {   }
       try { renderFeedNotice(); } catch (e8) {   }
-
-      if (!document.hidden && Date.now() - STANDBY_SLEEP_AT >= 600000) { try { loadSleepQuiet_(); } catch (e7) {   } }
     }
     function setupHome() {
       var panel = el('tab-home');
@@ -3737,13 +3939,14 @@
 
     var LAST_REFRESH_AT = 0;
     function setupLiveRefresh() {
-      if (document.addEventListener) {
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) return;
-          renderHomeLive();
-          if (Date.now() - LAST_REFRESH_AT >= 120000) { try { refreshNow('visible'); } catch (e2) {   } }
-        });
+
+      function back() {
+        if (document.hidden) return;
+        renderHomeLive();
+        if (Date.now() - LAST_REFRESH_AT >= RETURN_REFRESH_MS) { try { refreshNow('visible'); } catch (e2) {   } }
       }
+      if (document.addEventListener) document.addEventListener('visibilitychange', back);
+      if (window.addEventListener) { window.addEventListener('pageshow', back); window.addEventListener('focus', back); }
       if (window.setInterval) {
         window.setInterval(function () {
           if (document.hidden) return;
@@ -3751,6 +3954,8 @@
 
           var dueKey = todayEvalDue_();
           if (dueKey && Date.now() - LAST_REFRESH_AT >= 120000) { SETTLE_TRIED[dueKey] = true; try { refreshNow('settle'); } catch (e3) {   } }
+
+          else if (!KEEP.on && Date.now() - LAST_REFRESH_AT >= AUTO_REFRESH_MS) { try { refreshNow('auto'); } catch (e4) {   } }
         }, 60000);
       }
     }
@@ -4009,22 +4214,25 @@
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { if (GROWTH) grRedraw(); });
     }
 
-    function loadGrowthTab() {
+    function loadGrowthTab(done) {
+      var quiet = !!(done && GROWTH), at = feedAt_();
       var st = el('growthState'), body = el('growthBody');
       var FAIL = '成長の記録を読み込めませんでした';
       function show(text) { if (st) { st.hidden = false; st.textContent = text; } if (body) body.hidden = true; }
-      function again(text) { growthLoaded = false; GROWTH = null; show(text); }
-      show('読み込んでいます');
+      function again(text, ok) { if (quiet) { done(!!ok); return; } growthLoaded = false; GROWTH = null; show(text); if (done) done(!!ok); }
+      if (!quiet) show('読み込んでいます');
       if (!(window.google && google.script && google.script.run)) { again(FAIL); return; }
       google.script.run
         .withSuccessHandler(function (p) {
+          if (WIPED) return;
           try {
             if (!p || p.ok !== true) { again(FAIL); return; }
-            if (p.empty) { again('授乳の記録がまだありません'); return; }
-            GROWTH = p;
+            if (p.empty) { again('授乳の記録がまだありません', true); return; }
+            GROWTH = p; growthLoaded = true; AS_OF.growth = at;
             if (st) st.hidden = true;
             if (body) body.hidden = false;
             renderGrowthAll();
+            renderStamp_(); if (done) done(true);
           } catch (e) { again(FAIL); }
         })
         .withFailureHandler(function () { again(FAIL); })
@@ -4078,7 +4286,7 @@
 
     function renderSleepAsOf() {
       var n = el('sleepAsOf');
-      if (n && SLEEP) n.textContent = (SLEEP.asOf || '') + ' 時点';
+      if (n && SLEEP) n.textContent = '見通しは ' + (SLEEP.asOf || '') + ' に計算しました';
     }
 
     function slBig(label, numHtml, subHtml) {
@@ -4610,24 +4818,14 @@
     }
 
     function loadSleepTab() {
-      var st = el('sleepState'), body = el('sleepBody');
-      function show(text) { if (st) { st.hidden = false; st.textContent = text; } if (body) body.hidden = true; }
-      function again(text) { sleepLoaded = false; SLEEP = null; show(text); }
+      if (SLEEP) { showSleep_(); return; }
+      function show(text) { el('sleepState').hidden = false; el('sleepState').textContent = text; el('sleepBody').hidden = true; }
       show('読み込んでいます');
-      if (!(window.google && google.script && google.script.run)) { again('睡眠のデータを読み込めませんでした'); return; }
-      google.script.run
-        .withSuccessHandler(function (p) {
-          try {
-            if (!p || p.ok !== true) { again('睡眠のデータを読み込めませんでした'); return; }
-            if (p.empty) { again('睡眠の記録がまだありません。ぴよログで『寝る』『起きる』を記録すると表示されます'); return; }
-            SLEEP = p;
-            if (st) st.hidden = true;
-            if (body) body.hidden = false;
-            renderSleepAll();
-          } catch (e) { again('睡眠のデータを読み込めませんでした'); }
-        })
-        .withFailureHandler(function () { again('睡眠のデータを読み込めませんでした'); })
-        .sleep();
+      loadKind_('sleep', function (ok) {
+        if (SLEEP) return;
+        sleepLoaded = false;
+        show(ok ? '睡眠の記録がまだありません。ぴよログで『寝る』『起きる』を記録すると表示されます' : '睡眠のデータを読み込めませんでした');
+      });
     }
 
     var FOOD = null, foodSaved = '', foodAt = 0, foodStageSel = null, foodQueue = [], foodBusy = false, foodErr = '', foodSeq = 0, foodPrior = false, foodSeenKeep = {}, foodFails = [], foodDrawn = false;
@@ -4645,19 +4843,21 @@
     function fcRun(name, args, ok, ng) {
       if (!(window.google && google.script && google.script.run)) { ng('unavailable'); return; }
       var r = google.script.run
-        .withSuccessHandler(function (res) { if (res && res.ok) ok(res); else ng((res && res.reason) || 'unavailable'); })
+        .withSuccessHandler(function (res) { if (WIPED) return; if (res && res.ok) ok(res); else ng((res && res.reason) || 'unavailable'); })
         .withFailureHandler(function (e) { ng((e && e.reason) || 'unavailable'); });
       r[name].apply(r, args);
     }
     function fcState(id, bodyId, text) { el(id).hidden = !text; el(id).textContent = text || ''; if (text) el(bodyId).hidden = true; else el(bodyId).hidden = false; }
 
-    function loadFoodTab() { foodSeenKeep = {}; if (FOOD) renderFood(); foodFetch(); }
-    function foodFetch() {
-      if (foodBusy) return;
-      if (FOOD && Date.now() - foodAt < FC_STALE_MS) return;
+    function loadFoodTab() { foodSeenKeep = {}; if (FOOD) renderFood(); else loadKind_('food'); }
+    function foodFetch(done) {
+      function end(ok) { if (done) done(ok); }
+      if (foodBusy) { end(true); return; }
+      if (!done && FOOD && Date.now() - foodAt < FC_STALE_MS) return;
+      var at = feedAt_();
       if (!FOOD) fcState('foodState', 'foodBody', '読み込んでいます');
       var seq = foodSeq;
-      fcRun('weaning', [], function (b) { if (seq === foodSeq) { foodShow(b); foodSettle(); } }, function (r) { if (!FOOD) fcState('foodState', 'foodBody', fcReason(r)); });
+      fcRun('weaning', [], function (b) { if (seq === foodSeq) { AS_OF.food = at; foodShow(b); foodSettle(); renderStamp_(); } end(true); }, function (r) { if (!FOOD) fcState('foodState', 'foodBody', fcReason(r)); end(false); });
     }
     function foodShow(b) {
       FOOD = b; foodSaved = JSON.stringify(b); foodAt = Date.now();
@@ -4841,21 +5041,27 @@
     }
     function calFocus() { var c = el('calGrid').querySelector('[data-day="' + calSel + '"]'); if (c) c.focus({ preventScroll: true }); }
 
-    function calStale() { CAL = null; calSeq++; if (el('tab-cal').hidden === false) loadCalTab(); }
-    function loadCalTab(month) {
-      if (!month && CAL && Date.now() - calAt < FC_STALE_MS) return;
+    function calStale() { CAL = null; delete AS_OF.cal; calSeq++; if (el('tab-cal').hidden === false) loadCalTab(); }
+    function loadCalTab(month, done) {
+      var at = feedAt_(), WAIT = '読み込んでいます';
       if (month) calWant = month;
       var seq = ++calSeq;
-      if (!CAL) fcState('calState', 'calBody', '読み込んでいます');
-      else el('calTitle').textContent = '読み込んでいます';
+      if (!CAL) fcState('calState', 'calBody', WAIT);
+      else if (!done) el('calTitle').textContent = WAIT;
       fcRun('calendarMonth', calWant ? [calWant] : [], function (c) {
-        if (seq !== calSeq) return;
-        CAL = c; calAt = Date.now();
+        if (seq !== calSeq) { if (done) done(true); return; }
+        CAL = c; calAt = Date.now(); AS_OF.cal = at;
         if (!c.days.some(function (d) { return d.date === calSel; })) calSel = c.days.length ? c.days[c.days.length - 1].date : null;
         fcState('calState', 'calBody', '');
+        var inGrid = el('calGrid').contains(document.activeElement);
         renderCal();
+        if (inGrid) calFocus();
+        renderStamp_(); if (done) done(true);
       }, function (r) {
-        if (seq !== calSeq) return;
+        if (seq !== calSeq) { if (done) done(true); return; }
+        var quiet = done && CAL && el('calTitle').textContent !== WAIT;
+        if (done) done(false);
+        if (quiet) return;
         calWant = CAL ? CAL.month : '';
         if (!CAL) fcState('calState', 'calBody', fcReason(r)); else { renderCal(); el('calDay').textContent = fcReason(r); }
       });
@@ -4963,6 +5169,7 @@
       function targetOf(b) { return b.getAttribute('data-group') === 'data' ? lastData : b.getAttribute('data-tab'); }
       function activate(target, focus) {
         if (TAB_IDS.indexOf(target) < 0) target = 'tab-home';
+        if (target !== 'tab-home') { try { boardEdit_(false); } catch (eBe) {   } }
         var inData = DATA_TABS.indexOf(target) >= 0;
         if (inData) {
           lastData = target;
@@ -4985,22 +5192,24 @@
         });
         panels.forEach(function (p) { p.hidden = (p.id !== target); });
         try { window.sessionStorage.setItem(TAB_STORE_KEY, target); } catch (eS) {   }
+        try { renderStamp_(); refreshTab_(false); } catch (eR) {   }
         if (target === 'tab-status') { try { renderStatus(); } catch (eSt) {   } }
         if (PLAN_TABS.indexOf(target) >= 0 && !planLoaded) {
           planLoaded = true;
-          try { loadPlanBoard(); } catch (e) {   }
+          try { loadKind_('plan'); } catch (e) {   }
         }
+        if (target === 'tab-sleep' && sleepLoaded && SL_DIRTY) { try { showSleep_(); } catch (eSd) {   } }
         if (target === 'tab-sleep' && !sleepLoaded) {
           sleepLoaded = true;
           try { loadSleepTab(); } catch (e) {   }
         }
         if (target === 'tab-milk' && !growthLoaded) {
           growthLoaded = true;
-          try { loadGrowthTab(); } catch (e) {   }
+          try { loadKind_('growth'); } catch (e) {   }
         }
 
         if (target === 'tab-food') { try { loadFoodTab(); } catch (e) {   } }
-        if (target === 'tab-cal') { try { loadCalTab(); } catch (e) {   } }
+        if (target === 'tab-cal' && !CAL) { try { loadKind_('cal'); } catch (e) {   } }
         if (target === 'tab-gina' && !chartsDrawn) {
           chartsDrawn = true;
           try { renderCharts(); } catch (e) {   }
@@ -5047,14 +5256,11 @@
       try { renderIntake(); } catch (e) {   }
       try { renderBoard(); } catch (e) {   }
 
-      if (!SLEEP && Date.now() - STANDBY_SLEEP_AT >= 30000) { try { loadSleepQuiet_(); } catch (e) {   } }
+      if (!SLEEP) { try { loadKind_('sleep'); } catch (e) {   } }
 
       try { refreshNow('load'); } catch (e) {   }
-
-      ['careRefresh', 'homeRefresh'].forEach(function (id) {
-        var rb = document.getElementById(id);
-        if (rb) rb.addEventListener('click', function () { refreshNow('click'); });
-      });
+      KEEP.lastFull = Date.now();
+      el('refreshBtn').addEventListener('click', function () { refreshNow('click'); });
 
       setupSettings();
       try { setupTrend(); } catch (e) {   }
@@ -5180,6 +5386,7 @@
     function appBack_() {
       var d = document.querySelector('dialog[open]');
       if (d) { d.close(); return true; }
+      if (document.documentElement.classList.contains('bd-editing')) { boardEdit_(false); return true; }
       if (document.documentElement.classList.contains('sb-peek')) { standbyPeek_(false); return true; }
       var home = el('tab-home');
       if (home && home.hidden) { activateTab('tab-home'); return true; }
@@ -5228,21 +5435,29 @@
       c.hidden = !KEEP.on;
       if (KEEP.on) c.textContent = nowHHMM_();
     }
-    function reloadDashboard_() {
+    function reloadDashboard_(done) {
+      var prev = KEEP.lastFull;
       KEEP.lastFull = Date.now();
-      if (!window.GinaGate || !GinaGate.call) return;
+      if (!window.GinaGate || !GinaGate.call) { if (done) done(false); return; }
+      var before = JSON.stringify(CHART);
       GinaGate.call('dashboard', []).then(function (p) {
+        if (WIPED) { if (done) done(false); return; }
+        var readAt = String((((p || {}).diag || {}).feed || {}).lastOkAt || '').slice(0, 16);
+        if (readAt && readAt < feedAt_()) { KEEP.lastFull = prev; if (done) done(true); return; }
         applyPayload(p);
 
         [renderTodayBand, renderNextChips, renderTodayNumbers, renderEvalAsOf, renderDayBand,
-          renderSummary, renderTodayEval, renderWeekKpi, renderCare, renderIntake].forEach(function (f) { try { f(); } catch (e) {   } });
-      }, function () {   });
+          renderSummary, renderTodayEval, renderWeekKpi, renderCare, renderIntake, renderStamp_, renderBoard].forEach(function (f) { try { f(); } catch (e) {   } });
+
+        if (chartsDrawn && JSON.stringify(CHART) !== before) { if (el('tab-gina').hidden) chartsDrawn = false; else { try { renderCharts(); } catch (eCh) {   } } }
+        if (done) done(true);
+      }, function () { if (done) done(false);   });
     }
 
     var EXPIRED_AT = 0, EXPIRED_SINCE = 0, EXPIRED = false, WIPED = false;
 
-    function hasDraft_() {
-      return Array.prototype.some.call(el('app').querySelectorAll('input, textarea, select'), function (f) {
+    function hasDraft_(root) {
+      return Array.prototype.some.call((root || el('app')).querySelectorAll('input, textarea, select'), function (f) {
         if (f.tagName === 'SELECT') return Array.prototype.some.call(f.options, function (o) { return o.selected !== o.defaultSelected; }) && f.selectedIndex > 0;
         if (f.type === 'checkbox' || f.type === 'radio') return f.checked !== f.defaultChecked;
         return f.value !== f.defaultValue;
@@ -5259,7 +5474,7 @@
       el('app').hidden = true;
       el('app').replaceChildren();
       SERIES = []; KPI7 = []; SCORE_TREND = null; CHART = { labels: [] }; PRED = null; INTAKE = null; DIAG = {};
-      TODAY = { ok: false }; TODAY_EVAL = { ok: false, axes: [] }; SLEEP = null; GROWTH = null; PLAN = null; WD_RECENT = {}; DASH_TITLE = ''; TEMP = null;
+      TODAY = { ok: false }; TODAY_EVAL = { ok: false, axes: [] }; SLEEP = null; GROWTH = null; PLAN = null; FOOD = null; CAL = null; WD_RECENT = {}; DASH_TITLE = ''; TEMP = null;
       try { applyDashTitle_(); } catch (e2) {   }
     }
     function standbyExpired_() {
@@ -5283,10 +5498,10 @@
       if (!KEEP.on) { setKeepNote_(''); standbyPeek_(false); document.documentElement.classList.remove('sb-night'); }
       document.documentElement.classList.toggle('standby', KEEP.on);
       if (KEEP.on) {
+        try { boardEdit_(false); } catch (eBe) {   }
         requestWakeLock_();
         try { if (!standbyViewOk_()) activateTab('tab-home'); } catch (eH) {   }
         try { renderBoard(); } catch (eR) {   }
-        if (Date.now() - STANDBY_SLEEP_AT >= 290000) loadSleepQuiet_();
         if (!KEEP.lastFull) KEEP.lastFull = Date.now();
         if (!KEEP.timer && window.setInterval) {
           KEEP.timer = window.setInterval(function () {
@@ -5295,9 +5510,8 @@
             if (standbyExpired_()) return;
             try { renderBoard(); } catch (eT) {   }
             standbyIdleCheck_();
-            if (Date.now() - STANDBY_SLEEP_AT >= 290000) loadSleepQuiet_();
-            if (Date.now() - KEEP.lastFull >= 3600000) { reloadDashboard_(); return; }
-            if (Date.now() - LAST_REFRESH_AT >= 290000) { try { refreshNow('standby'); } catch (e3) {   } }
+            if (Date.now() - KEEP.lastFull >= HOUR_MS) { loadKind_('dash'); return; }
+            if (Date.now() - LAST_REFRESH_AT >= AUTO_REFRESH_MS) { try { refreshNow('standby'); } catch (e3) {   } }
           }, 20000);
         }
       } else {
@@ -5364,7 +5578,7 @@
 
     function standbyFootText(fresh, feed) {
       var bits = [], st = feedState_(feed), last = feedLastOkText_(feed);
-      if (!st || st === 'ok') { if (fresh) bits.push(fresh + ' に記録を確認'); }
+      if (!st || st === 'ok') { if (fresh) bits.push(fresh); }
       else {
         bits.push('ぴよログ連携: ' + (FEED_STATUS_LABEL[st] || FEED_STATUS_LABEL.unknown));
         if (last && st !== 'unknown') bits.push(last);
@@ -5704,23 +5918,94 @@
 
     function boardCfgNormalize(raw, ids) {
       raw = (raw && typeof raw === 'object') ? raw : {};
-      var seen = {}, order = [], hidden = [];
+      var seen = {}, order = [], hidden = [], size = {}, rs = (raw.size && typeof raw.size === 'object') ? raw.size : {};
       (Array.isArray(raw.order) ? raw.order : []).forEach(function (id) { if (ids.indexOf(id) >= 0 && !seen[id]) { seen[id] = 1; order.push(id); } });
       ids.forEach(function (id) { if (!seen[id]) { seen[id] = 1; order.push(id); } });
       (Array.isArray(raw.hidden) ? raw.hidden : []).forEach(function (id) { if (ids.indexOf(id) >= 0 && hidden.indexOf(id) < 0) hidden.push(id); });
-      return { order: order, hidden: hidden };
+      ids.forEach(function (id) { if (wdSizes_(id).indexOf(rs[id]) > 0) size[id] = rs[id]; });
+      return { order: order, hidden: hidden, size: size };
     }
+    function boardCfgWith_(cfg, o) { return { order: o.order || cfg.order.slice(), hidden: o.hidden || cfg.hidden.slice(), size: o.size || Object.assign({}, cfg.size) }; }
 
     function boardCfgMove(cfg, id, dir) {
       var o = cfg.order.slice(), i = o.indexOf(id), j = i + dir;
-      if (i < 0 || j < 0 || j >= o.length) return { order: o, hidden: cfg.hidden.slice() };
+      if (i < 0 || j < 0 || j >= o.length) return boardCfgWith_(cfg, {});
       var t = o[i]; o[i] = o[j]; o[j] = t;
-      return { order: o, hidden: cfg.hidden.slice() };
+      return boardCfgWith_(cfg, { order: o });
     }
     function boardCfgToggle(cfg, id) {
       var h = cfg.hidden.slice(), i = h.indexOf(id);
       if (i >= 0) h.splice(i, 1); else h.push(id);
-      return { order: cfg.order.slice(), hidden: h };
+      return boardCfgWith_(cfg, { hidden: h });
+    }
+
+    function boardCfgMoveTo(cfg, placed, id, to) {
+      var o = placed.slice(), j = o.indexOf(to), i = o.indexOf(id);
+      if (i < 0 || j < 0 || i === j) return boardCfgWith_(cfg, {});
+      o.splice(i, 1); o.splice(j, 0, id);
+      cfg.order.forEach(function (h, k) { if (o.indexOf(h) < 0) o.splice(k ? o.indexOf(cfg.order[k - 1]) + 1 : 0, 0, h); });
+      return boardCfgWith_(cfg, { order: o });
+    }
+
+    function wdSizes_(id) { return id === 'band' ? [] : (id === 'next' ? ['', 'S', 'M'] : ['', 'S', 'M', 'L']); }
+
+    function boardCfgSize(cfg, id, dir) {
+      var list = wdSizes_(id), cur = (cfg.size || {})[id] || '', i = list.indexOf(cur), size = Object.assign({}, cfg.size), next;
+      if (!list.length) return boardCfgWith_(cfg, {});
+      if (!dir) next = list[(i + 1) % list.length];
+      else if (!cur) next = dir > 0 ? list[list.length - 1] : 'S';
+      else next = list[Math.max(1, Math.min(list.length - 1, i + dir))];
+      if (next) size[id] = next; else delete size[id];
+      return boardCfgWith_(cfg, { size: size });
+    }
+
+    function wdSpec(id, cols, size) {
+      var wide = cols === 24 ? { sleepNow: 7, feedLast: 5, next: 6, band: 11, lastNight: 4 } : { sleepNow: 6, feedLast: 5, next: 7, band: 12 };
+      var lim = cols === 24 ? { sleepNow: 4, feedLast: 4, next: 4, band: 8 } : { next: 4, band: 8 };
+      if (cols === 2) {
+        wide = { sleepNow: 2, feedLast: 2, next: 2, band: 2 }; lim = { next: 2, band: 2 };
+      }
+      var base = cols === 2 ? 1 : 3, w = wide[id] || base, min = lim[id] || base;
+      if (!size) return { id: id, w: w, min: min, h: cols === 2 && (id === 'sleepNow' || id === 'feedLast') ? 1 : 2, auto: true, fill: id !== 'band' };
+      if (cols === 2) w = size === 'L' ? 2 : min;
+      else w = size === 'S' ? min : Math.min(cols, size === 'L' ? w * 2 : w);
+      return { id: id, w: w, min: w, h: size === 'S' ? 1 : 2, auto: false, fill: size === 'S' };
+    }
+
+    function boardPack(items, cols) {
+      var rest = items.slice(), out = [], y = 0;
+      function take(test) { for (var i = 0; i < rest.length; i++) if (test(rest[i])) return rest.splice(i, 1)[0]; return null; }
+      while (rest.length) {
+        var row = [], left = cols;
+        while (left > 0 && rest.length) {
+          var it = rest[0].min <= left ? rest.shift() : null;
+          if (!it) {
+            if (row.some(function (c) { return c.top.auto && !c.low; })) break;
+            it = take(function (x) { return x.min <= left; });
+            if (!it) break;
+          }
+          var c = { top: it, low: null, w: Math.min(it.w, left) };
+          if (!it.auto && it.h === 1) {
+            c.low = take(function (x) { return x.fill && x.min <= left && x.min <= it.w + (cols > 2 ? 1 : 0); });
+            if (c.low) c.w = Math.max(c.w, c.low.min);
+          }
+          row.push(c); left -= c.w;
+        }
+        if (left > 0) {
+          var grow = row.filter(function (c) { return c.top.auto && !c.low; }), sum = 0, add = left;
+          if (!grow.length) grow = [row[row.length - 1]];
+          grow.forEach(function (c) { sum += c.w; });
+          grow.forEach(function (c, i) { var d = i === grow.length - 1 ? left : Math.min(left, Math.round(add * c.w / sum)); c.w += d; left -= d; });
+        }
+        var h = row.some(function (c) { return c.low || c.top.h > 1; }) ? 2 : 1, x = 0;
+        for (var k = 0; k < row.length; k++) {
+          out.push({ id: row[k].top.id, x: x, y: y, w: row[k].w, h: row[k].low ? 1 : h });
+          if (row[k].low) out.push({ id: row[k].low.id, x: x, y: y + 1, w: row[k].w, h: 1 });
+          x += row[k].w;
+        }
+        y += h;
+      }
+      return out;
     }
     function loadBoardCfg_() {
       var raw = null;
@@ -5729,9 +6014,36 @@
     }
     function saveBoardCfg_() { try { window.localStorage.setItem(BOARD_STORE_KEY, JSON.stringify(BOARD_CFG)); } catch (e) {   } }
     var DEFAULT_WD_IDS = [];
+    var BOARD_PLACED = [];
+    function boardCols_() {
+      var mq = function (q) { return !!window.matchMedia && window.matchMedia(q).matches; };
+      return mq('(min-width: 1000px)') ? 24 : (mq('(min-width: 721px)') ? 12 : 2);
+    }
     function applyBoardCfg_() {
       var grid = el('wdGrid'); if (!grid || !BOARD_CFG) return;
-      BOARD_CFG.order.forEach(function (id) { var w = el('wd-' + id); if (w) { grid.appendChild(w); w.hidden = BOARD_CFG.hidden.indexOf(id) >= 0; } });
+      var cols = boardCols_(), shown = BOARD_CFG.order.filter(function (id) { return el('wd-' + id) && BOARD_CFG.hidden.indexOf(id) < 0; });
+      grid.style.setProperty('--cols', cols);
+      var put = boardPack(shown.map(function (id) { return wdSpec(id, cols, BOARD_CFG.size[id]); }), cols);
+      BOARD_PLACED = put.map(function (p) { return p.id; });
+      BOARD_CFG.hidden.forEach(function (id) { var w = el('wd-' + id); if (w) w.hidden = true; });
+      put.forEach(function (p, i) {
+        var w = el('wd-' + p.id), at = grid.children[i];
+        w.hidden = false;
+        w.style.setProperty('--gx', p.x + 1); w.style.setProperty('--gy', p.y + 1);
+        w.style.setProperty('--gw', p.w); w.style.setProperty('--gh', p.h);
+        w.classList.toggle('wd-s1', p.h === 1);
+        if (at !== w) grid.insertBefore(w, at || null);
+        var b = w.querySelector('.wd-size'); if (b) wdSizeSync_(b, p.id);
+      });
+    }
+    var WD_SIZE_NAME = { '': '自動', S: '小', M: '中', L: '大' };
+    function wdSizeName_(id) { return WD_SIZE_NAME[(BOARD_CFG && BOARD_CFG.size[id]) || '']; }
+    function wdSizeBtn_(id, name, cls) {
+      return '<button type="button" class="' + cls + '" data-wd-size="' + id + '" aria-label="' + escHtml(name) + ' の大きさ: ' + wdSizeName_(id) + '">' + (cls === 'eye-btn' ? '大きさ ' : '') + wdSizeName_(id) + '</button>';
+    }
+    function wdSizeSync_(b, id) {
+      b.textContent = wdSizeName_(id);
+      b.setAttribute('aria-label', el('wd-' + id).getAttribute('data-name') + ' の大きさ: ' + wdSizeName_(id));
     }
 
     function weIcon_(w) {
@@ -5749,6 +6061,7 @@
           + '<span class="we-name">' + escHtml(name) + '</span>'
           + '<button type="button" class="eye-btn" data-we-move="-1" data-we-id="' + id + '" aria-label="' + escHtml(name) + ' を前へ"' + (i === 0 ? ' aria-disabled="true"' : '') + '>↑</button>'
           + '<button type="button" class="eye-btn" data-we-move="1" data-we-id="' + id + '" aria-label="' + escHtml(name) + ' を後ろへ"' + (i === BOARD_CFG.order.length - 1 ? ' aria-disabled="true"' : '') + '>↓</button>'
+          + (wdSizes_(id).length ? wdSizeBtn_(id, name, 'eye-btn') : '')
           + '<label><input type="checkbox" data-we-show="' + id + '"' + (off ? '' : ' checked') + '>表示</label></li>';
       }).join('');
     }
@@ -5847,7 +6160,7 @@
       });
       wdBody_('r_temp', tempTileBody(TEMP));
 
-      var f = el('bdFoot'), ft = standbyFootText(STANDBY_FRESH, (DIAG || {}).feed);
+      var f = el('bdFoot'), ft = standbyFootText(standbyFull_() ? STANDBY_FRESH : '', (DIAG || {}).feed);
       if (f && f.textContent !== ft) f.textContent = ft;
       try { renderStatus(); } catch (eSt) {   }
       document.documentElement.classList.toggle('sb-night', KEEP.on && !!m.night);
@@ -6029,6 +6342,133 @@
       }
       return h.join('');
     }
+
+    var HOLD_MS = 450, HOLD_EDIT_MS = 180, HOLD_SLOP = 10, PINCH_UP = 1.25, PINCH_DOWN = 0.8;
+    var BD_EDIT = false, BD_G = null;
+    function boardSay_(t) { var n = el('freshLive'); if (n) n.textContent = t; }
+    function boardEdit_(on) {
+      if (BD_EDIT === !!on) return;
+      BD_EDIT = !!on;
+      if (!on) boardGestureEnd_(false);
+      document.documentElement.classList.toggle('bd-editing', BD_EDIT);
+      el('bdDone').hidden = !BD_EDIT;
+      Array.prototype.forEach.call(document.querySelectorAll('#wdGrid > .wd'), function (w) {
+        var id = w.getAttribute('data-wd');
+
+        if (id !== 'clock') {
+          w.setAttribute('role', BD_EDIT ? 'group' : 'button');
+          if (BD_EDIT) { w.removeAttribute('tabindex'); w.removeAttribute('aria-describedby'); w.setAttribute('aria-label', w.getAttribute('data-name')); }
+          else { w.setAttribute('tabindex', '0'); w.setAttribute('aria-describedby', 'wdHint'); w.removeAttribute('aria-label'); }
+        }
+        if (BD_EDIT && !w.querySelector('.wd-size') && wdSizes_(id).length) w.insertAdjacentHTML('beforeend', wdSizeBtn_(id, w.getAttribute('data-name'), 'eye-btn wd-size'));
+      });
+      boardSay_(BD_EDIT ? '並べ替え中です。カードを動かせます' : '並べ替えを終えました');
+    }
+    function boardSizeStep_(id, dir) {
+      var next = boardCfgSize(BOARD_CFG, id, dir);
+      if (JSON.stringify(next.size) === JSON.stringify(BOARD_CFG.size)) return;
+      setBoardCfg_(next);
+      boardSay_(el('wd-' + id).getAttribute('data-name') + ' の大きさ: ' + wdSizeName_(id));
+    }
+
+    function boardGestureEnd_(drop) {
+      var g = BD_G; BD_G = null;
+      if (!g) return;
+      clearTimeout(g.timer);
+      if (g.w) { g.w.classList.remove('wd-drag'); g.w.style.transform = ''; document.documentElement.classList.remove('bd-drag'); }
+      if (g.to) g.to.classList.remove('wd-to');
+      if (!drop || !g.w || !g.to) return;
+      var id = g.w.getAttribute('data-wd'), was = BOARD_PLACED.indexOf(id);
+      setBoardCfg_(boardCfgMoveTo(BOARD_CFG, BOARD_PLACED, id, g.to.getAttribute('data-wd')));
+      var to = BOARD_PLACED.indexOf(id);
+      boardSay_(g.w.getAttribute('data-name') + (to === was ? ' の場所は変わりませんでした' : ' を ' + (to + 1) + ' 番目へ動かしました'));
+    }
+    function boardDragStart_(g, w) {
+      if (!BD_EDIT) boardEdit_(true);
+      g.w = w; g.sy = window.scrollY || 0;
+      var r = w.getBoundingClientRect();
+      g.home = { l: r.left, r: r.right, t: r.top + g.sy, b: r.bottom + g.sy };
+      w.classList.add('wd-drag'); document.documentElement.classList.add('bd-drag'); el('toTop').hidden = true;
+      (function edge() {
+        if (BD_G !== g || !g.w) return;
+        var d = g.y < 90 ? -8 : (g.y > window.innerHeight - 110 ? 8 : 0);
+        if (d && g.moved) { window.scrollBy(0, d); boardDragMove_(g); }
+        window.requestAnimationFrame(edge);
+      })();
+    }
+    function boardDragMove_(g) {
+      g.w.style.transform = 'translate(' + (g.x - g.x0) + 'px,' + (g.y - g.y0 + (window.scrollY || 0) - g.sy) + 'px)';
+      var hit = document.elementFromPoint(g.x, g.y), to = hit && hit.closest ? hit.closest('#wdGrid > .wd') : null;
+      var h = g.home, y = g.y + (window.scrollY || 0);
+      if (g.x >= h.l && g.x <= h.r && y >= h.t && y <= h.b) to = null;
+      else if (to === g.w || (!to && hit && hit.id === 'wdGrid')) to = to ? null : g.to;
+      if (to === g.to) return;
+      if (g.to) g.to.classList.remove('wd-to');
+      g.to = to; if (to) to.classList.add('wd-to');
+    }
+    function setupBoardEdit_() {
+      var grid = el('wdGrid'); if (!grid) return;
+      function dist(g) { var k = Object.keys(g.pts), a = g.pts[k[0]], b = g.pts[k[1]]; return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 1; }
+      grid.addEventListener('pointerdown', function (e) {
+        if (standbyFull_() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        var w = e.target.closest ? e.target.closest('#wdGrid > .wd') : null;
+        if (!w || e.target.closest('.wd-size')) return;
+        if (BD_G && !BD_G.w && BD_EDIT && Object.keys(BD_G.pts).length === 1) {
+          clearTimeout(BD_G.timer);
+          BD_G.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+          BD_G.pinch = dist(BD_G);
+          return;
+        }
+        if (BD_G) { boardGestureEnd_(false); return; }
+        var g = BD_G = { id: e.pointerId, pts: {}, card: w, w: null, to: null, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, pinch: 0 };
+        g.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        g.timer = setTimeout(function () { if (BD_G === g) boardDragStart_(g, w); }, BD_EDIT ? HOLD_EDIT_MS : HOLD_MS);
+      });
+      window.addEventListener('pointermove', function (e) {
+        var g = BD_G; if (!g || !g.pts[e.pointerId]) return;
+        g.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (g.pinch) {
+          var r = dist(g) / g.pinch, dir = r >= PINCH_UP ? 1 : (r <= PINCH_DOWN ? -1 : 0);
+          if (dir) { g.pinch = dist(g); boardSizeStep_(g.card.getAttribute('data-wd'), dir); }
+          return;
+        }
+        g.x = e.clientX; g.y = e.clientY;
+        if (Math.abs(g.x - g.x0) > HOLD_SLOP || Math.abs(g.y - g.y0) > HOLD_SLOP) g.moved = true;
+        if (g.w) boardDragMove_(g);
+        else if (g.moved) boardGestureEnd_(false);
+      });
+      window.addEventListener('pointerup', function (e) { if (BD_G && BD_G.pts[e.pointerId]) boardGestureEnd_(!!BD_G.w); });
+      window.addEventListener('pointercancel', function (e) { if (BD_G && BD_G.pts[e.pointerId]) boardGestureEnd_(false); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) boardGestureEnd_(false); });
+
+      grid.addEventListener('touchmove', function (e) { if (e.cancelable && BD_G && (BD_G.w || BD_G.pinch)) e.preventDefault(); }, { passive: false });
+      grid.addEventListener('contextmenu', function (e) { if (BD_G || BD_EDIT) e.preventDefault(); });
+      grid.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      grid.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.wd-size') : null; if (!b) return;
+        boardSizeStep_(b.getAttribute('data-wd-size'), 0);
+        try { b.focus({ preventScroll: true }); } catch (eF) {   }
+      });
+      function finish() { boardEdit_(false); try { el('wdEdit').focus({ preventScroll: true }); } catch (eF) {   } }
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && BD_EDIT) finish(); });
+      el('bdDone').addEventListener('click', finish);
+
+      ['(min-width: 721px)', '(min-width: 1000px)'].forEach(function (q) {
+        var m = window.matchMedia ? window.matchMedia(q) : null;
+        if (m && m.addEventListener) m.addEventListener('change', function () { boardGestureEnd_(false); if (standbyFull_()) boardEdit_(false); applyBoardCfg_(); });
+      });
+      var top = el('toTop'), hide = 0;
+      window.addEventListener('scroll', function () {
+        clearTimeout(hide);
+        top.hidden = standbyFull_() || !!(BD_G && BD_G.w) || document.documentElement.classList.contains('sb-peek') || (window.scrollY || 0) < window.innerHeight / 2;
+        hide = setTimeout(function () { top.hidden = true; }, 2000);
+      }, { passive: true });
+      top.addEventListener('click', function () {
+        boardEdit_(false);
+        window.scrollTo(0, 0);
+        top.hidden = true;
+      });
+    }
     function openWdDetail(id) {
       var w = el('wd-' + id), dlg = el('wdDetail'); if (!w || !dlg) return;
       if (id === 'baby') {
@@ -6050,6 +6490,7 @@
       DEFAULT_WD_IDS = wdIds_();
       BOARD_CFG = loadBoardCfg_();
       applyBoardCfg_();
+      setupBoardEdit_();
       var grid = el('wdGrid');
       function hit(e) { var w = e.target && e.target.closest ? e.target.closest('.wd[role="button"]') : null; return w ? w.getAttribute('data-wd') : null; }
       if (grid) {
@@ -6078,6 +6519,8 @@
         el('wdEditReset').addEventListener('click', function () { setBoardCfg_(boardCfgNormalize(null, DEFAULT_WD_IDS)); });
         ed.addEventListener('click', function (e) {
           if (e.target === ed) { close(ed); return; }
+          var sz = e.target && e.target.closest ? e.target.closest('[data-wd-size]') : null;
+          if (sz) { boardSizeStep_(sz.getAttribute('data-wd-size'), 0); try { ed.querySelector('[data-wd-size="' + sz.getAttribute('data-wd-size') + '"]').focus(); } catch (eZ) {   } return; }
           var b = e.target && e.target.closest ? e.target.closest('[data-we-move]') : null;
           if (b && b.getAttribute('aria-disabled') !== 'true') {
             var mid = b.getAttribute('data-we-id'), dir = Number(b.getAttribute('data-we-move'));
@@ -6105,6 +6548,7 @@
     }
     function standbyPeek_(on) {
       STANDBY_PEEK_AT = on ? Date.now() : 0;
+      if (!on) boardEdit_(false);
       if (!on && KEEP.on) { try { activateTab(STANDBY_VIEW); } catch (eH) {   } }
       document.documentElement.classList.toggle('sb-peek', !!on);
     }
@@ -6114,18 +6558,32 @@
     }
 
     var STANDBY_SLEEP_AT = 0;
-    var SLEEP_BUSY = false;
-    function loadSleepQuiet_() {
-      if (!(window.google && google.script && google.script.run)) return;
-      if (SLEEP_BUSY) return;
-      SLEEP_BUSY = true;
+    var SL_DIRTY = false;
+    function showSleep_() {
+      SL_DIRTY = el('tab-sleep').hidden;
+      if (SL_DIRTY) return;
+      sleepLoaded = true; el('sleepState').hidden = true; el('sleepBody').hidden = false;
+      renderSleepAll();
+    }
+
+    function sleepReadAt_(p) { return String((p || {}).feedAt || '').slice(0, 16); }
+
+    function loadSleepQuiet_(done) {
+      function end(ok) { if (done) done(ok); }
+      if (!(window.google && google.script && google.script.run)) { end(false); return; }
       STANDBY_SLEEP_AT = Date.now();
+      var at = feedAt_();
       google.script.run
         .withSuccessHandler(function (p) {
-          SLEEP_BUSY = false;
-          if (p && p.ok === true && !p.empty) { SLEEP = p; if (STARTED) { try { renderBoard(); } catch (e) {   } } }
+          if (WIPED) { end(false); return; }
+          var ok = !!(p && p.ok === true);
+          if (ok && !p.empty) {
+            SLEEP = p;
+            if (STARTED) { AS_OF.sleep = sleepReadAt_(p) || at || BOOT_AT; try { renderStamp_(); renderBoard(); showSleep_(); } catch (e) {   } }
+          }
+          end(ok);
         })
-        .withFailureHandler(function () { SLEEP_BUSY = false;   })
+        .withFailureHandler(function () { end(false);   })
         .sleep();
     }
     function setupKeepAwake() {
@@ -6150,7 +6608,7 @@
         if (document.hidden || !KEEP.on) return;
         requestWakeLock_();
         renderStandClock_();
-        if (Date.now() - KEEP.lastFull >= 3600000) reloadDashboard_();
+        if (Date.now() - KEEP.lastFull >= HOUR_MS) loadKind_('dash');
       });
       var saved = null;
       try { saved = window.localStorage.getItem(KEEP_STORE_KEY); } catch (e) { saved = null; }
@@ -6171,6 +6629,8 @@
       TODAY = p.today || { ok: false };
       TODAY_EVAL = p.todayEval || { ok: false, axes: [] };
       TODAY_AT = Date.now();
+      AS_OF.feed = AS_OF.dash = feedAt_();
+      if (!STARTED) { BOOT_AT = AS_OF.feed; if (SLEEP) AS_OF.sleep = sleepReadAt_(SLEEP) || BOOT_AT; }
       DASH_TITLE = '';
       try { applyDashTitle_(); } catch (eT) {   }
     }
@@ -6200,8 +6660,7 @@
       if (!on) { box.textContent = ''; return; }
       if (box.firstChild) return;
       var l = document.createElement('span'); l.className = 'as-long'; l.textContent = 'ログインを更新しています…';
-      var sh = document.createElement('span'); sh.className = 'as-short'; sh.setAttribute('aria-hidden', 'true'); sh.textContent = '更新中…';
-      box.appendChild(l); box.appendChild(sh);
+      box.appendChild(l);
     }
     var GATE_KIND = '';
     function gateShow(kind, extra) {
@@ -6316,7 +6775,7 @@
       gateLoading(GATE_TEXT.loading);
       startGateStand_();
 
-      try { loadSleepQuiet_(); } catch (eSl) {   }
+      try { loadKind_('sleep'); } catch (eSl) {   }
       GinaGate.call('dashboard', []).then(function (p) {
         applyPayload(p);
         el('app').hidden = false;

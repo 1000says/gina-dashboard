@@ -14,6 +14,7 @@
   var PROMPT_KEY = 'gina.promptAt';
 
   var READ_ACTIONS = ['dashboard', 'sleep', 'feedGrowth', 'listCareBoard', 'weaning', 'calendarMonth', 'docs', 'getSettingsStatus', 'accessLog', 'refreshFeedNow', 'whoami'];
+  var CALL_TIMEOUT_MS = 90000;
   var SILENT_WAIT_MS = 3000;
   var ASK_WAIT_MS = 300;
 
@@ -437,14 +438,20 @@
     var cfg = root.GINA_CONFIG || {};
 
     return needToken(retried ? 'expired' : 'start', !!retried).then(function (token) {
-      return fetch(cfg.apiUrl, {
+      var ctl = READ_ACTIONS.indexOf(action) >= 0 && typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, CALL_TIMEOUT_MS) : null;
+      var stop = function () { clearTimeout(timer); };
+      var req = fetch(cfg.apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: buildRequest(token, action, args),
         redirect: 'follow',
         credentials: 'omit',
-        cache: 'no-store'
-      }).then(function (r) { return r.json(); }).then(function (res) { return { res: res, token: token }; });
+        cache: 'no-store',
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) { return r.json(); });
+      req.then(stop, stop);
+      return req.then(function (res) { return { res: res, token: token }; });
     }).then(function (o) {
       var res = o.res;
       var kind = classifyResponse(res);
