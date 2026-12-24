@@ -54,6 +54,7 @@
     if (res.reason === 'not_allowed') return 'denied';
 
     if (res.reason === 'read_only') return 'readonly';
+    if (res.reason === 'rate_limited') return 'limited';
     return 'error';
   }
 

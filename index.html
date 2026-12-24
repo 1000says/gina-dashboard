@@ -7,8 +7,9 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
+  <meta name="gina-version" content="54907bdd1c80">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
   <script>
     (function () {
@@ -278,7 +279,7 @@
     .trend-card.is-total { border-left: 4px solid var(--accent); }
     .trend-box { position: relative; height: 132px; }
 
-    h2.sec { font-size: 15px; font-weight: 700; margin: 22px 2px 10px; }
+    h2.sec, h3.sec { font-size: 15px; font-weight: 700; margin: 22px 2px 10px; }
     .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
 
     .chart-group {
@@ -290,7 +291,7 @@
       background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
       box-shadow: var(--sh-sm); padding: 14px 14px 10px;
     }
-    .chart-card h3 { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
+    .chart-card :is(h3, h4, h5) { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
     .chart-card .hint { font-size: 12px; color: var(--sub); margin: 0 0 8px; }
     .chart-box { position: relative; height: 188px; }
     .empty { color: var(--sub); font-size: 13px; padding: 24px 8px; text-align: center; }
@@ -324,20 +325,75 @@
     }
     .settings-note { font-size: 12px; color: var(--sub); margin: 0 0 10px; }
 
-    .care-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .care-head .sec { margin-bottom: 0; }
+    .tab-pane:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tab-pane > .tab-panel:not([hidden]) ~ .tab-panel { margin-top: 36px; border-top: 1px solid var(--band-edge); padding-top: 14px; }
+    .tab-panel.is-wait { min-height: 60vh; }
+    .sec-head { display: flex; align-items: center; gap: 4px; min-height: 48px; }
+    .sec-head[hidden] { display: none; }
+    .sec-head h2 { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; margin: 0; font-size: 21px; font-weight: 900; }
+    .sec-head h2.sec { font-size: 18px; font-weight: 700; }
+    .tab-panel, .sec-head h2, .set-sec { scroll-margin-top: 84px; }
+    @media (max-width: 720px) { .tab-panel, .sec-head h2, .set-sec { scroll-margin-top: 16px; } }
+    html { scroll-padding-bottom: calc(var(--tabbar-h) + 72px + env(safe-area-inset-bottom)); }
+    .sec-head h2:focus { outline: none; }
+    .sec-head h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .sec-head svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sec-head h2 svg { width: 24px; height: 24px; stroke: var(--accent); }
+    .sec-grip, .sec-up { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--sub); cursor: pointer; }
+    .sec-up { display: none; }
+    .sec-grip:focus-visible, .sec-up:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .sec-head h2.sec { margin: 0; }
+    .set-sec > .sec-head { margin: 20px 0 8px; }
+    #setAccount h2.sec { font-size: 18px; margin: 20px 0 8px; }
+    .sec-editing .set-sec > .sec-head { margin: 0; }
+    @media (max-width: 400px) { .sec-editing .sec-head h2, .sec-editing .sec-head h2.sec { font-size: 17px; } }
+    .sec-editing .sec-up { display: inline-flex; border-color: var(--band-edge); background: var(--card); color: var(--ink); }
+    .sec-editing .sec-up[aria-disabled="true"] { color: var(--sub); border-style: dashed; cursor: default; }
+    .sec-editing .sec-grip { cursor: grab; touch-action: none; color: var(--ink); }
 
-    .subtabs { display: flex; gap: 4px; margin: -6px 0 14px; border-bottom: 1px solid var(--band-edge); overflow-x: auto; }
-    .subtabs[hidden] { display: none; }
-    .sub-btn { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px;
-      font: inherit; font-size: 13px; font-weight: 700; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--ink); cursor: pointer; }
-    .sub-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .sub-btn[aria-selected="true"] { border-bottom-color: var(--accent); }
-    .sub-btn .tab-lbl { word-break: keep-all; }
-    @media (max-width: 720px) {
-      .subtabs { position: sticky; top: env(safe-area-inset-top); z-index: 20; background: var(--bg); margin: 0 0 10px; flex-wrap: wrap; overflow: visible; }
-      .sub-btn { flex: 1 0 30%; padding: 0 6px; }
-    }
+    .sec-editing .tab-panel > :not(.sec-head):not(.set-sec), .sec-editing .set-sec > :not(.sec-head), .sec-editing #setAccount, .sec-editing .pane-link { display: none; }
+    .sec-editing .tab-pane > .tab-panel.tab-panel { min-height: 0; margin: 0 0 8px; padding: 0; border: 0; }
+    .sec-editing .sec-head { padding: 4px 6px 4px 14px; background: var(--card); border: 2px dashed var(--band-edge); border-radius: var(--r-md); }
+    .sec-editing .set-sec { margin: 0 0 8px; }
+    .sec-editing .sec-drag > .sec-head { border: 2px solid var(--accent); box-shadow: var(--sh-md); }
+    .fold { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .fold > summary { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px; cursor: pointer; list-style: none; }
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold > summary h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .fold > summary::after { content: ''; flex: none; margin-left: auto; width: 9px; height: 9px; border: solid var(--sub); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+    .fold[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+    .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
+    .fold[open] { background: transparent; }
+    .fold[open] > :not(summary) { margin-left: 12px; margin-right: 12px; }
+    .fold[open] > :last-child { margin-bottom: 14px; }
+    .pane-link { margin: 0 0 6px; }
+    .pane-link .eye-btn, .st-back .eye-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: inherit; font-size: 14px; font-weight: 700; }
+    .pane-link svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .st-back { margin: 0 0 8px; }
+    .home-plan { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin: 12px 0 0; padding: 8px 14px; text-align: left; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+    .home-plan[hidden] { display: none; }
+    .home-plan svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .home-plan .hp-t { flex: 1 1 auto; min-width: 0; }
+    .home-plan:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .set-account { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .set-account .whoami { flex: 1 1 auto; font-size: 14px; }
+    .set-account .eye-btn { min-height: 44px; font: inherit; font-size: 14px; font-weight: 700; }
+    .jump { position: fixed; z-index: 45; right: calc(12px + env(safe-area-inset-right)); bottom: calc(var(--fl-b, 16px) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .jump[hidden], .jump-menu[hidden] { display: none; }
+    .eye-btn.jump-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 16px; background: var(--card); font: inherit; font-size: 14px; font-weight: 700; box-shadow: var(--sh-md); border-radius: 24px; }
+    .jump svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .jump.is-small .jump-btn { justify-content: center; padding: 0; }
+
+    .jump.is-shrunk .jump-btn::before { content: ""; position: absolute; inset: 0 0 0 -112px; animation: jump-hit .4s step-end forwards !important; }
+    @keyframes jump-hit { to { visibility: hidden; } }
+    .jump-btn #jumpMore svg { width: 16px; height: 16px; }
+    .jump.is-small #jumpMore { display: none; }
+    @media print { .jump { display: none; } }
+    .jump.is-small #jumpName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .jump-menu { position: relative; min-width: 200px; max-height: calc(100dvh - 170px); overflow: auto; padding: 6px; background: var(--card); border: 1px solid var(--band-edge); border-radius: 16px; box-shadow: var(--sh-md); }
+    .jump-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
+    .jump-menu button[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .jump-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
     .fd-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--sh-sm); padding: 14px; margin-bottom: 14px; }
     .fd-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -379,7 +435,7 @@
     .fd-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .fd-acts .eye-btn { min-height: 44px; }
     .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .cal-head h2 { margin: 0; font-size: 16px; }
+    .cal-head h3 { margin: 0; font-size: 16px; }
     .cal-head .eye-btn { min-width: 44px; min-height: 44px; font-size: 20px; line-height: 1; }
     .cal-head .eye-btn[aria-disabled="true"] { opacity: .45; border-color: var(--line); cursor: default; }
     .cal-kinds { margin-bottom: 10px; }
@@ -403,7 +459,7 @@
     .cal-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 12px; color: var(--ink); }
     .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .cal-lanes { margin: 10px 0; }
-    #calDay h3, #foodReadMsg { scroll-margin: 80px 0 calc(var(--tabbar-h) + 24px); }
+    #calDay h3, #foodReadMsg { scroll-margin: 80px 0 0; }
     .cal-lane { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: center; gap: 8px; min-height: 26px; font-size: 12px; }
     .cal-tr { position: relative; height: 16px; border-bottom: 1px solid var(--band-edge); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 25% 100%; }
     .cal-tr i { position: absolute; bottom: 0; background: var(--kc); }
@@ -421,9 +477,9 @@
     }
     @media (max-width: 720px) {
       #foodMsg:not(:empty), #planMsg:not(:empty) { bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom)); }
-      #calDay h3 { scroll-margin-bottom: calc(var(--tabbar-h) + 240px); }
+      #calDay h3 { scroll-margin-bottom: 168px; }
     }
-    @media (max-width: 720px) and (max-height: 820px) { #calDay h3 { scroll-margin-bottom: calc(var(--tabbar-h) + 110px); } }
+    @media (max-width: 720px) and (max-height: 820px) { #calDay h3 { scroll-margin-bottom: 38px; } }
     @media (max-width: 480px) { #calBody > .fd-card:first-child { padding: 14px 8px; } .cal-grid { gap: 2px; } }
     @media (prefers-reduced-motion: reduce) { .fd-bar i { transition: none; } }
 
@@ -593,7 +649,7 @@
     #wd-r_weight .bd-cmp, #wd-r_temp .bd-cmp { white-space: normal; }
     .bd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; flex-wrap: wrap; }
     .board .bd-foot { color: var(--sub); }
-    .wd-edit-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; }
+    .eye-btn.wd-edit-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; }
     .wd-edit-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
     .bd-exit { display: none; }
     .sb-switch { gap: 8px; margin: 0; }
@@ -654,22 +710,20 @@
     .eye-btn.fl-btn[hidden] { display: none; }
     .bd-drag .fl-btn { pointer-events: none; }
     .fl-btn svg { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-    #toTop { right: calc(12px + env(safe-area-inset-right)); }
     .bd-hint { display: none; position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: calc(var(--fl-b, 16px) + 56px + env(safe-area-inset-bottom)); margin: 0; padding: 6px 14px; pointer-events: none; white-space: nowrap;
       background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--sh-sm); font-size: 13px; font-weight: 700; color: var(--ink); }
-    .bd-editing:not(.bd-drag) .bd-hint { display: block; }
+    .bd-editing:not(.bd-drag) .bd-hint, .sec-editing .bd-hint { display: block; }
     #bdDone { left: 50%; transform: translateX(-50%); }
-    .bd-editing #toTop { margin-bottom: 100px; }
-    @media (max-width: 720px) { .fl-btn, .bd-hint { --fl-b: calc(var(--tabbar-h) + 12px); } }
-    #app:has(#tab-food:not([hidden]) #foodMsg:not(:empty), #tab-care:not([hidden]) #planMsg:not(:empty)) #toTop { display: none; }
+    @media (max-width: 720px) { .fl-btn, .bd-hint, .jump { --fl-b: calc(var(--tabbar-h) + 12px); } }
 
     .sb-back { display: none; }
     @media (min-width: 721px) {
       html.standby:not(.sb-peek) #app > header.page, html.standby:not(.sb-peek) #app > nav.tabbar,
-      html.standby:not(.sb-peek) #app > .subtabs, html.standby:not(.sb-peek) #app > footer.page,
-      html.standby:not(.sb-peek) #app > .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
+      html.standby:not(.sb-peek) #app > .jump, html.standby:not(.sb-peek) #app > footer.page, html.standby:not(.sb-peek) .st-back,
+      html.standby:not(.sb-peek) .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
       html.standby:not(.sb-peek) #app:has(#tab-home:not([hidden])) .feed-notice { display: none; }
       html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
+      html.standby:not(.sb-peek) #tab-home.tab-panel { margin-top: 0; padding-top: 0; border-top: 0; }
       html.standby:not(.sb-peek) .board { min-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
       html.standby:not(.sb-peek) .wd-grid { gap: 8px; }
       html.standby:not(.sb-peek) .bd-exit { display: inline-flex; }
@@ -741,11 +795,14 @@
     html.sb-night .wd-ic-img { background: color-mix(in srgb, var(--wc) 42%, transparent); }
     .sb-back { align-items: center; gap: 14px; position: sticky; top: env(safe-area-inset-top); z-index: 31; height: var(--sb-back-h, 60px); box-sizing: border-box; padding: 8px 4px; background: var(--bg); }
 
-    @media (min-width: 721px) { html.standby.sb-peek .tabbar { top: var(--sb-back-h, 60px); } }
+    @media (min-width: 721px) {
+      html.standby.sb-peek .tabbar { top: var(--sb-back-h, 60px); }
+      html.standby.sb-peek .tab-panel, html.standby.sb-peek .sec-head h2, html.standby.sb-peek .set-sec { scroll-margin-top: calc(var(--sb-back-h, 60px) + 72px); }
+    }
     .sb-back .sb-back-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
     .sb-back-note { font-size: 14px; }
 
-    .keep-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 700; }
+    .eye-btn.keep-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 700; }
     .keep-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .keep-btn .kb-ray { display: none; }
 
@@ -908,7 +965,7 @@
       box-shadow: inset 0 -3px 0 rgba(0,0,0,.45); }
     :where(html[data-theme="dark"]) .tab-btn[aria-selected="true"] svg { stroke: var(--bg); }
     .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .tab-panel { animation: tabfade .25s ease; }
+    html:not(.sec-editing) .tab-panel { animation: tabfade .25s ease; }
     .tab-panel[hidden] { display: none; }
     @keyframes tabfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -941,8 +998,8 @@
 
     :root { --r-xl: 22px; --font-head: "Zen Kaku Gothic New", "BIZ UDPGothic", "Hiragino Sans", sans-serif; --tabbar-h: 0px; }
     body { font-size: 15px; }
-    .wrap { max-width: 880px; padding: 18px 16px 48px; }
-    h1, h2.sec, .chart-group, .summary .score, .kpi-card .k-value, .gate h1 { font-family: var(--font-head); }
+    .wrap { max-width: 880px; padding: 18px 16px 72px; }
+    h1, h2.sec, h3.sec, .sec-head h2, .fold h3, .chart-group, .summary .score, .kpi-card .k-value, .gate h1 { font-family: var(--font-head); }
 
     header.page { background: transparent; border: 0; box-shadow: none; padding: 6px 2px 10px;
       display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -954,11 +1011,11 @@
     .auth-status:empty { display: none; }
     .auth-status:not(:empty)::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--band-edge);
       border-top-color: var(--accent); animation: gate-spin .9s linear infinite; }
-    .whoami { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+    .whoami { min-width: 0; overflow-wrap: anywhere; }
     .link-btn { background: none; border: 0; padding: 8px 4px; font: inherit; font-size: 12px; font-weight: 700;
       color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
     .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-    h2.sec { font-size: 18px; font-weight: 700; margin: 30px 2px 12px; letter-spacing: .01em; }
+    h2.sec, h3.sec { font-size: 17px; font-weight: 700; margin: 24px 2px 10px; letter-spacing: .01em; }
 
     .summary, .band-card { border-top: 0; border-right: 0; border-bottom: 0; border-radius: var(--r-xl); box-shadow: var(--sh-md); }
     .band-card { border-left: 0; }
@@ -980,7 +1037,7 @@
 
     @media (max-width: 720px) {
       :root { --tabbar-h: 76px; }
-      .wrap { padding-bottom: calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom)); }
+      .wrap { padding-bottom: calc(var(--tabbar-h) + 72px + env(safe-area-inset-bottom)); }
       .tabbar { position: fixed; top: auto; left: 0; right: 0; bottom: 0; margin: 0; border-radius: 0;
         border-width: 1px 0 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 2px;
         box-shadow: 0 -2px 10px rgba(27,30,37,.08); overflow-x: visible; }
@@ -990,7 +1047,7 @@
       header.page { flex-wrap: nowrap; align-items: center; gap: 8px; padding-bottom: 4px; }
       header.page h1, .link-btn { white-space: nowrap; }
       .fresh-btn { padding: 0 10px; }
-      header.page p, .whoami { display: none; }
+      header.page p { display: none; }
 
       .auth-status { white-space: nowrap; }
       .auth-status .as-long { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -1145,7 +1202,10 @@
       <span class="sb-back-note">1 分さわらないと戻ります</span>
     </div>
 
-    <button type="button" id="toTop" class="eye-btn fl-btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>通常の画面に戻す</button>
+    <div id="jump" class="jump" hidden>
+      <div id="jumpMenu" class="jump-menu" role="group" aria-label="見出しへ移る" hidden></div>
+      <button type="button" id="jumpBtn" class="eye-btn jump-btn" aria-expanded="false" aria-controls="jumpMenu"><span id="jumpIcon" aria-hidden="true"></span><span id="jumpName"></span><span id="jumpMore" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span></button>
+    </div>
     <p id="bdHint" class="bd-hint" aria-hidden="true">長押しで移動・角のボタンで大きさ</p>
     <button type="button" id="bdDone" class="eye-btn fl-btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>完了</button>
     <header class="page">
@@ -1156,7 +1216,7 @@
 
       <p id="standClock" class="stand-clock u-tnum" aria-hidden="true" hidden></p>
 
-      <button type="button" id="refreshBtn" class="fresh-btn" aria-label="最新に更新"><span id="freshAt" class="u-tnum">最新に更新</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2"/><path d="M20 5v6h-6"/></svg></button>
+      <button type="button" id="refreshBtn" class="fresh-btn" aria-label="最新に更新"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2"/><path d="M20 5v6h-6"/></svg><b>更新</b><span id="freshAt" class="u-tnum"></span></button>
       <span id="freshLive" class="u-sr" role="status"></span>
       <div class="page-account">
 
@@ -1165,50 +1225,26 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/><path class="kb-ray" d="M3 8v8M21 8v8"/></svg><span>画面をつけたまま</span>
         </button>
         <span id="authStatus" class="auth-status" role="status"></span>
-        <span id="whoami" class="whoami"></span>
-        <button type="button" id="signOut" class="link-btn">ログアウト</button>
       </div>
     </header>
 
-    <nav class="tabbar" role="tablist" aria-label="ダッシュボードのビュー切替">
-      <button class="tab-btn" type="button" role="tab" id="tab-data-tab" data-group="data" aria-controls="tab-home" aria-selected="true" aria-label="データ（まとめ・ミルク・おむつ・睡眠・カレンダー・評価・予定・メモ）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="tab-lbl">データ</span>
-      </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-status-tab" data-tab="tab-status" aria-controls="tab-status" aria-selected="false" aria-label="ようす（赤ちゃんの今のようす）">
+    <nav class="tabbar" role="tablist" aria-label="画面の切り替え">
+      <button class="tab-btn" type="button" role="tab" id="pane-look-tab" data-tab="look" aria-controls="pane-look" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M9.5 14.5c1.4 1.2 3.6 1.2 5 0"/><path d="M12 3.5c-1 1-1 2.5 0 3"/></svg><span class="tab-lbl">ようす</span>
       </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-food-tab" data-tab="tab-food" aria-controls="tab-food" aria-selected="false" aria-label="離乳食（食べたもの・これからの計画）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-5.5 8.3V21h-7v-1.7A9 9 0 0 1 3 11z"/><path d="M13 11l6-8"/></svg><span class="tab-lbl">離乳食</span>
+      <button class="tab-btn" type="button" role="tab" id="pane-meal-tab" data-tab="meal" aria-controls="pane-meal" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/></svg><span class="tab-lbl">食事と<wbr>おむつ</span>
       </button>
-      <button class="tab-btn" type="button" role="tab" id="tab-settings-tab" data-tab="tab-settings" aria-controls="tab-settings" aria-selected="false" aria-label="設定（かんたん設定・赤ちゃんの見た目・アプリとして使う）">
+      <button class="tab-btn" type="button" role="tab" id="pane-set-tab" data-tab="set" aria-controls="pane-set" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.9-1.5-1.9-3.3-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 1.5h-4l-.5 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-1.9 3.3 1.9 1.5a7.6 7.6 0 0 0 0 3l-1.9 1.5 1.9 3.3 2.3-.9a7.6 7.6 0 0 0 2.6 1.5L10 22.5h4l.5-2.6a7.6 7.6 0 0 0 2.6-1.5l2.3.9 1.9-3.3z"/></svg><span class="tab-lbl">設定</span>
       </button>
     </nav>
 
-    <div class="subtabs" role="tablist" aria-label="データ">
-      <button class="sub-btn" type="button" role="tab" id="tab-home-tab" data-tab="tab-home" aria-controls="tab-home" aria-selected="true" aria-label="まとめ（いま・今日・最近 7 日）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg><span class="tab-lbl">まとめ</span>
-      </button>
-      <button class="sub-btn" type="button" role="tab" id="tab-milk-tab" data-tab="tab-milk" aria-controls="tab-milk" aria-selected="false" aria-label="ミルク・おむつ">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/></svg><span class="tab-lbl">ミルク・<wbr>おむつ</span>
-      </button>
-      <button class="sub-btn" type="button" role="tab" id="tab-sleep-tab" data-tab="tab-sleep" aria-controls="tab-sleep" aria-selected="false" aria-label="睡眠（今日の見通し・推移・同じ月齢の目安）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="tab-lbl">睡眠</span>
-      </button>
-      <button class="sub-btn" type="button" role="tab" id="tab-cal-tab" data-tab="tab-cal" aria-controls="tab-cal" aria-selected="false" aria-label="カレンダー（日ごとの記録）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span class="tab-lbl">カレンダー</span>
-      </button>
-      <button class="sub-btn" type="button" role="tab" id="tab-gina-tab" data-tab="tab-gina" aria-controls="tab-gina" aria-selected="false" aria-label="評価（評価した日の帯・グラフ）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span class="tab-lbl">評価</span>
-      </button>
-      <button class="sub-btn" type="button" role="tab" id="tab-care-tab" data-tab="tab-care" aria-controls="tab-care" aria-selected="false" aria-label="予定・メモ（ケアの目安・わが家の予定・メモ）">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="tab-lbl">予定・<wbr>メモ</span>
-      </button>
-    </div>
-
     <p id="feedNotice" class="intake-state feed-notice" role="status" hidden></p>
 
-    <section id="tab-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-home-tab" tabindex="0">
+    <div id="pane-look" class="tab-pane" role="tabpanel" aria-labelledby="pane-look-tab" tabindex="0">
+    <section id="tab-home" class="tab-panel" data-name="まとめ" aria-labelledby="tab-home-h">
+      <div class="sec-head"><h2 id="tab-home-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg><span>まとめ</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="まとめ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="まとめ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="まとめ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
 
       <section id="board" class="board" aria-label="ひと目ボード">
 
@@ -1244,62 +1280,220 @@
           </span>
         </div>
       </section>
-      <div class="home-cols">
-      <div class="home-col">
-      <h2 class="sec" id="latestHead">最新の評価（1日ごと・確定）</h2>
-      <p id="evalAsOf" class="asof-note"></p>
-      <section id="summary" class="summary" aria-live="polite"></section>
-      <p class="home-go"><button type="button" class="eye-btn" data-trend-open>点数の推移を見る（日・週・月）</button></p>
-      </div>
-      <div class="home-col">
 
-      <h2 class="sec" id="todayEvalHead">今日のとちゅう（決まった項目だけ）</h2>
-      <section id="todayEval" class="summary today-eval" aria-live="polite"></section>
+      <button type="button" id="homePlan" class="home-plan" data-goto="tab-care" hidden></button>
+    </section>
 
-      <h2 class="sec">近い予定とメモ</h2>
-      <div id="homePlan" class="plan-card"></div>
-      </div>
+    <section id="tab-sleep" class="tab-panel is-wait" data-name="睡眠" aria-labelledby="tab-sleep-h">
+      <div class="sec-head"><h2 id="tab-sleep-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>睡眠</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="睡眠 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="睡眠 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="睡眠 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div id="sleepState" class="empty" role="status" aria-live="polite">読み込んでいます</div>
+      <div id="sleepBody" hidden>
+        <p id="sleepAsOf" class="asof-note"></p>
+        <h3 class="sec">今日の見通し</h3>
+        <div id="sleepToday" class="plan-card"></div>
+        <h3 class="sec" id="sleepKpiHead">直近7日の平均</h3>
+        <p id="sleepKpiNote" class="asof-note"></p>
+        <div id="sleepKpi" class="week-kpi"></div>
+      <details class="fold" id="foldSleepRef">
+        <summary><h3>同じ月齢の目安とくらべる</h3></summary>
+        <div id="sleepRef" class="plan-card"></div>
+      </details>
+      <details class="fold" id="foldSleepIns">
+        <summary><h3>考察</h3></summary>
+        <div id="sleepInsights" class="plan-card"></div>
+      </details>
+      <details class="fold" id="foldSleepCharts">
+        <summary><h3>推移グラフ</h3></summary>
+        <div class="sl-ctl">
+          <div class="sl-ctl-row"><span class="asof-note">期間</span>
+            <div class="seg" role="group" aria-label="表示する期間" id="sleepRangeSeg">
+              <button type="button" data-range="2w" aria-pressed="false">2週</button>
+              <button type="button" data-range="4w" aria-pressed="true">4週</button>
+              <button type="button" data-range="8w" aria-pressed="false">8週</button>
+              <button type="button" data-range="all" aria-pressed="false">全部</button>
+            </div></div>
+          <div class="sl-ctl-row"><span class="asof-note">単位</span>
+            <div class="seg" role="group" aria-label="集計の単位" id="sleepUnitSeg">
+              <button type="button" data-unit="day" aria-pressed="true">日</button>
+              <button type="button" data-unit="week" aria-pressed="false">週</button>
+              <button type="button" data-unit="month" aria-pressed="false">月</button>
+            </div></div>
+        </div>
+        <div id="sleepChartsMsg" class="empty" hidden></div>
+        <div id="sleepCharts" class="charts">
+          <div class="chart-card">
+            <h4>1日の総睡眠</h4>
+            <p class="hint">夜の睡眠と昼寝の積み上げ（時間）。測れない日は棒を出しません</p>
+            <div class="chart-box"><canvas id="cSlTotal" role="img" aria-label="1日の総睡眠の推移"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>夜の睡眠といちばん長い連続</h4>
+            <p class="hint">夜の睡眠の合計と、いちばん長く続けて眠った時間（どちらも時間）</p>
+            <div class="chart-box"><canvas id="cSlNight" role="img" aria-label="夜の睡眠といちばん長く続けて眠った時間の推移"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>昼寝の合計</h4>
+            <p class="hint" id="sleepNapHint">棒＝昼寝の合計</p>
+            <div class="chart-box"><canvas id="cSlNap" role="img" aria-label="昼寝の合計時間の推移"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>就寝時刻</h4>
+            <p class="hint">上ほど早い。夜の睡眠が始まった時刻です</p>
+            <div class="chart-box"><canvas id="cSlBed" role="img" aria-label="就寝時刻の推移"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>起床時刻</h4>
+            <p class="hint">上ほど早い。夜の睡眠が終わった時刻です</p>
+            <div class="chart-box"><canvas id="cSlWake" role="img" aria-label="起床時刻の推移"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>夜中に起きた回数</h4>
+            <p class="hint">夜の睡眠のあいだに起きた回数</p>
+            <div class="chart-box"><canvas id="cSlWakings" role="img" aria-label="夜中に起きた回数の推移"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>起きていた時間の平均</h4>
+            <p class="hint" id="sleepWinHint">睡眠と睡眠のあいだの長さの平均</p>
+            <div class="chart-box"><canvas id="cSlWakeWin" role="img" aria-label="起きていた時間の平均の推移"></canvas></div>
+          </div>
+        </div>
+      </details>
+      <details class="fold" id="foldSleepFc">
+        <summary><h3>これから4週の見通し</h3></summary>
+        <p class="asof-note">実線＝週平均／破線＝見通し／薄い帯＝だいたいの幅（推定です）</p>
+        <div id="sleepForecast" class="sl-fc"></div>
+      </details>
+      <details class="fold" id="foldSleepRhythm">
+        <summary><h3>睡眠リズム</h3></summary>
+        <div id="sleepRhythm" class="chart-card"></div>
+      </details>
+        <p class="asof-note">昼寝＝6:00〜18:30 に始まった睡眠／夜＝それ以外（朝の寝直しを含む）。1日＝その日の昼寝＋その夜の睡眠。評価の点数には使っていません</p>
       </div>
     </section>
 
-    <p class="u-sr" id="wdHint">くわしい画面を開く</p>
-    <dialog id="wdDetail" class="drawer" aria-labelledby="wdDetailTitle">
-      <div class="drawer-head">
-        <h2 id="wdDetailTitle">くわしく</h2>
-        <button type="button" class="eye-btn" id="wdDetailClose">閉じる</button>
+    <section id="tab-gina" class="tab-panel" data-name="評価" aria-labelledby="tab-gina-h">
+      <div class="sec-head"><h2 id="tab-gina-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span>評価</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="評価 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="評価 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="評価 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="home-cols">
+      <div class="home-col">
+      <h3 class="sec" id="latestHead">最新の評価（1日ごと・確定）</h3>
+      <p id="evalAsOf" class="asof-note"></p>
+      <section id="summary" class="summary"></section>
       </div>
-      <div class="drawer-body" id="wdDetailBody"></div>
-    </dialog>
+      <div class="home-col">
 
-    <dialog id="wdEditDlg" class="drawer" aria-labelledby="wdEditTitle">
-      <div class="drawer-head">
-        <h2 id="wdEditTitle">並べ替え・表示</h2>
-        <button type="button" class="eye-btn" id="wdEditClose">閉じる</button>
+      <h3 class="sec" id="todayEvalHead">今日のとちゅう（決まった項目だけ）</h3>
+      <section id="todayEval" class="summary today-eval"></section>
       </div>
-      <div class="drawer-body">
-        <p class="trend-note">カードの長押しでも並べ替えられます。設定はこの端末に覚えます。</p>
-        <p class="u-sr" id="wdEditLive" role="status"></p>
-        <ul class="we-list" id="wdEditList"></ul>
-        <p><button type="button" class="eye-btn" id="wdEditReset">はじめの並びに戻す</button></p>
       </div>
-    </dialog>
-    <dialog id="trendDrawer" class="drawer" aria-labelledby="trendTitle">
-      <div class="drawer-head">
-        <h2 id="trendTitle">点数の推移</h2>
-        <button type="button" class="eye-btn" id="trendClose">閉じる</button>
-      </div>
-      <div class="drawer-body">
-        <div class="seg" role="group" aria-label="集計の単位">
-          <button type="button" data-unit="day" aria-pressed="true">日ごと</button>
-          <button type="button" data-unit="week" aria-pressed="false">週ごと</button>
-          <button type="button" data-unit="month" aria-pressed="false">月ごと</button>
+
+      <section id="dayBand" class="band-card" aria-label="一日の帯"></section>
+      <h3 class="sec">直近の評価7日分の平均</h3>
+      <div id="weekKpi" class="week-kpi"></div>
+
+      <p class="home-go"><button type="button" class="eye-btn" data-trend-open>点数の推移を見る（日・週・月）</button></p>
+      <details class="fold" id="foldGina">
+        <summary><h3>推移グラフ</h3></summary>
+      <div id="chartsEmpty" class="empty" hidden>グラフを表示できる記録がまだありません。ぴよログの記録が蓄積されると表示されます。</div>
+
+      <div id="charts">
+
+      <h4 class="chart-group">全体</h4>
+      <div class="charts">
+        <div class="chart-card">
+          <h5>総合スコア</h5>
+          <p class="hint">0〜100点（高いほどスケジュール一致）。記録が少ない日は点を付けず、前後を破線でつないでいます</p>
+          <div class="chart-box"><canvas id="cScore" role="img" aria-label="総合スコアの推移。実線が現在の基準（6軸）。記録がそろっている日だけを点で示し、そうでない日は破線でつなぐ"></canvas></div>
         </div>
-        <p id="trendNote" class="trend-note"></p>
-        <div id="trendGrid" class="trend-grid"></div>
       </div>
-    </dialog>
+      <h4 class="chart-group">1日のリズム</h4>
+      <div class="charts">
+        <div class="chart-card">
+          <h5>起床時刻</h5>
+          <p class="hint">上ほど早起き</p>
+          <div class="chart-box"><canvas id="cWake" role="img" aria-label="毎日の起床時刻の推移"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h5>就寝時刻</h5>
+          <p class="hint">18:30 以降の最初のまとまった睡眠を就寝としています</p>
+          <div class="chart-box"><canvas id="cBed" role="img" aria-label="毎日の就寝時刻の推移"></canvas></div>
+        </div>
+      </div>
+      <h4 class="chart-group">夜の授乳</h4>
+      <div class="charts">
+        <div class="chart-card">
+          <h5>ラストミルク</h5>
+          <p class="hint">上ほど早い</p>
+          <div class="chart-box"><canvas id="cLastFeed" role="img" aria-label="毎日のラストミルクの時刻"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h5>夜間授乳回数</h5>
 
-    <section id="tab-status" class="tab-panel" role="tabpanel" aria-labelledby="tab-status-tab" tabindex="0" hidden>
+          <p class="hint">点線＝この月齢でガイドが想定している回数。想定を超えた分だけがスコアに影響します</p>
+          <div class="chart-box"><canvas id="cNight" role="img" aria-label="毎日の夜間授乳の回数。点線は月齢ごとにガイドが想定する回数"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h5>夜間授乳の内訳</h5>
+          <p class="hint">下から <strong>深夜（0〜4時）→ 早朝（4〜6時）→ ラストミルク後の夜</strong> の順に積んでいます。<strong>合計が同じでも中身は動きます</strong>（早朝が減って深夜へ寄る等）。時間帯の別は<strong>スコアには影響しません</strong>（点数に入るのは上のグラフの回数だけです）。記録が無い日は空欄です</p>
+          <div class="chart-box"><canvas id="cNightSplit" role="img" aria-label="夜間授乳の内訳の推移。深夜0時から4時と、早朝4時から6時の回数を積み上げた棒グラフ"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h5>朝いちばんの授乳</h5>
+          <p class="hint">4時以降で最初の授乳の時刻（下ほど遅い）。点線＝6:00 で、<strong>点が点線より下にある日は早朝（4〜6時）の授乳が無かった日</strong>です。<strong>早朝の授乳を減らす取り組みは、回数ではなくこの時刻に現れます</strong>（回数は深夜が増えて相殺するため動きません）</p>
+          <div class="chart-box"><canvas id="cFirstFeed" role="img" aria-label="朝いちばんの授乳時刻の推移。午前4時以降で最初の授乳の時刻"></canvas></div>
+        </div>
+      </div>
+      <h4 class="chart-group">日中</h4>
+      <div class="charts">
+        <div class="chart-card">
+          <h5>昼寝合計</h5>
+          <p class="hint">棒＝合計（分）／点線＝月齢上限</p>
+          <div class="chart-box"><canvas id="cNap" role="img" aria-label="毎日の昼寝合計時間。点線は月齢ごとの上限"></canvas></div>
+        </div>
+      </div>
+      <h4 class="chart-group">授乳の記録（参考・スコアには影響しません）</h4>
+      <div class="charts">
+        <div class="chart-card">
+          <h5>1日の授乳量</h5>
+          <p class="hint">記録されたミルク・搾乳の合計（mL）。<strong>「記録の合計」であって「飲んだ総量」ではありません</strong>（母乳を直接飲んだ分は mL が残らないため）。目安量との比較は出していません。</p>
+          <div class="chart-box"><canvas id="cMl" role="img" aria-label="1日に記録されたミルクと搾乳の合計ミリリットル"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h5>mL 記録率</h5>
+          <p class="hint">上のグラフが実際の量をどれだけ捉えているかの目安。低い日ほど母乳を直接飲んだ割合が高い</p>
+          <div class="chart-box"><canvas id="cCov" role="img" aria-label="授乳のうちミリリットルが記録されていた割合"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h5>母乳（直接）の時間</h5>
+          <p class="hint">1日に母乳を直接飲んだ合計（分）。mL とは単位が違うため合算していません</p>
+          <div class="chart-box"><canvas id="cBreast" role="img" aria-label="1日に母乳を直接飲んだ合計時間（分）"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h5>授乳回数</h5>
+          <p class="hint">1日の授乳の回数（ミルク・母乳・搾乳の合計）</p>
+          <div class="chart-box"><canvas id="cFeedCnt" role="img" aria-label="1日の授乳回数"></canvas></div>
+        </div>
+      </div>
+      </div>
+      </details>
+    </section>
+
+    <section id="tab-care" class="tab-panel is-wait" data-name="予定・メモ" aria-labelledby="tab-care-h">
+      <div class="sec-head"><h2 id="tab-care-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>予定・メモ</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="予定・メモ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="予定・メモ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="予定・メモ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div id="planLoading" class="empty">読み込んでいます</div>
+      <h3 class="sec">わが家の予定</h3>
+
+      <div id="planOwn" class="plan-card"><div id="planOwnList"></div><div id="planOwnForm"></div></div>
+      <h3 class="sec">メモ</h3>
+      <div id="planMemo" class="plan-card"><div id="planMemoList"></div><div id="planMemoForm"></div><p id="planMemoCount" class="settings-note"></p></div>
+      <details class="fold" id="foldCare">
+        <summary><h3>ケアの目安</h3></summary>
+        <div id="planCare" class="plan-card"></div>
+      </details>
+      <p id="planMsg" class="form-msg" role="status"></p>
+    </section>
+
+    <section id="tab-status" class="tab-panel" aria-label="赤ちゃんのようす" hidden>
+      <p class="st-back"><button type="button" class="eye-btn" id="stBack">‹ まとめへ</button></p>
       <div class="st-wrap">
         <div class="st-stage">
           <div class="st-figure" id="stFigure" data-mood="happy">
@@ -1322,25 +1516,30 @@
         </div>
       </div>
     </section>
+    </div>
+    <div id="pane-meal" class="tab-pane" role="tabpanel" aria-labelledby="pane-meal-tab" tabindex="0" hidden>
+    <p class="pane-link" id="calLink"><button type="button" class="eye-btn" data-goto="tab-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>カレンダー<span aria-hidden="true">›</span></button></p>
 
-    <section id="tab-milk" class="tab-panel" role="tabpanel" aria-labelledby="tab-milk-tab" tabindex="0" hidden>
+    <section id="tab-milk" class="tab-panel" data-name="ミルク" aria-labelledby="tab-milk-h">
+      <div class="sec-head"><h2 id="tab-milk-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/></svg><span>ミルク</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="ミルク を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="ミルク を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="ミルク の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
       <div id="careDisabled" class="empty" hidden>予測の表示は停止中です。</div>
       <div id="careEmpty" class="empty" hidden>予測に使える記録がまだありません。ぴよログ連携を設定すると、こまめな取り込みで少しずつ精度が上がります。</div>
-      <div class="care-head">
-        <h2 class="sec">つぎの見通し</h2>
-      </div>
+      <h3 class="sec">つぎの見通し</h3>
       <div id="carePredict" class="week-kpi"></div>
-      <h2 class="sec">今日のミルク</h2>
+      <h3 class="sec">今日のミルク</h3>
       <div id="careToday" class="week-kpi"></div>
-
-      <h2 class="sec">授乳量の目安</h2>
+      <p id="careNote" class="settings-note"></p>
 
       <p id="intakeState" class="intake-state" hidden></p>
+      <details class="fold" id="foldIntake">
+        <summary><h3>授乳量の目安</h3></summary>
       <div id="intakeCards" class="week-kpi"></div>
       <figure id="intakeChart" class="intake-chart" hidden></figure>
       <p id="intakeNote" class="settings-note"></p>
+      </details>
 
-      <h2 class="sec">成長の記録</h2>
+      <details class="fold" id="foldGrowth">
+        <summary><h3>成長の記録</h3></summary>
       <div id="growthState" class="empty" role="status" aria-live="polite">読み込んでいます</div>
       <div id="growthBody" hidden>
         <p id="growthKpiNote" class="asof-note">直近7日の平均と、4週間前の7日との差です</p>
@@ -1362,241 +1561,48 @@
         <div id="growthChartsMsg" class="empty" hidden></div>
         <div id="growthCharts" class="charts">
           <div class="chart-card">
-            <h3>1回の量</h3>
+            <h4>1回の量</h4>
             <p class="hint">実線＝中央値／破線＝1回の最大（mL）</p>
             <div class="chart-box"><canvas id="cGrPer" role="img" aria-label="1回の量の推移"></canvas></div>
           </div>
           <div class="chart-card">
-            <h3>夜のいちばん長い授乳の間隔</h3>
+            <h4>夜のいちばん長い授乳の間隔</h4>
             <p class="hint">夕方18:30〜朝6:00にかかる授乳と授乳の間の最大（時間）</p>
             <div class="chart-box"><canvas id="cGrNight" role="img" aria-label="夜のいちばん長い授乳の間隔の推移"></canvas></div>
           </div>
           <div class="chart-card">
-            <h3>日中の授乳の間隔</h3>
+            <h4>日中の授乳の間隔</h4>
             <p class="hint">朝6:00〜夕方18:30に始まった授乳と授乳の間の中央値（時間）</p>
             <div class="chart-box"><canvas id="cGrDay" role="img" aria-label="日中の授乳の間隔の推移"></canvas></div>
           </div>
           <div class="chart-card">
-            <h3>1日の授乳回数</h3>
+            <h4>1日の授乳回数</h4>
             <p class="hint">棒＝その日に始まった授乳の回数（回）</p>
             <div class="chart-box"><canvas id="cGrCount" role="img" aria-label="1日の授乳回数の推移"></canvas></div>
           </div>
           <div class="chart-card">
-            <h3>1日のミルクの量</h3>
+            <h4>1日のミルクの量</h4>
             <p class="hint">母乳や量の無い記録がある日は出していません（mL）</p>
             <div class="chart-box"><canvas id="cGrMl" role="img" aria-label="1日のミルクの量の推移"></canvas></div>
           </div>
         </div>
         <p id="growthNote" class="settings-note">1回＝最初の授乳から30分以内の授乳（足しミルク・2本目）をまとめたもの。1回の量は母乳や量の無い記録を含まない回だけです。夜の間隔＝夕方18:30〜朝6:00にかかる授乳と授乳の間。いちばんは直近120日の記録の中で見ています。</p>
       </div>
-      <h2 class="sec">おむつ</h2>
+      </details>
+    </section>
+    <section id="tab-diaper" class="tab-panel" data-name="おむつ" aria-labelledby="tab-diaper-h">
+      <div class="sec-head"><h2 id="tab-diaper-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0C6.5 10.5 8.600 7.5 12 3.5z"/></svg><span>おむつ</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="おむつ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="おむつ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="おむつ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <h3 class="sec">つぎの見通し</h3>
+      <div id="careNextDiaper" class="week-kpi"></div>
+      <h3 class="sec">1日の平均と手持ち</h3>
       <div id="careDiaper" class="week-kpi"></div>
-      <p id="careNote" class="settings-note"></p>
     </section>
 
-    <section id="tab-sleep" class="tab-panel" role="tabpanel" aria-labelledby="tab-sleep-tab" tabindex="0" hidden>
-      <div id="sleepState" class="empty" role="status" aria-live="polite">読み込んでいます</div>
-      <div id="sleepBody" hidden>
-        <p id="sleepAsOf" class="asof-note"></p>
-        <h2 class="sec">今日の見通し</h2>
-        <div id="sleepToday" class="plan-card"></div>
-        <h2 class="sec" id="sleepKpiHead">直近7日の平均</h2>
-        <p id="sleepKpiNote" class="asof-note"></p>
-        <div id="sleepKpi" class="week-kpi"></div>
-        <h2 class="sec">同じ月齢の目安とくらべる</h2>
-        <div id="sleepRef" class="plan-card"></div>
-        <h2 class="sec">考察</h2>
-        <div id="sleepInsights" class="plan-card"></div>
-        <h2 class="sec">推移グラフ</h2>
-        <div class="sl-ctl">
-          <div class="sl-ctl-row"><span class="asof-note">期間</span>
-            <div class="seg" role="group" aria-label="表示する期間" id="sleepRangeSeg">
-              <button type="button" data-range="2w" aria-pressed="false">2週</button>
-              <button type="button" data-range="4w" aria-pressed="true">4週</button>
-              <button type="button" data-range="8w" aria-pressed="false">8週</button>
-              <button type="button" data-range="all" aria-pressed="false">全部</button>
-            </div></div>
-          <div class="sl-ctl-row"><span class="asof-note">単位</span>
-            <div class="seg" role="group" aria-label="集計の単位" id="sleepUnitSeg">
-              <button type="button" data-unit="day" aria-pressed="true">日</button>
-              <button type="button" data-unit="week" aria-pressed="false">週</button>
-              <button type="button" data-unit="month" aria-pressed="false">月</button>
-            </div></div>
-        </div>
-        <div id="sleepChartsMsg" class="empty" hidden></div>
-        <div id="sleepCharts" class="charts">
-          <div class="chart-card">
-            <h3>1日の総睡眠</h3>
-            <p class="hint">夜の睡眠と昼寝の積み上げ（時間）。測れない日は棒を出しません</p>
-            <div class="chart-box"><canvas id="cSlTotal" role="img" aria-label="1日の総睡眠の推移"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>夜の睡眠といちばん長い連続</h3>
-            <p class="hint">夜の睡眠の合計と、いちばん長く続けて眠った時間（どちらも時間）</p>
-            <div class="chart-box"><canvas id="cSlNight" role="img" aria-label="夜の睡眠といちばん長く続けて眠った時間の推移"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>昼寝の合計</h3>
-            <p class="hint" id="sleepNapHint">棒＝昼寝の合計</p>
-            <div class="chart-box"><canvas id="cSlNap" role="img" aria-label="昼寝の合計時間の推移"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>就寝時刻</h3>
-            <p class="hint">上ほど早い。夜の睡眠が始まった時刻です</p>
-            <div class="chart-box"><canvas id="cSlBed" role="img" aria-label="就寝時刻の推移"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>起床時刻</h3>
-            <p class="hint">上ほど早い。夜の睡眠が終わった時刻です</p>
-            <div class="chart-box"><canvas id="cSlWake" role="img" aria-label="起床時刻の推移"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>夜中に起きた回数</h3>
-            <p class="hint">夜の睡眠のあいだに起きた回数</p>
-            <div class="chart-box"><canvas id="cSlWakings" role="img" aria-label="夜中に起きた回数の推移"></canvas></div>
-          </div>
-          <div class="chart-card">
-            <h3>起きていた時間の平均</h3>
-            <p class="hint" id="sleepWinHint">睡眠と睡眠のあいだの長さの平均</p>
-            <div class="chart-box"><canvas id="cSlWakeWin" role="img" aria-label="起きていた時間の平均の推移"></canvas></div>
-          </div>
-        </div>
-        <h2 class="sec">これから4週の見通し</h2>
-        <p class="asof-note">実線＝週平均／破線＝見通し／薄い帯＝だいたいの幅（推定です）</p>
-        <div id="sleepForecast" class="sl-fc"></div>
-        <h2 class="sec">睡眠リズム</h2>
-        <div id="sleepRhythm" class="chart-card"></div>
-        <p class="asof-note">昼寝＝6:00〜18:30 に始まった睡眠／夜＝それ以外（朝の寝直しを含む）。1日＝その日の昼寝＋その夜の睡眠。評価の点数には使っていません</p>
-      </div>
-    </section>
-
-    <section id="tab-cal" class="tab-panel" role="tabpanel" aria-labelledby="tab-cal-tab" tabindex="0" hidden>
-      <div id="calState" class="empty" role="status">読み込んでいます</div>
-      <div id="calBody" class="cal-wrap" hidden>
-        <div class="fd-card">
-          <div class="cal-head">
-            <button type="button" class="eye-btn" id="calPrev" aria-label="前の月">‹</button>
-            <h2 id="calTitle" aria-live="polite"></h2>
-            <button type="button" class="eye-btn" id="calNext" aria-label="次の月">›</button>
-          </div>
-          <div class="seg cal-kinds" id="calKinds" role="group" aria-label="カレンダーに出すもの">
-            <button type="button" data-kind="all" aria-pressed="true">ぜんぶ</button><button type="button" data-kind="milk" aria-pressed="false">ミルク</button><button type="button" data-kind="diaper" aria-pressed="false">おむつ</button><button type="button" data-kind="solid" aria-pressed="false">離乳食</button><button type="button" data-kind="sleep" aria-pressed="false">睡眠</button>
-          </div>
-          <div id="calGrid" class="cal-grid" role="group" aria-label="日を選ぶ（矢印キーで移動）"></div>
-          <div id="calLegend" class="cal-legend"></div>
-        </div>
-        <div id="calDay" class="fd-card"></div>
-      </div>
-    </section>
-
-    <section id="tab-gina" class="tab-panel" role="tabpanel" aria-labelledby="tab-gina-tab" tabindex="0" hidden>
-      <p id="ginaAsOf" class="asof-note"></p>
-
-      <section id="dayBand" class="band-card" aria-label="一日の帯"></section>
-      <h2 class="sec">直近の評価7日分の平均</h2>
-      <div id="weekKpi" class="week-kpi"></div>
-
-      <h2 class="sec">推移グラフ</h2>
-      <p class="home-go"><button type="button" class="eye-btn" data-trend-open>点数の推移を見る（日・週・月）</button></p>
-      <div id="chartsEmpty" class="empty" hidden>グラフを表示できる記録がまだありません。ぴよログの記録が蓄積されると表示されます。</div>
-
-      <div id="charts">
-
-      <h3 class="chart-group">全体</h3>
-      <div class="charts">
-        <div class="chart-card">
-          <h3>総合スコア</h3>
-          <p class="hint">0〜100点（高いほどスケジュール一致）。記録が少ない日は点を付けず、前後を破線でつないでいます</p>
-          <div class="chart-box"><canvas id="cScore" role="img" aria-label="総合スコアの推移。実線が現在の基準（6軸）。記録がそろっている日だけを点で示し、そうでない日は破線でつなぐ"></canvas></div>
-        </div>
-      </div>
-      <h3 class="chart-group">1日のリズム</h3>
-      <div class="charts">
-        <div class="chart-card">
-          <h3>起床時刻</h3>
-          <p class="hint">上ほど早起き</p>
-          <div class="chart-box"><canvas id="cWake" role="img" aria-label="毎日の起床時刻の推移"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>就寝時刻</h3>
-          <p class="hint">18:30 以降の最初のまとまった睡眠を就寝としています</p>
-          <div class="chart-box"><canvas id="cBed" role="img" aria-label="毎日の就寝時刻の推移"></canvas></div>
-        </div>
-      </div>
-      <h3 class="chart-group">夜の授乳</h3>
-      <div class="charts">
-        <div class="chart-card">
-          <h3>ラストミルク</h3>
-          <p class="hint">上ほど早い</p>
-          <div class="chart-box"><canvas id="cLastFeed" role="img" aria-label="毎日のラストミルクの時刻"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>夜間授乳回数</h3>
-
-          <p class="hint">点線＝この月齢でガイドが想定している回数。想定を超えた分だけがスコアに影響します</p>
-          <div class="chart-box"><canvas id="cNight" role="img" aria-label="毎日の夜間授乳の回数。点線は月齢ごとにガイドが想定する回数"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>夜間授乳の内訳</h3>
-          <p class="hint">下から <strong>深夜（0〜4時）→ 早朝（4〜6時）→ ラストミルク後の夜</strong> の順に積んでいます。<strong>合計が同じでも中身は動きます</strong>（早朝が減って深夜へ寄る等）。時間帯の別は<strong>スコアには影響しません</strong>（点数に入るのは上のグラフの回数だけです）。記録が無い日は空欄です</p>
-          <div class="chart-box"><canvas id="cNightSplit" role="img" aria-label="夜間授乳の内訳の推移。深夜0時から4時と、早朝4時から6時の回数を積み上げた棒グラフ"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>朝いちばんの授乳</h3>
-          <p class="hint">4時以降で最初の授乳の時刻（下ほど遅い）。点線＝6:00 で、<strong>点が点線より下にある日は早朝（4〜6時）の授乳が無かった日</strong>です。<strong>早朝の授乳を減らす取り組みは、回数ではなくこの時刻に現れます</strong>（回数は深夜が増えて相殺するため動きません）</p>
-          <div class="chart-box"><canvas id="cFirstFeed" role="img" aria-label="朝いちばんの授乳時刻の推移。午前4時以降で最初の授乳の時刻"></canvas></div>
-        </div>
-      </div>
-      <h3 class="chart-group">日中</h3>
-      <div class="charts">
-        <div class="chart-card">
-          <h3>昼寝合計</h3>
-          <p class="hint">棒＝合計（分）／点線＝月齢上限</p>
-          <div class="chart-box"><canvas id="cNap" role="img" aria-label="毎日の昼寝合計時間。点線は月齢ごとの上限"></canvas></div>
-        </div>
-      </div>
-      <h3 class="chart-group">授乳の記録（参考・スコアには影響しません）</h3>
-      <div class="charts">
-        <div class="chart-card">
-          <h3>1日の授乳量</h3>
-          <p class="hint">記録されたミルク・搾乳の合計（mL）。<strong>「記録の合計」であって「飲んだ総量」ではありません</strong>（母乳を直接飲んだ分は mL が残らないため）。目安量との比較は出していません。</p>
-          <div class="chart-box"><canvas id="cMl" role="img" aria-label="1日に記録されたミルクと搾乳の合計ミリリットル"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>mL 記録率</h3>
-          <p class="hint">上のグラフが実際の量をどれだけ捉えているかの目安。低い日ほど母乳を直接飲んだ割合が高い</p>
-          <div class="chart-box"><canvas id="cCov" role="img" aria-label="授乳のうちミリリットルが記録されていた割合"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>母乳（直接）の時間</h3>
-          <p class="hint">1日に母乳を直接飲んだ合計（分）。mL とは単位が違うため合算していません</p>
-          <div class="chart-box"><canvas id="cBreast" role="img" aria-label="1日に母乳を直接飲んだ合計時間（分）"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>授乳回数</h3>
-          <p class="hint">1日の授乳の回数（ミルク・母乳・搾乳の合計）</p>
-          <div class="chart-box"><canvas id="cFeedCnt" role="img" aria-label="1日の授乳回数"></canvas></div>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <section id="tab-care" class="tab-panel" role="tabpanel" aria-labelledby="tab-care-tab" tabindex="0" hidden>
-      <div id="planLoading" class="empty">読み込んでいます</div>
-      <h2 class="sec">ケアの目安</h2>
-      <div id="planCare" class="plan-card"></div>
-      <h2 class="sec">わが家の予定</h2>
-
-      <div id="planOwn" class="plan-card"><div id="planOwnList"></div><div id="planOwnForm"></div></div>
-      <h2 class="sec">メモ</h2>
-      <div id="planMemo" class="plan-card"><div id="planMemoList"></div><div id="planMemoForm"></div><p id="planMemoCount" class="settings-note"></p></div>
-      <p id="planMsg" class="form-msg" role="status"></p>
-    </section>
-
-    <section id="tab-food" class="tab-panel" role="tabpanel" aria-labelledby="tab-food-tab" tabindex="0" hidden>
+    <section id="tab-food" class="tab-panel is-wait" data-name="離乳食" aria-labelledby="tab-food-h">
+      <div class="sec-head"><h2 id="tab-food-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-5.5 8.3V21h-7v-1.7A9 9 0 0 1 3 11z"/><path d="M13 11l6-8"/></svg><span>離乳食</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="離乳食 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="離乳食 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="離乳食 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
       <div id="foodState" class="empty" role="status">読み込んでいます</div>
       <div id="foodBody" hidden>
-        <h2 class="sec">これからの計画</h2>
+        <h3 class="sec">これからの計画</h3>
         <div id="foodPlan" class="fd-card"></div>
         <div class="fd-card fd-paste" id="foodPaste">
           <details>
@@ -1616,7 +1622,7 @@
             <p class="settings-note">離乳食のメモから食べものの名前だけを読み取ります。メモの文は残しません。</p>
           </details>
         </div>
-        <h2 class="sec">食べたもの</h2>
+        <h3 class="sec">食べたもの</h3>
         <div class="fd-card">
           <div id="foodStage"></div>
           <div id="foodPrior" class="fd-prior"></div>
@@ -1627,25 +1633,47 @@
       </div>
     </section>
 
-    <section id="tab-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings-tab" tabindex="0" hidden>
+    <section id="tab-cal" class="tab-panel is-wait" data-name="カレンダー" aria-labelledby="tab-cal-h">
+      <div class="sec-head"><h2 id="tab-cal-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>カレンダー</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="カレンダー を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="カレンダー を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="カレンダー の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div id="calState" class="empty" role="status">読み込んでいます</div>
+      <div id="calBody" class="cal-wrap" hidden>
+        <div class="fd-card">
+          <div class="cal-head">
+            <button type="button" class="eye-btn" id="calPrev" aria-label="前の月">‹</button>
+            <h3 id="calTitle" aria-live="polite"></h3>
+            <button type="button" class="eye-btn" id="calNext" aria-label="次の月">›</button>
+          </div>
+          <div class="seg cal-kinds" id="calKinds" role="group" aria-label="カレンダーに出すもの">
+            <button type="button" data-kind="all" aria-pressed="true">ぜんぶ</button><button type="button" data-kind="milk" aria-pressed="false">ミルク</button><button type="button" data-kind="diaper" aria-pressed="false">おむつ</button><button type="button" data-kind="solid" aria-pressed="false">離乳食</button><button type="button" data-kind="sleep" aria-pressed="false">睡眠</button>
+          </div>
+          <div id="calGrid" class="cal-grid" role="group" aria-label="日を選ぶ（矢印キーで移動）"></div>
+          <div id="calLegend" class="cal-legend"></div>
+        </div>
+        <div id="calDay" class="fd-card"></div>
+      </div>
+    </section>
+    </div>
 
-      <div class="set-sec" id="wizEntry">
-        <h2 class="sec">かんたん設定</h2>
+    <div id="pane-set" class="tab-pane" role="tabpanel" aria-labelledby="pane-set-tab" tabindex="0" hidden>
+    <section id="tab-settings" class="tab-panel" aria-label="設定">
+      <div class="set-sec" id="wizEntry" data-name="かんたん設定">
+        <div class="sec-head"><h2 class="sec">かんたん設定</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="かんたん設定 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="かんたん設定 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="かんたん設定 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
         <div class="settings-card">
           <p class="settings-note" id="wizSum" aria-live="polite">読み込んでいます</p>
           <button type="button" id="wizOpen" class="wiz-primary" hidden>かんたん設定をはじめる</button>
         </div>
       </div>
 
-      <div class="set-sec" id="advSettings" hidden>
-        <h2 class="sec">ぴよログ連携と見る人</h2>
+      <div class="set-sec" id="advSettings" data-name="ぴよログ連携と見る人" hidden>
+        <div class="sec-head"><h2 class="sec">ぴよログ連携と見る人</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="ぴよログ連携と見る人 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="ぴよログ連携と見る人 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="ぴよログ連携と見る人 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
         <div class="settings-card">
           <p class="settings-note">持ち主だけに表示しています。ぴよログの URL はパスワードと同じ扱いで、保存したあとは伏せ字で表示します。<strong>URL を空にして保存すると取り込みが止まり、見る人を空にすると家族は見られなくなります</strong>。</p>
           <div id="settingsList"></div>
         </div>
       </div>
 
-      <h2 class="sec" id="themeHead">画面の明るさ</h2>
+      <div class="set-sec" id="setTheme" data-name="画面の明るさ">
+      <div class="sec-head"><h2 class="sec" id="themeHead">画面の明るさ</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="画面の明るさ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="画面の明るさ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="画面の明るさ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
       <div class="form-card" id="themeCard">
         <div class="seg" role="group" aria-labelledby="themeHead" id="themeSeg">
           <button type="button" data-theme-pref="system" aria-pressed="true">端末に<wbr>合わせる</button>
@@ -1654,8 +1682,10 @@
         </div>
         <p class="settings-note" id="themeNote">この端末にだけ保存します。夜（19〜7 時）の置き画面は、選んだ明るさにかかわらず暗くなります。</p>
       </div>
+      </div>
 
-      <h2 class="sec">赤ちゃんの見た目</h2>
+      <div class="set-sec" id="setAvatar" data-name="赤ちゃんの見た目">
+      <div class="sec-head"><h2 class="sec">赤ちゃんの見た目</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="赤ちゃんの見た目 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="赤ちゃんの見た目 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="赤ちゃんの見た目 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
       <div class="form-card" id="avatarCard">
         <p class="settings-note">「ようす」の赤ちゃんの顔と服を選びます。この端末にだけ保存します。</p>
         <div class="av-now" id="avNow"></div>
@@ -1663,20 +1693,68 @@
         <fieldset class="av-group" id="avOutfitSet"><legend>服</legend><div class="av-opts" id="avOutfits"></div></fieldset>
         <p class="form-msg" id="avMsg" role="status" aria-live="polite"></p>
       </div>
+      </div>
 
-      <h2 class="sec" id="lockHead" hidden>Face ID で開く</h2>
+      <div class="set-sec" id="setLock" data-name="Face ID で開く">
+      <div class="sec-head" id="lockHead" hidden><h2 class="sec" id="lockTitle">Face ID で開く</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="Face ID で開く を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="Face ID で開く を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="Face ID で開く の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
       <div class="form-card" id="lockCard" hidden>
         <p class="settings-note" id="lockNote" aria-live="polite"></p>
         <button type="button" id="lockChange" class="btn-secondary">変更する</button>
       </div>
+      </div>
 
-      <h2 class="sec">アプリについて</h2>
+      <div class="set-sec" id="setApp" data-name="アプリについて">
+      <div class="sec-head"><h2 class="sec">アプリについて</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="アプリについて を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="アプリについて を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="アプリについて の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
       <div class="form-card" id="appCard">
         <div class="app-row" id="appInstallRow"><img src="assets/app/icon-192.png" data-brand-icon="pwa192" alt="" width="56" height="56"><p class="settings-note" id="appNote" tabindex="-1" aria-live="polite">ホーム画面から、全画面で開けます。</p></div>
         <button type="button" id="appInstall" class="btn-secondary" hidden>この端末に入れる</button>
         <a class="app-link" href="privacy.html">プライバシーポリシー（この端末に残すもの）</a>
       </div>
+      </div>
+
+      <div class="set-sec" id="setAccount">
+        <h2 class="sec">アカウント</h2>
+        <div class="settings-card set-account"><span id="whoami" class="whoami"></span><button type="button" id="signOut" class="eye-btn">ログアウト</button></div>
+      </div>
     </section>
+    </div>
+
+    <p class="u-sr" id="wdHint">くわしい画面を開く</p>
+    <dialog id="wdDetail" class="drawer" aria-labelledby="wdDetailTitle">
+      <div class="drawer-head">
+        <h2 id="wdDetailTitle">くわしく</h2>
+        <button type="button" class="eye-btn" id="wdDetailClose">閉じる</button>
+      </div>
+      <div class="drawer-body" id="wdDetailBody"></div>
+    </dialog>
+
+    <dialog id="wdEditDlg" class="drawer" aria-labelledby="wdEditTitle">
+      <div class="drawer-head">
+        <h2 id="wdEditTitle">並べ替え・表示</h2>
+        <button type="button" class="eye-btn" id="wdEditClose">閉じる</button>
+      </div>
+      <div class="drawer-body">
+        <p><button type="button" class="eye-btn" id="wdEditMove">カードを動かして並べ替える</button></p>
+        <p class="u-sr" id="wdEditLive" role="status"></p>
+        <ul class="we-list" id="wdEditList"></ul>
+        <p><button type="button" class="eye-btn" id="wdEditReset">はじめの並びに戻す</button></p>
+      </div>
+    </dialog>
+    <dialog id="trendDrawer" class="drawer" aria-labelledby="trendTitle">
+      <div class="drawer-head">
+        <h2 id="trendTitle">点数の推移</h2>
+        <button type="button" class="eye-btn" id="trendClose">閉じる</button>
+      </div>
+      <div class="drawer-body">
+        <div class="seg" role="group" aria-label="集計の単位">
+          <button type="button" data-unit="day" aria-pressed="true">日ごと</button>
+          <button type="button" data-unit="week" aria-pressed="false">週ごと</button>
+          <button type="button" data-unit="month" aria-pressed="false">月ごと</button>
+        </div>
+        <p id="trendNote" class="trend-note"></p>
+        <div id="trendGrid" class="trend-grid"></div>
+      </div>
+    </dialog>
 
     <dialog id="wizDlg" class="wiz" aria-labelledby="wizHead" aria-describedby="wizLead">
       <form id="wizForm" novalidate>
@@ -1942,7 +2020,7 @@
         parts.push('<div class="note-info">'
           + (ginaBasis ? '「ふだん」がある項目は、ふだん（直近4週）にどれだけ近かったかで点を付けています。ほかの項目は、記録がたまるまでジーナ式の目安で付けています。'
                        : '点数は、ふだん（直近4週）の時刻や長さにどれだけ近かったかで付けています。')
-          + 'その日の時刻は「ジーナ式」タブの一日の帯で見られます</div>');
+          + 'その日の時刻は、下の一日の帯で見られます</div>');
       }
 
       box.innerHTML = parts.join('');
@@ -2159,7 +2237,30 @@
     var labels = CHART.labels.map(shortDate);
     var charts = [];
     var planLoaded = false;
-    var chartsDrawn = false;
+
+    var DRAW_OLD = { gina: true };
+    var DRAWS = {
+      gina: ['foldGina', function () { return true; }, function () { renderCharts(); }],
+      growth: ['foldGrowth', function () { return !!GROWTH; }, function () { renderGrowthCharts(); }],
+      sleep: ['foldSleepCharts', function () { return !!SLEEP; }, function () { renderSleepCharts(); }],
+      forecast: ['foldSleepFc', function () { return !!SLEEP; }, function () { renderSleepForecast(); }]
+    };
+    function drawable_(id) {
+      var n = el(id);
+      return !!(n && n.open && !n.closest('[hidden]') && n.getClientRects().length);
+    }
+    function drawFolds_() {
+      Object.keys(DRAWS).forEach(function (k) {
+        if (!DRAW_OLD[k] || !DRAWS[k][1]() || !drawable_(DRAWS[k][0])) return;
+        delete DRAW_OLD[k];
+        try { DRAWS[k][2](); } catch (e) {   }
+      });
+    }
+
+    function draw_() {
+      Array.prototype.forEach.call(arguments, function (k) { DRAW_OLD[k] = true; });
+      drawFolds_();
+    }
 
     function prefersReducedMotion() {
       return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2324,7 +2425,6 @@
           emptyBox.hidden = false;
         }
         if (grid) grid.hidden = true;
-        if (!SERIES.length) chartsDrawn = false;
         return;
       }
       if (emptyBox) emptyBox.hidden = true;
@@ -2858,7 +2958,7 @@
         input = document.createElement('select'); input.id = 'set_' + key;
         [['owner', '持ち主だけ'], ['anyone', 'ログインした人なら誰でも'], ['emails', '決めた人だけ（メールで指定）']].forEach(function (o) {
           var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1];
-          if (((meta && meta.value) || 'owner') === o[0]) op.selected = true;
+          if (((meta && meta.value) || 'owner') === o[0]) op.defaultSelected = op.selected = true;
           input.appendChild(op);
         });
       } else if (type === 'secret') {
@@ -2883,7 +2983,7 @@
         extraCtl = eye;
       } else if (type === 'text') {
         input = document.createElement('input'); input.id = 'set_' + key; input.type = 'text';
-        input.autocomplete = 'off'; input.value = (meta && meta.value) || '';
+        input.autocomplete = 'off'; input.defaultValue = (meta && meta.value) || '';
         input.placeholder = (meta && meta.placeholder) || 'a@example.com,b@example.com（空＝許可なし）';
       } else {
 
@@ -2921,6 +3021,8 @@
           .withSuccessHandler(function (res) {
             btn.disabled = false;
             if (res && res.ok) {
+              if (type === 'text') input.defaultValue = input.value;
+              Array.prototype.forEach.call(input.options || [], function (o) { o.defaultSelected = o.selected; });
               if (type === 'date' || type === 'secret') input.value = '';
 
               var nowSet = (type === 'text' || type === 'secret') ? !!val : true;
@@ -2962,16 +3064,7 @@
     }
 
     function watchTheme() {
-      var handler = function () {
-        var panel = el('tab-gina');
-        if (panel && !panel.hidden) {
-          try { renderCharts(); } catch (e) {   }
-        } else {
-          try { charts.forEach(function (c) { c.destroy(); }); } catch (e) {   }
-          charts = []; chartsDrawn = false;
-        }
-      };
-      document.addEventListener('gina:theme', handler);
+      document.addEventListener('gina:theme', function () { draw_('gina'); });
       document.addEventListener('gina:theme', function () { try { syncThemeColor_(); } catch (e) {   } });
     }
 
@@ -3085,7 +3178,10 @@
         + (sub ? '<div class="k-sub">' + escHtml(sub) + '</div>' : '') + '</div>';
     }
 
-    var AUTO_REFRESH_MS = 290000;
+    var AUTO_REFRESH_MS = 60000;
+
+    var AUTO_TICK_MS = 5000, AUTO_MARGIN_MS = 1000;
+    var VIEW_OLD_MS = 290000;
     var RETURN_REFRESH_MS = 60000;
     var REFRESH_STALE_MS = 120000;
     var REFRESH_BUSY = false, REFRESH_SEQ = 0, REFRESH_ASKED = '', FRESH_FAIL_TIMER = null;
@@ -3096,11 +3192,50 @@
     var BOOT_AT = '';
     var READONLY = false;
     var KIND_RUN = {};
-    var TAB_DATA = { 'tab-home': ['feed', 'sleep'], 'tab-status': ['feed', 'sleep'], 'tab-milk': ['feed', 'growth'], 'tab-sleep': ['sleep'], 'tab-cal': ['cal'],
-      'tab-gina': ['dash'], 'tab-care': ['plan'], 'tab-food': ['food'], 'tab-settings': ['feed'] };
 
-    var TAB_ALSO = { 'tab-home': ['dash', 'plan'], 'tab-status': ['dash'] };
+    var REST_MS = 660000, REST_TO = {}, REST_N = {};
+    function restKey_(k) { return READONLY ? 'all' : (k === 'food' || k === 'cal' || k === 'plan') ? 'notes' : ''; }
+    function resting_(k) { var g = restKey_(k); return !!g && Date.now() < (REST_TO[g] || 0); }
+    function restIf_(k, reason) {
+      var g = restKey_(k);
+      if (!g || resting_(k) || (reason !== 'rate_limited' && reason !== 'limited')) return;
+      REST_N[g] = Math.min(3, (REST_N[g] || 0) + 1);
+      REST_TO[g] = Date.now() + REST_MS * Math.pow(2, REST_N[g] - 1);
+    }
+
+    function restEnd_(k) { return nowHHMM_((REST_TO[restKey_(k)] || Date.now()) + 60000); }
+    function restText_(k) { return '読み込みが重なったため、休んでいます。' + restEnd_(k) + ' ごろに、自動で表示します'; }
+
+    function restSay_(k) {
+      var id = { sleep: 'sleepState', growth: 'growthState', food: 'foodState', cal: 'calState', plan: 'planLoading' }[k];
+      if (!id || { sleep: SLEEP, growth: GROWTH, food: FOOD, cal: CAL, plan: PLAN && PLAN.ok }[k]) return;
+      el(id).hidden = false; el(id).textContent = restText_(k);
+      secLoaded_(k);
+    }
+    var TAB_DATA = { 'tab-home': ['feed', 'sleep'], 'tab-status': ['feed', 'sleep'], 'tab-milk': ['feed', 'growth'], 'tab-diaper': ['feed'], 'tab-sleep': ['sleep'], 'tab-cal': ['cal'],
+      'tab-gina': ['feed'], 'tab-care': ['feed'], 'tab-food': ['food'], 'tab-settings': ['feed'] };
+
+    var TAB_ALSO = { 'tab-home': ['dash', 'plan'], 'tab-status': ['dash'], 'tab-gina': ['dash'], 'tab-care': ['plan'] };
+
+    function kindsOf_(map, ids) {
+      var out = [];
+      ids.forEach(function (id) { (map[id] || []).forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); }); });
+      return out;
+    }
     function feedAt_() { return String(((DIAG || {}).feed || {}).lastOkAt || '').slice(0, 16); }
+
+    function changedAt_() { return String((((DIAG || {}).feed || {}).lastResult || {}).at || '').slice(0, 16) || feedAt_(); }
+    var CARRY = {};
+
+    function readOf_(k) { var c = CARRY[k]; return c && c.to === AS_OF[k] ? c.got : AS_OF[k] || ''; }
+
+    function carryAsOf_() {
+      var c = changedAt_(), at = feedAt_();
+      ['sleep', 'growth'].forEach(function (k) {
+        var got = readOf_(k);
+        if (got) CARRY[k] = { got: got, to: AS_OF[k] = got >= c && got < at ? at : got };
+      });
+    }
 
     function oldestAsOf(kinds, asOf) {
       var t = (kinds || []).map(function (k) { return asOf[k]; }).filter(Boolean).sort();
@@ -3111,19 +3246,17 @@
       var m = /^\d{4}-(\d{2})-(\d{2}) (\d{1,2}:\d{2})/.exec(String(at || ''));
       return m ? (+m[1]) + '/' + (+m[2]) + ' ' + m[3] + ' 時点' : '';
     }
-    function openTab_() { return (document.querySelector('.tab-panel:not([hidden])') || {}).id || 'tab-home'; }
     function renderStamp_() {
-      var kinds = TAB_DATA[openTab_()] || [], b = el('refreshBtn');
+      var kinds = kindsOf_(TAB_DATA, SEC_NEAR), b = el('refreshBtn'), asked = REFRESH_BUSY && !!REFRESH_ASKED;
       var t = kinds.indexOf('feed') >= 0 && !AS_OF.feed ? '' : stampText(oldestAsOf(kinds, AS_OF));
       STANDBY_FRESH = t;
       if (!b) return;
-      if (!FRESH_FAIL_TIMER) el('freshAt').textContent = REFRESH_BUSY && REFRESH_ASKED ? '取り込み中' : (t || '最新に更新');
+      if (!FRESH_FAIL_TIMER) el('freshAt').textContent = asked ? '取り込み中' : t;
+      b.setAttribute('aria-disabled', asked ? 'true' : 'false');
       b.setAttribute('aria-label', (t ? t + '。' : '') + '最新に更新');
     }
     function setRefreshUi_(busy) {
       REFRESH_BUSY = !!busy;
-      var b = el('refreshBtn');
-      if (b) b.setAttribute('aria-disabled', busy ? 'true' : 'false');
       renderStamp_();
     }
 
@@ -3149,46 +3282,48 @@
       plan: function (done) { loadPlanBoard(done); }
     };
 
-    function staleKind_(k, tab) {
-      var now = Date.now(), at = feedAt_();
-      if (k === 'dash') return now - KEEP.lastFull >= HOUR_MS || (tab === 'tab-gina' && (AS_OF.dash || '') < at);
-      if (k === 'plan') return !(PLAN && PLAN.ok) || now - PLAN_AT >= HOUR_MS || (tab === 'tab-care' && (AS_OF.plan || '') < at);
-      if (!({ sleep: SLEEP, growth: GROWTH, food: FOOD, cal: CAL })[k] || (AS_OF[k] || '') < at) return true;
-      if (k === 'sleep') return now - STANDBY_SLEEP_AT >= (READONLY ? AUTO_REFRESH_MS : HOUR_MS);
-      return (k === 'food' && now - foodAt >= FC_STALE_MS) || (k === 'cal' && now - calAt >= FC_STALE_MS);
+    function staleKind_(k, ids) {
+      var now = Date.now(), at = changedAt_();
+      if (k === 'dash') return now - KEEP.lastFull >= HOUR_MS || (ids.indexOf('tab-gina') >= 0 && (AS_OF.dash || '') < at);
+      if (k === 'plan') return !(PLAN && PLAN.ok) || now - PLAN_AT >= (ids.indexOf('tab-care') >= 0 ? VIEW_OLD_MS : HOUR_MS);
+      if (!({ sleep: SLEEP, growth: GROWTH, food: FOOD, cal: CAL })[k] || readOf_(k) < at) return true;
+      if (k === 'sleep') return now - STANDBY_SLEEP_AT >= VIEW_OLD_MS;
+      return (k === 'food' && now - foodAt >= VIEW_OLD_MS) || (k === 'cal' && now - calAt >= VIEW_OLD_MS);
     }
 
     function loadKind_(k, done) {
-      if (WIPED) { if (done) done(false); return; }
+      if (WIPED || resting_(k)) { if (done) done(false); if (!WIPED) restSay_(k); return; }
       if (KIND_RUN[k]) { KIND_RUN[k].push(done); return; }
       var wait = KIND_RUN[k] = [], ended = false;
       var timer = setTimeout(function () { end(false); }, KIND_WAIT_MS);
       function end(ok) {
         if (ended) return;
         ended = true; clearTimeout(timer); delete KIND_RUN[k];
-        try { renderStamp_(); } catch (e) {   }
+        if (ok) REST_N[restKey_(k)] = 0;
+        try { carryAsOf_(); secLoaded_(k); renderStamp_(); } catch (e) {   }
         if (done) done(!!ok);
         if (!wait.length) return;
         function all(r) { wait.forEach(function (f) { if (f) f(!!r); }); }
         var ready = !window.GinaGate || !GinaGate.ready || GinaGate.ready();
-        if (ok && !WIPED && ready && AS_OF[k] && AS_OF[k] < feedAt_()) loadKind_(k, all); else all(ok);
+        if (ok && !WIPED && ready && AS_OF[k] && AS_OF[k] < changedAt_()) loadKind_(k, all); else all(ok);
       }
       try { DATA_LOADERS[k](end); } catch (e2) { end(false); }
     }
 
     function refreshTab_(force, cb, skip) {
-      var tab = openTab_(), ok = true;
-      var kinds = (TAB_DATA[tab] || []).concat(TAB_ALSO[tab] || []).filter(function (k) { return DATA_LOADERS[k] && k !== skip && (force || staleKind_(k, tab)); });
+      carryAsOf_();
+      var ids = force ? secIds_(PANE).filter(function (id) { return SEC_SEEN[id]; }) : SEC_NEAR, ok = true;
+      var kinds = kindsOf_(TAB_DATA, ids).concat(kindsOf_(TAB_ALSO, ids)).filter(function (k) { return DATA_LOADERS[k] && k !== skip && (force || (staleKind_(k, ids) && !resting_(k))); });
       var left = kinds.length;
       if (!left) { if (cb) cb(true); return; }
-      kinds.forEach(function (k) { loadKind_(k, function (r) { if (!r) ok = false; if (--left === 0 && cb) cb(ok); }); });
+      kinds.forEach(function (k) { loadKind_(k, function (r) { if (!r && !resting_(k)) ok = false; if (--left === 0 && cb) cb(ok); }); });
     }
 
     function refreshNow(trigger) {
       if (WIPED) return;
 
       if (trigger === 'click') {
-        REFRESH_ASKED = openTab_(); clearTimeout(FRESH_FAIL_TIMER); FRESH_FAIL_TIMER = null;
+        REFRESH_ASKED = PANE; clearTimeout(FRESH_FAIL_TIMER); FRESH_FAIL_TIMER = null;
         renderStamp_(); if (el('freshLive')) el('freshLive').textContent = '取り込んでいます';
       }
       if (REFRESH_BUSY && Date.now() - LAST_REFRESH_AT < REFRESH_STALE_MS) return;
@@ -3203,8 +3338,14 @@
         if (!WIPED && (!manual || (did && did !== REFRESH_ASKED))) { refreshNow('click'); return; }
         REFRESH_ASKED = ''; freshSay_(ok);
       }
-      function rest(cb, skip) { if (REFRESH_ASKED) did = REFRESH_ASKED = openTab_(); refreshTab_(!!REFRESH_ASKED, cb, skip); }
+      function rest(cb, skip) { if (REFRESH_ASKED) did = REFRESH_ASKED = PANE; refreshTab_(!!REFRESH_ASKED, cb, skip); }
+
+      function view() {
+        if (REFRESH_ASKED || trigger === 'auto' || trigger === 'standby' || Date.now() - KEEP.lastFull >= VIEW_OLD_MS) loadKind_('dash', function (ok) { rest(function (r) { end(ok && r); }, 'dash'); });
+        else rest(end);
+      }
       if (typeof google === 'undefined' || !google.script || !google.script.run) { end(false); return; }
+      if (READONLY) { view(); return; }
       google.script.run
         .withSuccessHandler(function (res) {
           if (seq !== REFRESH_SEQ || WIPED) return;
@@ -3215,7 +3356,7 @@
 
           if (res.today) { TODAY = res.today; TODAY_AT = Date.now(); AS_OF.feed = feedAt_(); }
           if (res.todayEval) { TODAY_EVAL = res.todayEval; try { renderTodayEval(); } catch (eTe) {   } }
-          try { renderStamp_(); renderHomeLive(); } catch (e3) {   }
+          try { carryAsOf_(); renderStamp_(); renderHomeLive(); } catch (e3) {   }
           var fed = refreshStampOk_(res, DIAG.feed);
           rest(function (ok) { end(fed && ok); });
         })
@@ -3223,15 +3364,12 @@
         .withFailureHandler(function (e) {
           if (seq !== REFRESH_SEQ) return;
           if (!e || e.reason !== 'readonly') { end(false); return; }
-
-          READONLY = true;
-          if (REFRESH_ASKED || Date.now() - KEEP.lastFull >= AUTO_REFRESH_MS) loadKind_('dash', function (ok) { rest(function (r) { end(ok && r); }, 'dash'); });
-          else rest(end);
+          READONLY = true; view();
         })
         .refreshFeedNow(manual);
     }
-    function nowHHMM_() {
-      var d = new Date();
+    function nowHHMM_(ms) {
+      var d = new Date(ms || Date.now());
       return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
     }
 
@@ -3241,15 +3379,16 @@
       var a = document.getElementById('carePredict');
       var b = document.getElementById('careToday');
       var c = document.getElementById('careDiaper');
+      var d2 = document.getElementById('careNextDiaper');
       var note = document.getElementById('careNote');
-      if (!a || !b || !c) return;
+      if (!a || !b || !c || !d2) return;
       var p = PRED || {};
       if (disabled) disabled.hidden = (p.enabled !== false);
-      if (p.enabled === false) { a.innerHTML = ''; b.innerHTML = ''; c.innerHTML = ''; if (note) note.textContent = ''; return; }
+      if (p.enabled === false) { d2.innerHTML = '<div class="empty">予測の表示は停止中です。</div>'; a.innerHTML = ''; b.innerHTML = ''; c.innerHTML = ''; if (note) note.textContent = ''; return; }
 
       var hasAny = !!(p.nextFeed || p.nextPee || (p.avg && p.avg.n));
       if (empty) empty.hidden = hasAny;
-      if (!hasAny) { a.innerHTML = ''; b.innerHTML = ''; c.innerHTML = ''; if (note) note.textContent = ''; return; }
+      if (!hasAny) { d2.innerHTML = '<div class="empty">おむつの記録がまだありません。</div>'; a.innerHTML = ''; b.innerHTML = ''; c.innerHTML = ''; if (note) note.textContent = ''; return; }
 
       var cards = [];
       var nf = p.nextFeed;
@@ -3275,24 +3414,25 @@
       if (pm && typeof pm.ml === 'number') {
         cards.push(careCard('つぎに作る量', pm.ml + ' mL', careSub([prepReasonText(pm), '残しても大丈夫です']), 'ok'));
       }
-      var pe = p.nextPee;
+      a.innerHTML = cards.join('');
+      var dc = [], pe = p.nextPee;
       if (pe) {
-        cards.push(careCard('つぎのおしっこ', careTime(pe.minutes, (pe.absMinutes || 0) >= 1440 ? 1 : 0),
+        dc.push(careCard('つぎのおしっこ', careTime(pe.minutes, (pe.absMinutes || 0) >= 1440 ? 1 : 0),
           careSub([CARE_SOURCE_TEXT[pe.source] || CARE_CONF_TEXT[pe.confidence],
                    pe.intervalMin ? 'およそ ' + pe.intervalMin + ' 分間隔' : '']),
           pe.source === 'reference' ? 'unknown' : 'ok'));
       }
       var po = p.nextPoop;
       if (po && po.q50 != null) {
-        cards.push(careCard('つぎのうんち',
+        dc.push(careCard('つぎのうんち',
           careTime(po.q25, Math.floor((po.absQ25 || 0) / 1440)) + '〜' + careTime(po.q75, Math.floor((po.absQ75 || 0) / 1440)),
           careSub(['まんなかは ' + careTime(po.q50, po.dayOffsetQ50),
                    po.peakBand ? careTime(po.peakBand.fromMin, 0) + '〜' + careTime(po.peakBand.toMin, 0) + ' が多め' : '']),
           'ok'));
       } else if (po) {
-        cards.push(careCard('つぎのうんち', '—', 'まだ記録が少なめです（4 回ぶんたまると出せます）', 'unknown'));
+        dc.push(careCard('つぎのうんち', '—', 'まだ記録が少なめです（4 回ぶんたまると出せます）', 'unknown'));
       }
-      a.innerHTML = cards.join('');
+      d2.innerHTML = dc.join('');
 
       var t = p.todayTotal || {};
       var av = p.avg || {};
@@ -3562,17 +3702,17 @@
         .withSuccessHandler(function (res) {
           if (res && res.ok) settle(res, ''); else settle(null, PLAN_REASON_TEXT[(res && res.reason) || 'unavailable'] || PLAN_REASON_TEXT.unavailable);
         })
-        .withFailureHandler(function (e) { settle(null, e && e.reason === 'readonly' ? PLAN_REASON_TEXT.write_forbidden : unsure); });
+        .withFailureHandler(function (e) { settle(null, e && e.reason === 'readonly' ? PLAN_REASON_TEXT.write_forbidden : e && e.reason === 'limited' ? PLAN_REASON_TEXT.rate_limited : unsure); });
       runner[fnName].apply(runner, args);
     }
 
-    function planNotice(text, isErr) {
+    function planNotice(text, isErr, ms) {
       var m = el('planMsg');
       if (!m || (planErr && !isErr)) return;
       clearTimeout(PLAN_OK_TIMER);
       m.className = 'form-msg' + (isErr ? ' err' : (isErr === false ? ' ok' : ''));
       m.textContent = text;
-      if (isErr === false) PLAN_OK_TIMER = setTimeout(function () { m.textContent = ''; }, 5000);
+      if (isErr === false) PLAN_OK_TIMER = setTimeout(function () { m.textContent = ''; }, ms || 5000);
     }
 
     function planSent_(sent) {
@@ -3605,9 +3745,11 @@
           try { renderPlan(); } catch (e0) {   }
           try { renderHomePlan(); } catch (e1) {   }
         }
+        if (reason === 'limited' && !done) planNotice('保存しました。一覧に出るのは ' + restEnd_('plan') + ' ごろです', false, 12000);
         end(false);
       }
       if (planBusy) { end(true); return; }
+      if (resting_('plan')) { fail('limited'); return; }
       if (!(window.google && google.script && google.script.run)) { fail('unavailable'); return; }
       var at = todayISOLocal() + ' ' + nowHHMM_();
       var seq = planSeq, ask = ++planAsk;
@@ -3616,7 +3758,7 @@
         .withSuccessHandler(function (b) {
           if (WIPED) { end(false); return; }
           if (seq !== planSeq || ask < planGot) { end(true); return; }
-          if (!b || !b.ok) { fail((b && b.reason) || 'unavailable'); return; }
+          if (!b || !b.ok) { restIf_('plan', b && b.reason); fail(resting_('plan') ? 'limited' : (b && b.reason) || 'unavailable'); return; }
           planGot = ask;
           PLAN = b; PLAN_AT = Date.now();
           var listed = (b.plans || []).concat(b.memos || []).map(function (x) { return x.id; });
@@ -3626,7 +3768,7 @@
           try { drawPlan_(); } catch (e) {   }
           renderStamp_(); end(true);
         })
-        .withFailureHandler(function () { if (seq !== planSeq) end(true); else fail('unavailable'); })
+        .withFailureHandler(function (e) { restIf_('plan', e && e.reason); if (seq !== planSeq) end(true); else fail(resting_('plan') ? 'limited' : 'unavailable'); })
         .listCareBoard();
     }
     function planBtn(label, act, attrs) {
@@ -3636,7 +3778,7 @@
       var b = PLAN || {};
       var loading = el('planLoading');
       if (!b.ok) {
-        if (loading) { loading.hidden = false; loading.textContent = PLAN_REASON_TEXT[b.reason] || PLAN_REASON_TEXT.unavailable; }
+        if (loading) { loading.hidden = false; loading.textContent = b.reason === 'limited' ? restText_('plan') : PLAN_REASON_TEXT[b.reason] || PLAN_REASON_TEXT.unavailable; }
         return;
       }
       if (loading) loading.hidden = true;
@@ -3782,7 +3924,7 @@
       return n > 0 ? '最大 ' + n + ' 分後' : '次の定期の取り込み';
     }
 
-    var HOME_TAB_NAME = { 'tab-milk': 'ミルク・おむつ', 'tab-sleep': '睡眠', 'tab-gina': '評価', 'tab-care': '予定・メモ' };
+    var HOME_TAB_NAME = { 'tab-milk': 'ミルク', 'tab-diaper': 'おむつ', 'tab-sleep': '睡眠', 'tab-gina': '評価', 'tab-care': '予定・メモ' };
 
     function nextChip(tab, label, value, subs) {
       return '<button type="button" class="next-chip" data-goto="' + tab + '">'
@@ -3816,7 +3958,7 @@
         nextChip('tab-milk', ['つぎの', 'ミルク'],
           nf ? careTime(nf.minutes, (nf.absMinutes || 0) >= 1440 ? 1 : 0) : '—',
           [off ? '予測の表示は停止中' : (nf ? 'ごろ（見通し）' : 'まだ記録が少なめです'), lastFeedText(t)]),
-        nextChip('tab-milk', ['つぎの', 'おしっこ'],
+        nextChip('tab-diaper', ['つぎの', 'おしっこ'],
           pe ? careTime(pe.minutes, (pe.absMinutes || 0) >= 1440 ? 1 : 0) : '—',
           [off ? '予測の表示は停止中' : (pe ? 'ごろ（見通し）' : 'まだ記録が少なめです')]),
 
@@ -3877,46 +4019,28 @@
 
       var t = TODAY_EVAL || {};
       var pend = (t.ok && t.mode === 'yesterday' && t.date && t.date !== d.date)
-        ? '。' + shortDate(t.date) + ' の分は朝 ' + todayEvalHour(t.nightSettle) + 'に確定します（速報は上）' : '';
+        ? '。' + shortDate(t.date) + ' の分は朝 ' + todayEvalHour(t.nightSettle) + 'に確定します（とちゅうの点は「今日のとちゅう」）' : '';
       return '評価は 1 日ごと（その日 0 時〜24 時の記録）で、翌朝 ' + todayEvalHour(t.nightSettle) + 'に確定します。最新の評価は '
         + shortDate(d.date) + ' の記録です' + (n == null ? '' : (n <= 0 ? '（今日）' : '（' + n + ' 日前）')) + pend;
     }
     function renderEvalAsOf() {
-      var s = evalAsOfText();
-      ['evalAsOf', 'ginaAsOf'].forEach(function (id) { var e = el(id); if (e) e.textContent = s; });
+      var e = el('evalAsOf'); if (e) e.textContent = evalAsOfText();
     }
 
+    function homePlanText(b) {
+      if (!b || !b.ok) return '';
+      var next = (b.plans || []).filter(function (x) { return x.status === 'open'; }).map(function (x) { return shortDate(x.date) + ' ' + x.title; })
+        .concat(((b.calendar && b.calendar.items) || []).filter(function (it) { return it.status === 'open' && (it.phase === 'now' || it.phase === 'soon'); }).map(function (it) { return it.label; }));
+      var memos = (b.memos || []).filter(function (m) { return MEMO_KIND_JA[m.kind]; }).length;
+      return [next.length ? next[0] + (next.length > 1 ? ' ほか ' + (next.length - 1) + ' 件' : '') : '', memos ? 'メモ ' + memos + ' 件' : ''].filter(Boolean).join('・');
+    }
     function renderHomePlan() {
       var box = el('homePlan');
       if (!box) return;
-      var b = PLAN;
-      var h = [];
-      if (!b) {
-        h.push('<p class="settings-note" style="margin-top:10px">読み込んでいます</p>');
-      } else if (!b.ok) {
-        h.push('<p class="settings-note" style="margin-top:10px">' + escHtml(PLAN_REASON_TEXT[b.reason] || PLAN_REASON_TEXT.unavailable) + '</p>');
-      } else {
-        var rows = [];
-        (b.plans || []).filter(function (x) { return x.status === 'open'; }).slice(0, 3).forEach(function (x) {
-          rows.push('<li class="plan-item"><div class="plan-main"><div class="plan-title"><span class="plan-time">'
-            + escHtml(shortDate(x.date)) + '</span>' + escHtml(x.title) + '</div></div></li>');
-        });
-        ((b.calendar && b.calendar.items) || []).filter(function (it) {
-          return it.status === 'open' && (it.phase === 'now' || it.phase === 'soon');
-        }).slice(0, 2).forEach(function (it) {
-          rows.push('<li class="plan-item"><div class="plan-main"><div class="plan-title">' + escHtml(it.label) + '</div>'
-            + '<div class="plan-meta">' + escHtml(it.timing) + '</div></div></li>');
-        });
-        h.push(rows.length ? '<ul class="plan-list">' + rows.join('') + '</ul>'
-          : '<p class="settings-note" style="margin-top:10px">近い予定はありません。</p>');
-        var byKind = { shopping: 0, todo: 0, stock: 0 };
-        (b.memos || []).forEach(function (m) { if (byKind[m.kind] != null) byKind[m.kind]++; });
-        var memoLine = ['shopping', 'todo', 'stock'].filter(function (k) { return byKind[k]; })
-          .map(function (k) { return MEMO_KIND_JA[k] + ' ' + byKind[k] + ' 件'; }).join('・');
-        h.push('<p class="settings-note">' + (memoLine ? 'メモ: ' + escHtml(memoLine) : 'メモはまだありません。') + '</p>');
-      }
-      h.push('<p class="home-go"><button type="button" class="eye-btn" data-goto="tab-care">予定・メモを開く</button></p>');
-      box.innerHTML = h.join('');
+      var t = homePlanText(PLAN);
+      box.hidden = !t;
+      box.innerHTML = t ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="hp-t">' + escHtml(t)
+        + '</span><span class="u-sr">（予定・メモへ移る）</span><span aria-hidden="true">›</span>' : '';
     }
 
     function renderHomeLive() {
@@ -3927,13 +4051,13 @@
       try { renderFeedNotice(); } catch (e8) {   }
     }
     function setupHome() {
-      var panel = el('tab-home');
-      if (!panel || !panel.addEventListener) return;
-      panel.addEventListener('click', function (e) {
+      el('app').addEventListener('click', function (e) {
         var b = e.target && e.target.closest ? e.target.closest('[data-goto]') : null;
-        if (!b) return;
-        activateTab(b.getAttribute('data-goto'), true);
-        try { window.scrollTo(0, 0); } catch (e2) {   }
+        if (b) activateTab(b.getAttribute('data-goto'), true);
+      });
+      el('stBack').addEventListener('click', function () {
+        activateTab('tab-home', true);
+        var b = el('wd-baby'); if (b && !b.hidden) b.focus();
       });
     }
 
@@ -3942,6 +4066,7 @@
 
       function back() {
         if (document.hidden) return;
+        verCheck_();
         renderHomeLive();
         if (Date.now() - LAST_REFRESH_AT >= RETURN_REFRESH_MS) { try { refreshNow('visible'); } catch (e2) {   } }
       }
@@ -3951,29 +4076,15 @@
         window.setInterval(function () {
           if (document.hidden) return;
           renderHomeLive();
-
-          var dueKey = todayEvalDue_();
-          if (dueKey && Date.now() - LAST_REFRESH_AT >= 120000) { SETTLE_TRIED[dueKey] = true; try { refreshNow('settle'); } catch (e3) {   } }
-
-          else if (!KEEP.on && Date.now() - LAST_REFRESH_AT >= AUTO_REFRESH_MS) { try { refreshNow('auto'); } catch (e4) {   } }
         }, 60000);
+        window.setInterval(autoTick_, AUTO_TICK_MS);
       }
     }
 
-    var SETTLE_TRIED = {};
-    function todayEvalDue_() {
-      var t = TODAY_EVAL || {};
-      if (!t.ok || t.gated || !t.axes) return null;
-      var now = nowHHMM_();
-      var hit = null;
-      t.axes.some(function (a) {
-        if (a.state !== 'pending' || !/^\d{2}:\d{2}$/.test(String(a.settleAt || '')) || now < a.settleAt) return false;
-        var k = String(t.date || '') + ':' + a.key + ':' + a.settleAt;
-        if (SETTLE_TRIED[k]) return false;
-        hit = k;
-        return true;
-      });
-      return hit;
+    function autoTick_() {
+      if (document.hidden || Date.now() - LAST_REFRESH_AT < AUTO_REFRESH_MS + AUTO_MARGIN_MS) return;
+      if (KEEP.on && standbyExpired_()) return;
+      try { refreshNow(KEEP.on ? 'standby' : 'auto'); } catch (e) {   }
     }
 
     var GROWTH = null;
@@ -3984,7 +4095,7 @@
     var GR_RANGE_JA = { '4w': '直近4週', '8w': '直近8週', all: '全期間' };
     var GR_UNIT_JA = { day: '日ごと', week: '週ごと' };
     var GR_PREF_KEY = { range: 'gina.growth.range', unit: 'gina.growth.unit' };
-    var GR_WIRED = false, GR_THEME_STALE = false;
+    var GR_WIRED = false;
     var GR_TILES = [
       { key: 'perFeedMedianMl', label: '1回の量（中央値）', kind: 'ml' },
       { key: 'perFeedMaxMl', label: '1回の最大', kind: 'ml' },
@@ -4098,10 +4209,8 @@
     }
 
     function renderGrowthCharts() {
-      var box = el('growthCharts'), msg = el('growthChartsMsg'), panel = el('tab-milk');
+      var box = el('growthCharts'), msg = el('growthChartsMsg');
       if (!box || !GROWTH) return;
-
-      if (panel && panel.hidden) { GR_THEME_STALE = true; return; }
       slDestroy(growthCharts); growthCharts = [];
       var pts = grPoints();
       var keys = ['perFeedMedianMl', 'perFeedMaxMl', 'nightGapMaxMin', 'dayGapMedianMin', 'sittings', 'dailyMl'];
@@ -4166,11 +4275,8 @@
           })
         }));
       });
-      GR_THEME_STALE = false;
     }
-    function grRedraw() {
-      try { renderGrowthCharts(); } catch (e) {   }
-    }
+    function grRedraw() { draw_('growth'); }
 
     function setupGrowthControls() {
       if (GR_WIRED) return;
@@ -4193,17 +4299,7 @@
       }
       wire('growthRangeSeg', 'data-range', function (v) { GR_RANGE = v; grPrefSet('range', v); });
       wire('growthUnitSeg', 'data-unit', function (v) { GR_UNIT = v; grPrefSet('unit', v); });
-
-      var panel = el('tab-milk');
-      function redrawTheme() {
-        if (!GROWTH || !panel) return;
-        if (panel.hidden) { GR_THEME_STALE = true; return; }
-        grRedraw();
-      }
-      document.addEventListener('gina:theme', redrawTheme);
-      if (panel && typeof MutationObserver === 'function') {
-        new MutationObserver(function () { if (!panel.hidden && GR_THEME_STALE) redrawTheme(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-      }
+      document.addEventListener('gina:theme', grRedraw);
     }
     function renderGrowthAll() {
       setupGrowthControls();
@@ -4220,7 +4316,7 @@
       var FAIL = '成長の記録を読み込めませんでした';
       function show(text) { if (st) { st.hidden = false; st.textContent = text; } if (body) body.hidden = true; }
       function again(text, ok) { if (quiet) { done(!!ok); return; } growthLoaded = false; GROWTH = null; show(text); if (done) done(!!ok); }
-      if (!quiet) show('読み込んでいます');
+      if (!quiet && !(st && st.textContent)) show('読み込んでいます');
       if (!(window.google && google.script && google.script.run)) { again(FAIL); return; }
       google.script.run
         .withSuccessHandler(function (p) {
@@ -4235,7 +4331,7 @@
             renderStamp_(); if (done) done(true);
           } catch (e) { again(FAIL); }
         })
-        .withFailureHandler(function () { again(FAIL); })
+        .withFailureHandler(function (e) { restIf_('growth', e && e.reason); again(resting_('growth') ? restText_('growth') : FAIL); })
         .feedGrowth();
     }
 
@@ -4250,7 +4346,7 @@
     var SL_PREF_KEY = { range: 'gina.sleep.range', unit: 'gina.sleep.unit' };
 
     var SL_PREDICT_MIN_NIGHTS = 5, SL_TREND_MIN_DAYS = 10;
-    var SL_WIRED = false, SL_THEME_STALE = false;
+    var SL_WIRED = false;
     var SL_KIND_JA = { primary: '論文で確認', secondary: '二次資料', gina: 'ジーナ式', app: 'このアプリの参考値' };
     var SL_INS_KIND_JA = { trend: '傾向', pattern: 'パターン', gina: 'ジーナ式', reference: '目安' };
 
@@ -4655,7 +4751,6 @@
           tip(o, { label: function (c) { return c.dataset.label + ' ' + slDur(c.parsed.y); } });
         })
       }));
-      SL_THEME_STALE = false;
     }
 
     var SL_FC_CARDS = [
@@ -4679,7 +4774,7 @@
             + '）を延ばしたものです。体調や成長の節目で変わります。</p>'
             + '<div class="chart-box"><canvas id="' + c.id + '" role="img" aria-label="' + escHtml(c.name + 'の、直近8週の週平均と、これから4週の見通し（推定）') + '"></canvas></div>';
         }
-        return '<div class="chart-card"><h3>' + escHtml(c.name) + '</h3>' + body + '</div>';
+        return '<div class="chart-card"><h4>' + escHtml(c.name) + '</h4>' + body + '</div>';
       }).join('');
       if (!window.Chart) return;
       applyChartDefaults();
@@ -4748,11 +4843,11 @@
         });
       });
       s += '</svg>';
-      box.innerHTML = '<h3>直近' + rows.length + '日（新しい日が上）</h3>' + s + '<p class="sl-legend"><span class="sl-sw n"></span>夜<span class="sl-sw d"></span>昼寝<span class="sl-sw o"></span>寝ている途中</p>';
+      box.innerHTML = '<h4>直近' + rows.length + '日（新しい日が上）</h4>' + s + '<p class="sl-legend"><span class="sl-sw n"></span>夜<span class="sl-sw d"></span>昼寝<span class="sl-sw o"></span>寝ている途中</p>';
     }
 
     function slRedraw() {
-      try { renderSleepCharts(); } catch (e) {   }
+      draw_('sleep');
       try { renderSleepRhythm(); } catch (e2) {   }
     }
 
@@ -4777,18 +4872,7 @@
       }
       wire('sleepRangeSeg', 'data-range', function (v) { SL_RANGE = v; slPrefSet('range', v); });
       wire('sleepUnitSeg', 'data-unit', function (v) { SL_UNIT = v; slPrefSet('unit', v); });
-
-      var panel = el('tab-sleep');
-      function redrawTheme() {
-        if (!SLEEP || !panel) return;
-        if (panel.hidden) { SL_THEME_STALE = true; return; }
-        slRedraw();
-        try { renderSleepForecast(); } catch (e) {   }
-      }
-      document.addEventListener('gina:theme', redrawTheme);
-      if (panel && typeof MutationObserver === 'function') {
-        new MutationObserver(function () { if (!panel.hidden && SL_THEME_STALE) redrawTheme(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-      }
+      document.addEventListener('gina:theme', function () { if (SLEEP) { slRedraw(); draw_('forecast'); } });
     }
     function renderSleepAll() {
       setupSleepControls();
@@ -4799,22 +4883,11 @@
 
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { if (SLEEP) slDrawCharts(); });
     }
-    function slDrawCharts() {
-      try { renderSleepCharts(); } catch (e) {   }
-      try { renderSleepForecast(); } catch (e2) {   }
-    }
+    function slDrawCharts() { draw_('sleep', 'forecast'); }
 
     function watchFonts() {
       if (!(document.fonts && document.fonts.addEventListener)) return;
-      document.fonts.addEventListener('loadingdone', function () {
-        var sp = el('tab-sleep'), gp = el('tab-gina'), mp = el('tab-milk');
-        if (GROWTH) { if (mp && !mp.hidden) grRedraw(); else GR_THEME_STALE = true; }
-        if (SLEEP) { if (sp && !sp.hidden) slDrawCharts(); else SL_THEME_STALE = true; }
-        if (chartsDrawn) {
-          if (gp && !gp.hidden) { try { renderCharts(); } catch (e) {   } }
-          else { try { charts.forEach(function (c) { c.destroy(); }); } catch (e2) {   } charts = []; chartsDrawn = false; }
-        }
-      });
+      document.fonts.addEventListener('loadingdone', function () { draw_('gina', 'growth', 'sleep', 'forecast'); });
     }
 
     function loadSleepTab() {
@@ -4824,12 +4897,12 @@
       loadKind_('sleep', function (ok) {
         if (SLEEP) return;
         sleepLoaded = false;
-        show(ok ? '睡眠の記録がまだありません。ぴよログで『寝る』『起きる』を記録すると表示されます' : '睡眠のデータを読み込めませんでした');
+        show(ok ? '睡眠の記録がまだありません。ぴよログで『寝る』『起きる』を記録すると表示されます' : resting_('sleep') ? restText_('sleep') : '睡眠のデータを読み込めませんでした');
       });
     }
 
     var FOOD = null, foodSaved = '', foodAt = 0, foodStageSel = null, foodQueue = [], foodBusy = false, foodErr = '', foodSeq = 0, foodPrior = false, foodSeenKeep = {}, foodFails = [], foodDrawn = false;
-    var CAL = null, calAt = 0, calSel = null, calKind = 'all', calSeq = 0, calWant = '';
+    var CAL = null, calAt = 0, calSel = null, calKind = 'all', calSeq = 0, calWant = '', calDirty = false;
     var FC_STALE_MS = 300000;
     var FC_REASON = {
       hidden: 'この画面は、登録した人だけに表示します', read_only: 'この画面は、登録した人だけに表示します',
@@ -4839,8 +4912,14 @@
       no_dates: '日付の行が見つかりませんでした。エクスポートの文を最初から貼ると読み取れます',
       no_food_lines: '離乳食の記録は見つかりませんでした', no_foods: '離乳食の記録はありましたが、食べものの名前は読み取れませんでした', capacity_food: '記録が上限に達しています'
     };
-    function fcReason(r, other) { return FC_REASON[r] || other || '読み込めませんでした。開き直すともう一度読み込みます'; }
-    function fcRun(name, args, ok, ng) {
+    function fcReason(r, other) { return r === 'limited' ? restText_('food') : FC_REASON[r] || other || '読み込めませんでした。開き直すともう一度読み込みます'; }
+    function fcRun(name, args, ok, no) {
+      var kind = { weaning: 'food', calendarMonth: 'cal' }[name];
+      function ng(r) {
+        if (kind) restIf_(kind, r);
+        no(kind && r === 'rate_limited' ? 'limited' : !kind && r === 'limited' ? 'rate_limited' : r);
+      }
+      if (kind && resting_(kind)) { no('limited'); return; }
       if (!(window.google && google.script && google.script.run)) { ng('unavailable'); return; }
       var r = google.script.run
         .withSuccessHandler(function (res) { if (WIPED) return; if (res && res.ok) ok(res); else ng((res && res.reason) || 'unavailable'); })
@@ -4855,7 +4934,7 @@
       if (foodBusy) { end(true); return; }
       if (!done && FOOD && Date.now() - foodAt < FC_STALE_MS) return;
       var at = feedAt_();
-      if (!FOOD) fcState('foodState', 'foodBody', '読み込んでいます');
+      if (!FOOD && !el('foodState').textContent) fcState('foodState', 'foodBody', '読み込んでいます');
       var seq = foodSeq;
       fcRun('weaning', [], function (b) { if (seq === foodSeq) { AS_OF.food = at; foodShow(b); foodSettle(); renderStamp_(); } end(true); }, function (r) { if (!FOOD) fcState('foodState', 'foodBody', fcReason(r)); end(false); });
     }
@@ -5041,12 +5120,16 @@
     }
     function calFocus() { var c = el('calGrid').querySelector('[data-day="' + calSel + '"]'); if (c) c.focus({ preventScroll: true }); }
 
-    function calStale() { CAL = null; delete AS_OF.cal; calSeq++; if (el('tab-cal').hidden === false) loadCalTab(); }
+    function calStale() {
+      calAt = 0; calSeq++; calDirty = true;
+      if (SEC_NEAR.indexOf('tab-cal') < 0) return;
+      loadKind_('cal', function () { if (calDirty && SEC_NEAR.indexOf('tab-cal') >= 0) loadKind_('cal'); });
+    }
     function loadCalTab(month, done) {
       var at = feedAt_(), WAIT = '読み込んでいます';
       if (month) calWant = month;
-      var seq = ++calSeq;
-      if (!CAL) fcState('calState', 'calBody', WAIT);
+      var seq = ++calSeq; calDirty = false;
+      if (!CAL) { if (!el('calState').textContent) fcState('calState', 'calBody', WAIT); }
       else if (!done) el('calTitle').textContent = WAIT;
       fcRun('calendarMonth', calWant ? [calWant] : [], function (c) {
         if (seq !== calSeq) { if (done) done(true); return; }
@@ -5063,7 +5146,7 @@
         if (done) done(false);
         if (quiet) return;
         calWant = CAL ? CAL.month : '';
-        if (!CAL) fcState('calState', 'calBody', fcReason(r)); else { renderCal(); el('calDay').textContent = fcReason(r); }
+        if (!CAL) fcState('calState', 'calBody', fcReason(r)); else { renderCal(); el('calDay').textContent = r === 'limited' ? '読み込みを休んでいます。' + restEnd_('cal') + ' を過ぎてから、もう一度月を送ると見られます' : fcReason(r); }
       });
     }
     function calMove(n) {
@@ -5151,94 +5234,379 @@
         + (d.sleepMin != null ? '<p class="settings-note">睡眠の合計は、この日の昼寝と夜（翌朝まで）を足したものです。</p>' : '');
     }
 
-    var TAB_IDS = ['tab-home', 'tab-status', 'tab-milk', 'tab-sleep', 'tab-cal', 'tab-gina', 'tab-care', 'tab-food', 'tab-settings'];
+    var PANES = { look: ['tab-home', 'tab-sleep', 'tab-gina', 'tab-care'], meal: ['tab-milk', 'tab-diaper', 'tab-food', 'tab-cal'],
+      set: ['wizEntry', 'advSettings', 'setTheme', 'setAvatar', 'setLock', 'setApp'] };
+    var PLAN_TABS = ['tab-home', 'tab-care'];
+    var PRIVATE_TABS = ['tab-food', 'tab-cal'];
+    var KIND_TAB = { sleep: 'tab-sleep', plan: 'tab-care', food: 'tab-food', cal: 'tab-cal' };
+    var VIEW_KEY = 'gina.dash.view', OLD_VIEW_KEY = 'gina.dash.tab', BACK_KEY = 'gina.dash.back', ORDER_KEY = 'gina.sections.v1';
+    var PANE = 'look', STATUS_OPEN = false;
+    var SEC_NEAR = [], SEC_SEEN = {};
+    var SEC_ORDER = PANES, SEC_EDIT = false, SEC_DRAG = null, SEC_LAST = '';
+    function paneOf_(id) {
+      if (Object.prototype.hasOwnProperty.call(PANES, id)) return id;
+      if (id === 'tab-status') return 'look';
+      if (id === 'tab-settings') return 'set';
+      return Object.keys(PANES).filter(function (p) { return p !== 'set' && PANES[p].indexOf(id) >= 0; })[0] || '';
+    }
 
-    var PLAN_TABS = ['tab-home', 'tab-gina', 'tab-care'];
-    var TAB_STORE_KEY = 'gina.dash.tab';
-    var activateTab = function () {   };
+    function secOff_(id) { return PRIVATE_TABS.indexOf(id) >= 0 && (READONLY || !!(TEMP && TEMP.reason === 'hidden')); }
 
-    var DATA_TABS = ['tab-home', 'tab-milk', 'tab-sleep', 'tab-cal', 'tab-gina', 'tab-care'];
-    var DATA_STORE_KEY = 'gina.dash.data';
+    function secOrderNormalize(saved, defs) {
+      var out = {};
+      Object.keys(defs).forEach(function (p) {
+        var got = saved && Array.isArray(saved[p]) ? saved[p] : [];
+        out[p] = got.filter(function (id, i) { return defs[p].indexOf(id) >= 0 && got.indexOf(id) === i; });
+        defs[p].forEach(function (id) { if (out[p].indexOf(id) < 0) out[p].push(id); });
+      });
+      return out;
+    }
+
+    function secOrderPut(list, id, target, after) {
+      var out = list.filter(function (x) { return x !== id; }), i = out.indexOf(target);
+      if (id === target || i < 0 || list.indexOf(id) < 0) return list.slice();
+      out.splice(i + (after ? 1 : 0), 0, id);
+      return out;
+    }
+    function loadSecOrder_() {
+      var v = null;
+      try { v = JSON.parse(window.localStorage.getItem(ORDER_KEY) || 'null'); } catch (e) { v = null; }
+      return secOrderNormalize(v, PANES);
+    }
+
+    function secUnits_(p) {
+      return SEC_ORDER[p].filter(function (id) {
+        var n = el(id);
+        return n && !secOff_(id) && !n.hidden && !(id === 'setLock' && el('lockHead').hidden);
+      });
+    }
+
+    function applySections_() {
+      var ends = { look: el('tab-status'), meal: null, set: el('setAccount') }, held = SEC_DRAG ? SEC_DRAG.id : '';
+      PANES.look.concat(PANES.meal).forEach(function (id) { el(id).hidden = secOff_(id) || (STATUS_OPEN && paneOf_(id) === 'look'); });
+      el('tab-status').hidden = !STATUS_OPEN;
+      el('calLink').hidden = secOff_('tab-cal');
+      Object.keys(ends).forEach(function (p) {
+        var box = p === 'set' ? el('tab-settings') : el('pane-' + p), next = ends[p];
+        SEC_ORDER[p].slice().reverse().forEach(function (id) {
+          var n = el(id);
+          if (id !== held && n.nextElementSibling !== next) box.insertBefore(n, next);
+          next = n;
+        });
+      });
+    }
+
+    function secIds_(p) { return p === 'set' ? ['tab-settings'] : (p === 'look' && STATUS_OPEN ? ['tab-status'] : SEC_ORDER[p].filter(function (id) { return !secOff_(id); })); }
+
+    function nearSections_() {
+      if (standbyFull_()) return [STATUS_OPEN ? 'tab-status' : 'tab-home'];
+      var vh = window.innerHeight || 0;
+      return secIds_(PANE).filter(function (id) {
+        var r = el(id).getBoundingClientRect();
+        return r.bottom > -vh && r.top < vh * 2;
+      });
+    }
+
+    function syncNear_() {
+      if (SEC_EDIT || WIPED) return;
+      var now = nearSections_(), fresh = now.filter(function (id) { return SEC_NEAR.indexOf(id) < 0; });
+      SEC_NEAR = now;
+      fresh.forEach(function (id) { SEC_SEEN[id] = true; try { enterSection_(id); } catch (e) {   } });
+      drawFolds_();
+      renderStamp_();
+      if (fresh.length) refreshTab_(false);
+    }
+
+    function enterSection_(id) {
+      if (id === 'tab-status') renderStatus();
+      if (PLAN_TABS.indexOf(id) >= 0 && !planLoaded) { planLoaded = true; loadKind_('plan'); }
+      if (id === 'tab-sleep') {
+        if (!sleepLoaded) { sleepLoaded = true; loadSleepTab(); } else if (SL_DIRTY) showSleep_();
+      }
+      if (id === 'tab-milk' && !growthLoaded) { growthLoaded = true; loadKind_('growth'); }
+      if (id === 'tab-food') loadFoodTab();
+      if (id === 'tab-cal' && !CAL) loadKind_('cal');
+    }
+
+    function secLoaded_(k) {
+      if (!STARTED) return;
+      if (KIND_TAB[k]) el(KIND_TAB[k]).classList.remove('is-wait');
+      syncNear_();
+    }
+
+    function activateTab(target, focus) {
+      var pane = paneOf_(target), sec = target === pane ? '' : target;
+      if (!pane || secOff_(sec)) { pane = pane || 'look'; sec = ''; }
+      holdOff_(); jumpMenu_(false); secEdit_(false);
+      if (pane !== 'look' || (sec && sec !== 'tab-home')) boardEdit_(false);
+      PANE = pane; STATUS_OPEN = sec === 'tab-status';
+      Array.prototype.forEach.call(document.querySelectorAll('.tab-btn'), function (b) {
+        var on = b.getAttribute('data-tab') === pane;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus && !sec) b.focus();
+      });
+      Object.keys(PANES).forEach(function (p) { el('pane-' + p).hidden = p !== pane; });
+      applySections_();
+      try { window.sessionStorage.setItem(VIEW_KEY, STATUS_OPEN ? 'tab-status' : pane); } catch (e) {   }
+      SEC_NEAR = [];
+      if (sec && sec !== 'tab-status' && sec !== 'tab-settings') goSection_(sec, focus);
+      else { window.scrollTo(0, 0); if (STATUS_OPEN && focus) el('stBack').focus({ preventScroll: true }); }
+      syncNear_();
+      renderJump_();
+    }
+
+    function goSection_(id, focus) {
+      var h = el(id + '-h');
+      if (secUnits_(PANE)[0] === id) window.scrollTo(0, 0);
+      else { h.scrollIntoView({ block: 'start' }); holdOn_(h); }
+      if (focus) h.focus({ preventScroll: true });
+    }
+
+    var HOLD_AT_MS = 20000, HOLD = null;
+    function holdOff_() { if (HOLD) { HOLD.ro.disconnect(); clearTimeout(HOLD.t); HOLD = null; document.documentElement.style.overflowAnchor = ''; } }
+    function holdOn_(h) {
+      holdOff_();
+      if (!window.ResizeObserver) return;
+      document.documentElement.style.overflowAnchor = 'none';
+      HOLD = { y: window.scrollY, t: setTimeout(holdOff_, HOLD_AT_MS), ro: new ResizeObserver(function () {
+        if (!HOLD) return;
+
+        if (Math.abs(window.scrollY - HOLD.y) > 1 && window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1) { holdOff_(); return; }
+        h.scrollIntoView({ block: 'start' }); HOLD.y = window.scrollY; PLACE_AT = Date.now();
+      }) };
+      HOLD.ro.observe(el('pane-' + PANE));
+    }
+
+    function secEdit_(on) {
+      if (SEC_EDIT === !!on || (on && (STATUS_OPEN || standbyFull_()))) return;
+      if (on) { boardEdit_(false); holdOff_(); jumpMenu_(false); }
+      SEC_EDIT = !!on; SEC_DRAG = null;
+      document.documentElement.classList.toggle('sec-editing', SEC_EDIT);
+      Array.prototype.forEach.call(document.querySelectorAll('.sec-drag'), function (n) { n.classList.remove('sec-drag'); });
+      el('bdDone').hidden = !SEC_EDIT;
+      if (on) { el('bdHint').textContent = '右のつまみを上下に動かす'; window.scrollTo(0, 0); }
+      secMarks_(); renderJump_();
+      if (!on) { SEC_NEAR = []; syncNear_(); }
+      boardSay_(SEC_EDIT ? '並べ替え中です。上へ・下へのボタンでも動かせます' : '並べ替えを終えました');
+    }
+
+    function secFinish_() {
+      var id = SEC_LAST;
+      secEdit_(false);
+      var n = el(id); if (!n) return;
+      n.scrollIntoView({ block: 'start' });
+      var g = n.querySelector('.sec-grip'); if (g) g.focus({ preventScroll: true });
+      syncNear_();
+    }
+
+    function secMarks_() {
+      var ids = secUnits_(PANE);
+      ids.forEach(function (id, i) {
+        Array.prototype.forEach.call(el(id).querySelectorAll('.sec-up'), function (b) {
+          b.setAttribute('aria-disabled', (b.getAttribute('data-sec-move') === '-1' ? i === 0 : i === ids.length - 1) ? 'true' : 'false');
+        });
+      });
+    }
+    function secPut_(id, target, after) {
+      SEC_ORDER = Object.assign({}, SEC_ORDER);
+      SEC_ORDER[PANE] = secOrderPut(SEC_ORDER[PANE], id, target, after);
+      SEC_LAST = id;
+      try { window.localStorage.setItem(ORDER_KEY, JSON.stringify(SEC_ORDER)); } catch (e) {   }
+      applySections_(); secMarks_();
+      boardSay_(el(id).getAttribute('data-name') + ' を ' + (secUnits_(PANE).indexOf(id) + 1) + ' 番目へ動かしました');
+    }
+
+    function secStep_(id, dir) {
+      var ids = secUnits_(PANE), to = ids[ids.indexOf(id) + dir];
+      if (to) secPut_(id, to, dir > 0);
+    }
+
+    function secDragTo_(id, y) {
+      var ids = secUnits_(PANE), i = ids.indexOf(id);
+      function mid(n) { var r = el(n).getBoundingClientRect(); return (r.top + r.bottom) / 2; }
+      if (i > 0 && y < mid(ids[i - 1])) secPut_(id, ids[i - 1], false);
+      else if (i < ids.length - 1 && y > mid(ids[i + 1])) secPut_(id, ids[i + 1], true);
+    }
+    function setupSecEdit_() {
+      function unitOf(t) { var n = t && t.closest ? t.closest('.sec-grip, .sec-up') : null, u = n && n.closest('.set-sec, .tab-panel'); return u ? u.id : ''; }
+      el('app').addEventListener('click', function (e) {
+        var id = unitOf(e.target); if (!id) return;
+        var up = e.target.closest('.sec-up');
+        if (!up) { if (!SEC_EDIT) { SEC_LAST = id; secEdit_(true); } return; }
+        secStep_(id, Number(up.getAttribute('data-sec-move')));
+        up.focus({ preventScroll: true });
+      });
+      el('app').addEventListener('keydown', function (e) {
+        var dir = { ArrowUp: -1, ArrowDown: 1 }[e.key], g = e.target.closest ? e.target.closest('.sec-grip') : null;
+        if (!SEC_EDIT || !dir || !g) return;
+        e.preventDefault(); secStep_(unitOf(g), dir); g.focus({ preventScroll: true });
+      });
+      el('app').addEventListener('pointerdown', function (e) {
+        if (!SEC_EDIT || SEC_DRAG || !e.target.closest('.sec-grip') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        SEC_DRAG = { id: unitOf(e.target), p: e.pointerId };
+        el(SEC_DRAG.id).classList.add('sec-drag');
+      });
+      window.addEventListener('pointermove', function (e) { if (SEC_DRAG && SEC_DRAG.p === e.pointerId) secDragTo_(SEC_DRAG.id, e.clientY); });
+      function drop(e) { if (!SEC_DRAG || SEC_DRAG.p !== e.pointerId) return; el(SEC_DRAG.id).classList.remove('sec-drag'); SEC_DRAG = null; }
+      window.addEventListener('pointerup', drop);
+      window.addEventListener('pointercancel', drop);
+    }
+
+    var JUMP_IDLE_MS = 2000;
+    var JUMP_OPEN = false, JUMP_STILL = true, JUMP_TIMER = 0, NEAR_TIMER = 0;
+    var TOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+    var LIST_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';
+
+    function jumpMode(o) {
+      if (o.blocked || o.y < o.vh / 2) return '';
+      return o.open || o.focus || !o.still ? 'full' : 'small';
+    }
+    function typing_() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio)$/.test(a.type || ''); }
+
+    function noteSeen_() {
+      return ['foodMsg', 'planMsg'].some(function (id) {
+        var n = el(id), r = n && n.textContent ? n.getBoundingClientRect() : null;
+        return !!r && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+      });
+    }
+
+    function jumpHere_() {
+      var ids = secUnits_(PANE), here = ids[0];
+      ids.forEach(function (id) { if (el(id).getBoundingClientRect().top <= window.innerHeight * 0.4) here = id; });
+      return here;
+    }
+    function jumpTopOnly_() { return PANE === 'set' || STATUS_OPEN; }
+    function renderJump_() {
+      if (WIPED) return;
+      var box = el('jump'), btn = el('jumpBtn'), focus = false;
+      try { focus = document.activeElement === btn && btn.matches(':focus-visible'); } catch (e) { focus = false; }
+      var mode = jumpMode({ y: window.scrollY || 0, vh: window.innerHeight, still: JUMP_STILL, open: JUMP_OPEN, focus: focus,
+        blocked: standbyFull_() || BD_EDIT || SEC_EDIT || typing_() || !!document.querySelector('dialog[open]') || noteSeen_() });
+      if (!mode && JUMP_OPEN) { jumpMenu_(false); return; }
+      var was = box.getAttribute('data-mode') || '';
+      if (was !== mode) { box.setAttribute('data-mode', mode); box.classList.toggle('is-shrunk', was === 'full' && mode === 'small'); }
+      box.hidden = !mode;
+      box.classList.toggle('is-small', mode === 'small');
+      if (!mode) return;
+      var here = jumpTopOnly_() ? '' : jumpHere_(), name = here ? el(here).getAttribute('data-name') : 'いちばん上へ', shape = mode + here;
+      if (el('jumpName').textContent === name && box.getAttribute('data-shape') === shape) return;
+      box.setAttribute('data-shape', shape);
+      el('jumpName').textContent = name;
+      el('jumpIcon').innerHTML = !here ? TOP_ICON : mode === 'small' ? LIST_ICON : el(here + '-h').querySelector('svg').outerHTML;
+      el('jumpMore').hidden = !here;
+      if (here) btn.setAttribute('aria-label', 'いまは ' + name + '。見出しを選んで移る'); else btn.removeAttribute('aria-label');
+      if (here) btn.setAttribute('aria-expanded', JUMP_OPEN ? 'true' : 'false'); else btn.removeAttribute('aria-expanded');
+    }
+    function renderJumpMenu_() {
+      var here = jumpHere_();
+      el('jumpMenu').innerHTML = secUnits_(PANE).map(function (id) {
+        return '<button type="button" data-jump="' + id + '"' + (id === here ? ' aria-current="true"' : '') + '>' + el(id + '-h').querySelector('svg').outerHTML + escHtml(el(id).getAttribute('data-name')) + '</button>';
+      }).join('') + '<button type="button" data-jump="">' + TOP_ICON + 'いちばん上へ</button>';
+    }
+    function jumpMenu_(on) {
+      if (JUMP_OPEN === !!on) return;
+      JUMP_OPEN = !!on;
+      if (on) renderJumpMenu_();
+      el('jumpMenu').hidden = !on;
+      if (!jumpTopOnly_()) el('jumpBtn').setAttribute('aria-expanded', on ? 'true' : 'false');
+      renderJump_();
+      if (!on) return;
+      var cur = el('jumpMenu').querySelector('[aria-current]');
+      (cur || el('jumpBtn')).focus({ preventScroll: true });
+      if (cur) el('jumpMenu').scrollTop = Math.max(0, cur.offsetTop - 60);
+    }
+    function jumpTop_() {
+      holdOff_(); window.scrollTo(0, 0); syncNear_(); renderJump_();
+      var h = STATUS_OPEN ? el('stBack') : (PANE === 'set' ? el('pane-set-tab') : el(secUnits_(PANE)[0] + '-h'));
+      h.focus({ preventScroll: true });
+    }
+
+    var PLACE = null, PLACE_AT = 0, PLACE_OWN = !(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
+    function markPlace_() {
+      if (!PLACE_OWN) return;
+      var id = window.scrollY > 0 && !WIPED && !jumpTopOnly_() ? jumpHere_() : '';
+      PLACE = id ? { id: id, pane: PANE, y: window.scrollY, top: el(id).getBoundingClientRect().top } : null;
+    }
+    function fixPlace_() {
+      if (!PLACE || WIPED) return;
+      var d = PLACE.pane === PANE && !jumpTopOnly_() ? el(PLACE.id).getBoundingClientRect().top - PLACE.top : 0;
+
+      if (Math.abs(d) > 1 && Math.abs(window.scrollY - PLACE.y) <= 1 && JUMP_STILL && !HOLD && !SEC_EDIT && !BD_EDIT && Date.now() - VER_TOUCH > 1000) { PLACE_AT = Date.now(); window.scrollBy(0, d); }
+      markPlace_();
+    }
+    function setupJump_() {
+      if (PLACE_OWN && window.ResizeObserver) { var ro = new ResizeObserver(fixPlace_); Object.keys(PANES).forEach(function (p) { ro.observe(el('pane-' + p)); }); }
+
+      if (window.MutationObserver) ['foodMsg', 'planMsg'].forEach(function (id) { new MutationObserver(renderJump_).observe(el(id), { childList: true, characterData: true, subtree: true }); });
+      window.addEventListener('scroll', function () {
+        markPlace_();
+        if (Date.now() - PLACE_AT < 200) return;
+        JUMP_STILL = false; clearTimeout(JUMP_TIMER);
+        JUMP_TIMER = setTimeout(function () { JUMP_STILL = true; renderJump_(); }, JUMP_IDLE_MS);
+        renderJump_();
+        if (!NEAR_TIMER) NEAR_TIMER = setTimeout(function () { NEAR_TIMER = 0; syncNear_(); }, 150);
+      }, { passive: true });
+      window.addEventListener('resize', function () { syncNear_(); renderJump_(); });
+      ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { VER_TOUCH = Date.now(); holdOff_(); }, { passive: true, capture: true }); });
+      ['focusin', 'focusout'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(function () { if (!WIPED) renderJump_(); }, 0); }); });
+      el('jumpBtn').addEventListener('click', function () { if (jumpTopOnly_()) jumpTop_(); else if (JUMP_OPEN) close(); else jumpMenu_(true); });
+      el('jumpMenu').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-jump]'); if (!b) return;
+        var id = b.getAttribute('data-jump');
+        jumpMenu_(false);
+        if (!id) { jumpTop_(); return; }
+        goSection_(id, true); syncNear_(); renderJump_();
+      });
+      function close() { el('jumpBtn').focus({ preventScroll: true }); jumpMenu_(false); }
+      document.addEventListener('pointerdown', function (e) { if (JUMP_OPEN && !el('jump').contains(e.target)) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && JUMP_OPEN) close(); });
+      Array.prototype.forEach.call(document.querySelectorAll('.fold'), function (d) { d.addEventListener('toggle', function () { drawFolds_(); syncNear_(); }); });
+    }
+
+    var VER_TOUCH = 0, VER_AT = Date.now(), VER_RETRY_MS = 600000;
+
+    function verBusy_() {
+      return WIPED || document.hidden || BD_EDIT || SEC_EDIT || JUMP_OPEN || !!document.querySelector('dialog[open]') || foodBusy || foodQueue.length > 0 || planBusy > 0 || typing_() || hasDraft_();
+    }
+    function verCheck_() {
+      var m = document.querySelector('meta[name="gina-version"]'), mine = m ? m.getAttribute('content') : '', asked = VER_AT = Date.now();
+      if (!mine || mine === 'dev' || !window.fetch) return;
+      window.fetch('version.json?t=' + asked, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var v = j && typeof j.v === 'string' ? j.v : '', tried = null;
+        if (!v || v === mine || VER_TOUCH > asked || verBusy_()) return;
+        try { tried = JSON.parse(window.sessionStorage.getItem('gina.ver.tried') || 'null'); } catch (e) { tried = null; }
+        if (tried && tried.v === v && Date.now() - tried.at < VER_RETRY_MS) return;
+        try {
+          window.sessionStorage.setItem('gina.ver.tried', JSON.stringify({ v: v, at: Date.now() }));
+          if (!jumpTopOnly_()) window.sessionStorage.setItem(BACK_KEY, jumpHere_());
+        } catch (e2) { return; }
+        window.location.reload();
+      }).catch(function () {   });
+    }
+
     function setupTabs() {
-      var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-      var subs = Array.prototype.slice.call(document.querySelectorAll('.sub-btn'));
-      var subBar = document.querySelector('.subtabs');
-      var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
-      var lastData = 'tab-home';
-      try { var sd = window.sessionStorage.getItem(DATA_STORE_KEY); if (DATA_TABS.indexOf(sd) >= 0) lastData = sd; } catch (eD) {   }
-      function targetOf(b) { return b.getAttribute('data-group') === 'data' ? lastData : b.getAttribute('data-tab'); }
-      function activate(target, focus) {
-        if (TAB_IDS.indexOf(target) < 0) target = 'tab-home';
-        if (target !== 'tab-home') { try { boardEdit_(false); } catch (eBe) {   } }
-        var inData = DATA_TABS.indexOf(target) >= 0;
-        if (inData) {
-          lastData = target;
-          try { window.sessionStorage.setItem(DATA_STORE_KEY, target); } catch (eS2) {   }
-        }
-        btns.forEach(function (b) {
-          var isData = b.getAttribute('data-group') === 'data';
-          var on = isData ? inData : b.getAttribute('data-tab') === target;
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-          if (isData) b.setAttribute('aria-controls', lastData);
-          b.tabIndex = on ? 0 : -1;
-          if (on && focus && !inData) b.focus();
+      var list = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      SEC_ORDER = loadSecOrder_();
+      list.forEach(function (b, idx) {
+        b.addEventListener('click', function () { activateTab(b.getAttribute('data-tab')); });
+        b.addEventListener('keydown', function (e) {
+          var n = list.length, ni = { ArrowRight: (idx + 1) % n, ArrowDown: (idx + 1) % n, ArrowLeft: (idx - 1 + n) % n, ArrowUp: (idx - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+          if (ni == null) return;
+          e.preventDefault();
+          activateTab(list[ni].getAttribute('data-tab'), true);
         });
-        if (subBar) subBar.hidden = !inData;
-        subs.forEach(function (b) {
-          var on = b.getAttribute('data-tab') === target;
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-          b.tabIndex = on ? 0 : -1;
-          if (on && focus && inData) b.focus();
-        });
-        panels.forEach(function (p) { p.hidden = (p.id !== target); });
-        try { window.sessionStorage.setItem(TAB_STORE_KEY, target); } catch (eS) {   }
-        try { renderStamp_(); refreshTab_(false); } catch (eR) {   }
-        if (target === 'tab-status') { try { renderStatus(); } catch (eSt) {   } }
-        if (PLAN_TABS.indexOf(target) >= 0 && !planLoaded) {
-          planLoaded = true;
-          try { loadKind_('plan'); } catch (e) {   }
-        }
-        if (target === 'tab-sleep' && sleepLoaded && SL_DIRTY) { try { showSleep_(); } catch (eSd) {   } }
-        if (target === 'tab-sleep' && !sleepLoaded) {
-          sleepLoaded = true;
-          try { loadSleepTab(); } catch (e) {   }
-        }
-        if (target === 'tab-milk' && !growthLoaded) {
-          growthLoaded = true;
-          try { loadKind_('growth'); } catch (e) {   }
-        }
-
-        if (target === 'tab-food') { try { loadFoodTab(); } catch (e) {   } }
-        if (target === 'tab-cal' && !CAL) { try { loadKind_('cal'); } catch (e) {   } }
-        if (target === 'tab-gina' && !chartsDrawn) {
-          chartsDrawn = true;
-          try { renderCharts(); } catch (e) {   }
-        }
-      }
-      activateTab = activate;
-      function wire(list) {
-        list.forEach(function (b, idx) {
-          b.tabIndex = (b.getAttribute('aria-selected') === 'true') ? 0 : -1;
-          b.addEventListener('click', function () { activate(targetOf(b)); });
-          b.addEventListener('keydown', function (e) {
-            var n = list.length, ni = -1;
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') ni = (idx + 1) % n;
-            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ni = (idx - 1 + n) % n;
-            else if (e.key === 'Home') ni = 0;
-            else if (e.key === 'End') ni = n - 1;
-            else return;
-            e.preventDefault();
-            activate(targetOf(list[ni]), true);
-            try { list[ni].focus(); } catch (eF) {   }
-          });
-        });
-      }
-      wire(btns);
-      wire(subs);
+      });
+      setupSecEdit_();
+      setupJump_();
 
       var saved = null;
-      try { saved = window.sessionStorage.getItem(TAB_STORE_KEY); } catch (eG) { saved = null; }
-      activate(TAB_IDS.indexOf(saved) >= 0 ? saved : 'tab-home');
+      try {
+        var st = window.sessionStorage;
+        saved = st.getItem(BACK_KEY) || st.getItem(VIEW_KEY) || st.getItem(OLD_VIEW_KEY);
+        st.removeItem(BACK_KEY);
+      } catch (eG) { saved = null; }
+      try { activateTab(saved || 'look'); } catch (eR) { activateTab('look'); }
     }
 
     function startDashboard() {
@@ -5261,13 +5629,12 @@
       try { refreshNow('load'); } catch (e) {   }
       KEEP.lastFull = Date.now();
       el('refreshBtn').addEventListener('click', function () { refreshNow('click'); });
-
       setupSettings();
       try { setupTrend(); } catch (e) {   }
       try { setupPlan(); } catch (e) {   }
       try { setupHome(); } catch (e) {   }
       try { setupFood(); } catch (e) {   }
-      setupTabs();
+      try { setupTabs(); } catch (eS) {   }
       watchTheme();
       try { watchFonts(); } catch (e) {   }
       try { setupLiveRefresh(); } catch (e) {   }
@@ -5318,7 +5685,7 @@
       var inShell = !!(G && G.isNativeShell && G.isNativeShell(window));
       if (inShell && shellCaps_().indexOf('theme') < 0) {
 
-        ['themeHead', 'themeCard'].forEach(function (id) { var n = el(id); if (n) n.hidden = true; });
+        el('setTheme').hidden = true;
         return;
       }
       seg.addEventListener('click', function (e) {
@@ -5340,7 +5707,11 @@
       var show = !!(st && (st.available || st.enabled));
       head.hidden = card.hidden = !show;
       if (!show) return;
-      head.textContent = st.label + ' で開く';
+
+      var sec = el('setLock'), was = sec.getAttribute('data-name'), name = st.label + ' で開く';
+      sec.setAttribute('data-name', name);
+      el('lockTitle').textContent = name;
+      Array.prototype.forEach.call(head.querySelectorAll('[aria-label]'), function (b) { b.setAttribute('aria-label', b.getAttribute('aria-label').replace(was, name)); });
       note.textContent = st.enabled
         ? '使っています。アプリを開くたびに、' + st.label + ' で本人かどうかを確かめます。'
         : '使っていません。使うと、アプリを開くたびに ' + st.label + ' で本人かどうかを確かめます。';
@@ -5386,10 +5757,11 @@
     function appBack_() {
       var d = document.querySelector('dialog[open]');
       if (d) { d.close(); return true; }
+      if (JUMP_OPEN) { el('jumpBtn').focus({ preventScroll: true }); jumpMenu_(false); return true; }
+      if (SEC_EDIT) { secEdit_(false); return true; }
       if (document.documentElement.classList.contains('bd-editing')) { boardEdit_(false); return true; }
       if (document.documentElement.classList.contains('sb-peek')) { standbyPeek_(false); return true; }
-      var home = el('tab-home');
-      if (home && home.hidden) { activateTab('tab-home'); return true; }
+      if (PANE !== 'look' || STATUS_OPEN) { activateTab('look'); return true; }
       return false;
     }
     function setupAppBack() {
@@ -5445,21 +5817,22 @@
         var readAt = String((((p || {}).diag || {}).feed || {}).lastOkAt || '').slice(0, 16);
         if (readAt && readAt < feedAt_()) { KEEP.lastFull = prev; if (done) done(true); return; }
         applyPayload(p);
+        applySections_();
 
         [renderTodayBand, renderNextChips, renderTodayNumbers, renderEvalAsOf, renderDayBand,
           renderSummary, renderTodayEval, renderWeekKpi, renderCare, renderIntake, renderStamp_, renderBoard].forEach(function (f) { try { f(); } catch (e) {   } });
 
-        if (chartsDrawn && JSON.stringify(CHART) !== before) { if (el('tab-gina').hidden) chartsDrawn = false; else { try { renderCharts(); } catch (eCh) {   } } }
+        if (JSON.stringify(CHART) !== before) draw_('gina');
         if (done) done(true);
-      }, function () { if (done) done(false);   });
+      }, function (e) { restIf_('dash', e && e.reason); if (done) done(false);   });
     }
 
     var EXPIRED_AT = 0, EXPIRED_SINCE = 0, EXPIRED = false, WIPED = false;
 
     function hasDraft_(root) {
       return Array.prototype.some.call((root || el('app')).querySelectorAll('input, textarea, select'), function (f) {
-        if (f.tagName === 'SELECT') return Array.prototype.some.call(f.options, function (o) { return o.selected !== o.defaultSelected; }) && f.selectedIndex > 0;
-        if (f.type === 'checkbox' || f.type === 'radio') return f.checked !== f.defaultChecked;
+        if (f.tagName === 'SELECT') return Array.prototype.some.call(f.options, function (o) { return o.selected !== o.defaultSelected && (o.defaultSelected || f.selectedIndex > 0); });
+        if (f.type === 'checkbox' || f.type === 'radio') return false;
         return f.value !== f.defaultValue;
       });
     }
@@ -5510,8 +5883,8 @@
             if (standbyExpired_()) return;
             try { renderBoard(); } catch (eT) {   }
             standbyIdleCheck_();
-            if (Date.now() - KEEP.lastFull >= HOUR_MS) { loadKind_('dash'); return; }
-            if (Date.now() - LAST_REFRESH_AT >= AUTO_REFRESH_MS) { try { refreshNow('standby'); } catch (e3) {   } }
+            if (Date.now() - VER_AT >= HOUR_MS) verCheck_();
+            if (Date.now() - KEEP.lastFull >= HOUR_MS) loadKind_('dash');
           }, 20000);
         }
       } else {
@@ -5519,6 +5892,7 @@
         if (KEEP.timer) { window.clearInterval(KEEP.timer); KEEP.timer = null; }
       }
       renderStandClock_();
+      if (STARTED) syncNear_();
     }
 
     function standbyModel(t, pred, sleep, nowMin) {
@@ -6261,8 +6635,10 @@
         + '<p class="trend-note">' + escHtml('点は 1 回の記録、線は日ごとの真ん中の値' + (bdNum(normal) ? '、破線は平熱' : '') + '。この間の記録の幅 '
           + Math.min.apply(null, cs).toFixed(1) + '〜' + Math.max.apply(null, cs).toFixed(1) + '℃') + '</p></div>';
     }
-    var DT_GOTO = { sleep: ['tab-sleep', '睡眠の画面でもっと見る'], milk: ['tab-milk', 'ミルク・おむつの画面でもっと見る'], diaper: ['tab-milk', 'ミルク・おむつの画面でもっと見る'],
-      weight: ['tab-milk', 'ミルク・おむつの画面でもっと見る'], plan: ['tab-care', '予定・メモの画面を見る'], time: ['tab-milk', 'ミルク・おむつの画面でもっと見る'] };
+    var DT_GOTO = { sleep: ['tab-sleep', '睡眠をもっと見る'], milk: ['tab-milk', 'ミルクをもっと見る'], diaper: ['tab-diaper', 'おむつをもっと見る'],
+      weight: ['tab-milk', 'ミルクをもっと見る'], plan: ['tab-care', '予定・メモを見る'], time: ['tab-cal', 'カレンダーを見る'] };
+
+    function dtGoto_(cat) { var g = DT_GOTO[cat]; return g && secOff_(g[0]) ? DT_GOTO.milk : g; }
     function wdDetailHtml(id) {
       var now = tbNowMin(), t = TODAY || {}, m = standbyModel(t, PRED, SLEEP, now), h = [];
       var recentKey = { r_total: 'total', r_longest: 'longest', r_nap: 'nap', r_ml: 'ml', r_nightFeed: 'nightFeed' }[id];
@@ -6348,7 +6724,9 @@
     function boardSay_(t) { var n = el('freshLive'); if (n) n.textContent = t; }
     function boardEdit_(on) {
       if (BD_EDIT === !!on) return;
+      if (on) secEdit_(false);
       BD_EDIT = !!on;
+      if (on) el('bdHint').textContent = '長押しで移動・角のボタンで大きさ';
       if (!on) boardGestureEnd_(false);
       document.documentElement.classList.toggle('bd-editing', BD_EDIT);
       el('bdDone').hidden = !BD_EDIT;
@@ -6388,7 +6766,7 @@
       g.w = w; g.sy = window.scrollY || 0;
       var r = w.getBoundingClientRect();
       g.home = { l: r.left, r: r.right, t: r.top + g.sy, b: r.bottom + g.sy };
-      w.classList.add('wd-drag'); document.documentElement.classList.add('bd-drag'); el('toTop').hidden = true;
+      w.classList.add('wd-drag'); document.documentElement.classList.add('bd-drag'); renderJump_();
       (function edge() {
         if (BD_G !== g || !g.w) return;
         var d = g.y < 90 ? -8 : (g.y > window.innerHeight - 110 ? 8 : 0);
@@ -6449,36 +6827,28 @@
         boardSizeStep_(b.getAttribute('data-wd-size'), 0);
         try { b.focus({ preventScroll: true }); } catch (eF) {   }
       });
-      function finish() { boardEdit_(false); try { el('wdEdit').focus({ preventScroll: true }); } catch (eF) {   } }
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && BD_EDIT) finish(); });
+      function finish() {
+        if (SEC_EDIT) { secFinish_(); return; }
+        boardEdit_(false); try { el('wdEdit').focus({ preventScroll: true }); } catch (eF) {   }
+      }
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (BD_EDIT || SEC_EDIT)) finish(); });
       el('bdDone').addEventListener('click', finish);
 
       ['(min-width: 721px)', '(min-width: 1000px)'].forEach(function (q) {
         var m = window.matchMedia ? window.matchMedia(q) : null;
         if (m && m.addEventListener) m.addEventListener('change', function () { boardGestureEnd_(false); if (standbyFull_()) boardEdit_(false); applyBoardCfg_(); });
       });
-      var top = el('toTop'), hide = 0;
-      window.addEventListener('scroll', function () {
-        clearTimeout(hide);
-        top.hidden = standbyFull_() || !!(BD_G && BD_G.w) || document.documentElement.classList.contains('sb-peek') || (window.scrollY || 0) < window.innerHeight / 2;
-        hide = setTimeout(function () { top.hidden = true; }, 2000);
-      }, { passive: true });
-      top.addEventListener('click', function () {
-        boardEdit_(false);
-        window.scrollTo(0, 0);
-        top.hidden = true;
-      });
     }
     function openWdDetail(id) {
       var w = el('wd-' + id), dlg = el('wdDetail'); if (!w || !dlg) return;
       if (id === 'baby') {
-        try { activateTab('tab-status'); if (KEEP.on) standbyViewOk_(); renderBoard(); } catch (e) {   }
+        try { activateTab('tab-status', !standbyFull_()); if (KEEP.on) standbyViewOk_(); renderBoard(); } catch (e) {   }
         return;
       }
       el('wdDetailTitle').textContent = w.getAttribute('data-name');
       var hi = w.querySelector('.wd-ic img');
       if (hi) { hi = hi.cloneNode(false); hi.className = 'dt-ic'; el('wdDetailTitle').insertBefore(hi, el('wdDetailTitle').firstChild); }
-      var go = DT_GOTO[w.getAttribute('data-cat')], night = document.documentElement.classList.contains('sb-night');
+      var go = dtGoto_(w.getAttribute('data-cat')), night = document.documentElement.classList.contains('sb-night');
 
       el('wdDetailBody').innerHTML = wdDetailHtml(id)
         + ((go && !night) ? '<p class="dt-goto"><button type="button" class="eye-btn" data-dt-goto="' + go[0] + '">' + escHtml(go[1]) + ' ›</button></p>' : '');
@@ -6510,12 +6880,13 @@
           if (!b) return;
           close(dlg);
           if (KEEP.on) standbyPeek_(true);
-          try { activateTab(b.getAttribute('data-dt-goto'), true); window.scrollTo(0, 0); } catch (e2) {   }
+          try { activateTab(b.getAttribute('data-dt-goto'), true); } catch (e2) {   }
         });
       }
       if (ed) {
         el('wdEdit').addEventListener('click', function () { renderWdEdit(); try { ed.showModal(); } catch (e) { ed.setAttribute('open', ''); } });
         el('wdEditClose').addEventListener('click', function () { close(ed); });
+        el('wdEditMove').addEventListener('click', function () { close(ed); boardEdit_(true); try { el('wdGrid').scrollIntoView({ block: 'start' }); el('bdDone').focus({ preventScroll: true }); } catch (eM) {   } });
         el('wdEditReset').addEventListener('click', function () { setBoardCfg_(boardCfgNormalize(null, DEFAULT_WD_IDS)); });
         ed.addEventListener('click', function (e) {
           if (e.target === ed) { close(ed); return; }
@@ -6542,15 +6913,16 @@
 
     var STANDBY_VIEW = 'tab-home';
     function standbyViewOk_() {
-      var cur = (document.querySelector('.tab-panel:not([hidden])') || {}).id;
-      if (cur === 'tab-home' || cur === 'tab-status') { STANDBY_VIEW = cur; return true; }
-      return false;
+      if (PANE !== 'look') return false;
+      STANDBY_VIEW = STATUS_OPEN ? 'tab-status' : 'tab-home';
+      return true;
     }
     function standbyPeek_(on) {
       STANDBY_PEEK_AT = on ? Date.now() : 0;
-      if (!on) boardEdit_(false);
-      if (!on && KEEP.on) { try { activateTab(STANDBY_VIEW); } catch (eH) {   } }
+      if (!on) { boardEdit_(false); secEdit_(false); }
       document.documentElement.classList.toggle('sb-peek', !!on);
+      if (!on && KEEP.on) { try { activateTab(STANDBY_VIEW); } catch (eH) {   } }
+      else if (STARTED) syncNear_();
     }
     function standbyIdleCheck_() {
 
@@ -6560,9 +6932,9 @@
     var STANDBY_SLEEP_AT = 0;
     var SL_DIRTY = false;
     function showSleep_() {
-      SL_DIRTY = el('tab-sleep').hidden;
+      SL_DIRTY = PANE !== 'look' || el('tab-sleep').hidden || standbyFull_();
       if (SL_DIRTY) return;
-      sleepLoaded = true; el('sleepState').hidden = true; el('sleepBody').hidden = false;
+      sleepLoaded = true; el('tab-sleep').classList.remove('is-wait'); el('sleepState').hidden = true; el('sleepBody').hidden = false;
       renderSleepAll();
     }
 
@@ -6583,7 +6955,7 @@
           }
           end(ok);
         })
-        .withFailureHandler(function () { end(false);   })
+        .withFailureHandler(function (e) { restIf_('sleep', e && e.reason); end(false);   })
         .sleep();
     }
     function setupKeepAwake() {
@@ -6647,6 +7019,8 @@
       gis: 'Google のログイン部品を読み込めませんでした。通信を確かめて、もう一度試してください。',
       config: 'ログインの設定がまだです（OAuth クライアント ID が未設定）。持ち主が config.js を設定すると使えます。',
       local: '手元の確認用の画面です。ここではログインしません。記録は本番のページで見られます。',
+      limited: '読み込みが重なりました。10 分ほどおいて「もう一度試す」を押してください。早く押すと、待つ時間が延びます。',
+      standRest: '少し休んでから、自動で読み込み直します。',
       load: '記録を読み込めませんでした。通信を確かめて、もう一度試してください。'
     };
     var GATE_PREV_FOCUS = null;
@@ -6670,12 +7044,12 @@
       authStatus(false);
       if (g.hidden) GATE_PREV_FOCUS = document.activeElement;
       m.textContent = GATE_TEXT[kind] + (extra ? '（' + extra + '）' : '');
-      g.classList.toggle('is-error', kind === 'denied' || kind === 'gis' || kind === 'config' || kind === 'load');
+      g.classList.toggle('is-error', kind === 'denied' || kind === 'gis' || kind === 'config' || kind === 'load' || kind === 'limited');
       g.classList.remove('is-loading');
       g.classList.toggle('is-expired', kind === 'expired');
       g.removeAttribute('aria-busy');
-      el('gateButton').hidden = (kind === 'gis' || kind === 'config' || kind === 'local');
-      el('gateRetry').hidden = !(kind === 'gis' || kind === 'load');
+      el('gateButton').hidden = (kind === 'gis' || kind === 'config' || kind === 'local' || kind === 'limited');
+      el('gateRetry').hidden = !(kind === 'gis' || kind === 'load' || kind === 'limited');
       g.hidden = false;
 
       el('app').inert = true;
@@ -6707,11 +7081,11 @@
       if (!KEEP.on) KEEP.on = true;
       requestWakeLock_();
 
-      var st = { start: 'stand', expired: 'stand', gis: 'standWait', load: 'standWait' }[GATE_KIND];
+      var st = { start: 'stand', expired: 'stand', gis: 'standWait', load: 'standWait', limited: 'standRest' }[GATE_KIND];
       if (st && el('gateMsg').textContent !== GATE_TEXT[st]) el('gateMsg').textContent = GATE_TEXT[st];
-      if (GATE_KIND !== 'gis' && GATE_KIND !== 'load') GATE_STAND.errorAt = 0;
+      if (GATE_KIND !== 'gis' && GATE_KIND !== 'load' && GATE_KIND !== 'limited') GATE_STAND.errorAt = 0;
       else if (!GATE_STAND.errorAt) GATE_STAND.errorAt = Date.now();
-      else if (Date.now() - GATE_STAND.errorAt >= 600000) { GATE_STAND.errorAt = Date.now(); reloadWhenOnline_(); }
+      else if (Date.now() - GATE_STAND.errorAt >= (GATE_KIND === 'limited' ? REST_MS : 600000)) { GATE_STAND.errorAt = Date.now(); reloadWhenOnline_(); }
     }
 
     function reloadWhenOnline_() {
@@ -6785,7 +7159,7 @@
       }, function (e) {
         BOOT_FAILED = true;
         if (e && e.reason === 'denied') return;
-        gateShow('load');
+        gateShow(e && e.reason === 'limited' ? 'limited' : 'load');
       });
       el('gateRetry').addEventListener('click', function () {
 
