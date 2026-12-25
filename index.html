@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="8c02719e877b">
+  <meta name="gina-version" content="f83dfb497bdf">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -4048,6 +4048,7 @@
       try { renderNextChips(); } catch (e2) {   }
       try { renderTodayNumbers(); } catch (e3) {   }
       try { renderBoard(); } catch (e6) {   }
+      try { renderSleepNow(); } catch (e7) {   }
       try { renderFeedNotice(); } catch (e8) {   }
     }
     function setupHome() {
@@ -4397,6 +4398,19 @@
       if (o.mae != null) h += '<div class="sl-sub">これまでの平均の誤差 ±' + escHtml(Math.round(o.mae)) + '分</div>';
       return h;
     }
+
+    function sleepingName() {
+      var hh = new Date().getHours();
+      return hh >= 19 || hh < 7 ? 'おやすみ中' : '昼寝中';
+    }
+    function slNowText(t) {
+      return t.sleeping ? sleepingName() + '（' + slClock(t.sleepingSince) + '〜）' : '起きています';
+    }
+
+    function renderSleepNow() {
+      var b = el('slNowState');
+      if (b && SLEEP) b.textContent = slNowText(SLEEP.today || {});
+    }
     function renderSleepToday() {
       var box = el('sleepToday');
       if (!box || !SLEEP) return;
@@ -4415,9 +4429,7 @@
         h.push(slBig('今日の総睡眠', tot ? slDurHtml(tot.min) : '—', tot ? slSpread(tot, slDur) : ''));
         h.push('</div>');
       }
-
-      var now = t.sleeping ? 'おやすみ中（' + slClock(t.sleepingSince) + '〜）' : '起きています';
-      h.push('<p class="sl-now"><b>いま:</b> ' + escHtml(now) + '</p>');
+      h.push('<p class="sl-now"><b>いま:</b> <span id="slNowState">' + escHtml(slNowText(t)) + '</span></p>');
       var nap = '今日ここまでの昼寝 ' + slDur(t.napSoFar) + '（' + (t.napCount == null ? 0 : t.napCount) + '回）';
       if (p.available !== false && p.todayTotal && p.todayTotal.napRemaining != null) nap += '・この先の昼寝の見通し ' + slDur(p.todayTotal.napRemaining);
       h.push('<p class="sl-now">' + escHtml(nap) + '</p>');
@@ -5903,7 +5915,7 @@
       if (st && st.sleeping) {
         var since = st.sleepingSince;
         var dur = (nowMin != null && since != null && nowMin - since >= 0) ? slDur(nowMin - since) : '';
-        out.sleep = { icon: 'moon', k: 'ねむり', v: 'おやすみ中',
+        out.sleep = { icon: 'moon', k: 'ねむり', v: sleepingName(),
           s: since != null ? slClock(since) + ' から' + (dur ? '・' + dur : '') : '' };
       } else if (st) {
 
