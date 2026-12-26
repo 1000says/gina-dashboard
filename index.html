@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="6df9c03927ec">
+  <meta name="gina-version" content="a8b134530398">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -523,7 +523,10 @@
     .st-facts li { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; border-bottom: 1px solid var(--line); padding: 4px 0; }
     .st-facts b { font-size: 18px; }
     .st-note { font-size: 13px; }
-    @media (max-width: 720px) { .st-wrap { grid-template-columns: minmax(0, 1fr); } .st-msg { font-size: 24px; } }
+    @media (max-width: 720px) {
+      .st-wrap { grid-template-columns: minmax(0, 1fr); } .st-msg { font-size: 24px; }
+      html.standby:not(.sb-peek) .st-figure { width: min(100%, 440px, 60vh); }
+    }
     @media (min-width: 721px) {
       html.standby:not(.sb-peek) .st-figure { width: min(100%, 52vh); }
       html.standby:not(.sb-peek) .st-msg { font-size: clamp(36px, 4.4vw, 52px); }
@@ -725,18 +728,16 @@
     @media (max-width: 720px) { .fl-btn, .bd-hint, .jump { --fl-b: calc(var(--tabbar-h) + 12px); } }
 
     .sb-back { display: none; }
-    @media (min-width: 721px) {
-      html.standby:not(.sb-peek) #app > header.page, html.standby:not(.sb-peek) #app > nav.tabbar,
-      html.standby:not(.sb-peek) #app > .jump, html.standby:not(.sb-peek) #app > footer.page, html.standby:not(.sb-peek) .st-back,
-      html.standby:not(.sb-peek) .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
-      html.standby:not(.sb-peek) #app:has(#tab-home:not([hidden])) .feed-notice { display: none; }
-      html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
-      html.standby:not(.sb-peek) #tab-home.tab-panel { margin-top: 0; padding-top: 0; border-top: 0; }
-      html.standby:not(.sb-peek) .board { min-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
-      html.standby:not(.sb-peek) .wd-grid { gap: 8px; }
-      html.standby:not(.sb-peek) .bd-exit { display: inline-flex; }
-      html.standby.sb-peek .sb-back { display: flex; }
-    }
+    html.standby:not(.sb-peek) #app > header.page, html.standby:not(.sb-peek) #app > nav.tabbar,
+    html.standby:not(.sb-peek) #app > .jump, html.standby:not(.sb-peek) #app > footer.page, html.standby:not(.sb-peek) .st-back,
+    html.standby:not(.sb-peek) .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
+    html.standby:not(.sb-peek) #app:has(#tab-home:not([hidden])) .feed-notice { display: none; }
+    html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
+    html.standby:not(.sb-peek) #tab-home.tab-panel { margin-top: 0; padding-top: 0; border-top: 0; }
+    html.standby:not(.sb-peek) .board { min-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
+    html.standby:not(.sb-peek) .wd-grid { gap: 8px; }
+    html.standby:not(.sb-peek) .bd-exit { display: inline-flex; }
+    html.standby.sb-peek .sb-back { display: flex; }
 
     @media (min-width: 1000px) and (orientation: landscape) and (min-height: 600px) {
       html.standby:not(.sb-peek) .board { height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; gap: 8px; }
@@ -808,7 +809,10 @@
       html.standby.sb-peek .tabbar { top: var(--sb-back-h, 60px); }
       html.standby.sb-peek .tab-panel, html.standby.sb-peek .sec-head h2, html.standby.sb-peek .set-sec, html.standby.sb-peek .sec-head, html.standby.sb-peek .wd { scroll-margin-top: calc(var(--sb-back-h, 60px) + 72px); }
     }
-    .sb-back .sb-back-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
+    @media (max-width: 720px) {
+      html.standby.sb-peek .tab-panel, html.standby.sb-peek .sec-head h2, html.standby.sb-peek .set-sec, html.standby.sb-peek .sec-head, html.standby.sb-peek .wd { scroll-margin-top: calc(var(--sb-back-h, 60px) + 16px + env(safe-area-inset-top)); }
+    }
+    .sb-back .sb-back-btn { flex: none; font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
     .sb-back-note { font-size: 14px; }
 
     .eye-btn.keep-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 700; }
@@ -820,6 +824,8 @@
     :where(html[data-theme="dark"]) .keep-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
     .keep-note:empty { display: none; }
 
+    .keep-row { display: none; }
+
     header.page .stand-clock { margin: 0 auto 0 0; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: .02em; color: var(--ink); }
     .home-col { min-width: 0; }
     @media (min-width: 1000px) {
@@ -830,7 +836,12 @@
     }
     @media (max-width: 720px) {
 
-      .keep-btn, .stand-clock, .keep-note { display: none !important; }
+      header.page .keep-btn, header.page .stand-clock, header.page .keep-note { display: none !important; }
+      .keep-row { display: grid; justify-items: start; gap: 8px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+      .keep-row .keep-btn { font-size: 14px; padding: 0 16px; border: 1px solid var(--sub); }
+      .keep-row .keep-btn:not([aria-pressed="true"]) { background: transparent; color: var(--accent); }
+      .keep-row .settings-note { margin: 0; }
+      .keep-row .keep-note { font-size: 13px; }
     }
 
     .intake-chart { margin: 10px 0 0; padding: 12px 12px 6px; background: var(--card); border: 1px solid var(--line);
@@ -1229,8 +1240,8 @@
       <span id="freshLive" class="u-sr" role="status"></span>
       <div class="page-account">
 
-        <span id="keepNote" class="keep-note" role="status"></span>
-        <button type="button" id="keepAwake" class="eye-btn keep-btn" aria-pressed="false">
+        <span id="keepNote" class="keep-note" role="status" data-keep-note></span>
+        <button type="button" id="keepAwake" class="eye-btn keep-btn" aria-pressed="false" data-keep-btn>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/><path class="kb-ray" d="M3 8v8M21 8v8"/></svg><span>画面をつけたまま</span>
         </button>
         <span id="authStatus" class="auth-status" role="status"></span>
@@ -1687,6 +1698,14 @@
           <button type="button" data-theme-pref="dark" aria-pressed="false">ダーク</button>
         </div>
         <p class="settings-note" id="themeNote">この端末にだけ保存します。夜（19〜7 時）の置き画面は、選んだ明るさにかかわらず暗くなります。</p>
+
+        <div class="keep-row">
+          <button type="button" id="keepAwakeSet" class="eye-btn keep-btn" aria-pressed="false" aria-describedby="keepHint" data-keep-btn>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/><path class="kb-ray" d="M3 8v8M21 8v8"/></svg><span>画面をつけたまま</span>
+          </button>
+          <p class="settings-note" id="keepHint">端末を置いて使うときの画面に切り替えます。切るときは、置き画面の「ほかのタブも見る」を押してから、このボタンをもう一度押します。</p>
+          <span id="keepNoteSet" class="keep-note" role="status" data-keep-note></span>
+        </div>
       </div>
       </div>
 
@@ -5927,7 +5946,9 @@
     function keepSupported_() { return !!(navigator && navigator.wakeLock && navigator.wakeLock.request); }
 
     var KEEP_NOTE_NG = 'この端末は自動の消灯を止められません（取り込みは続けます）';
-    function setKeepNote_(t) { var n = el('keepNote'); if (n) n.textContent = t || ''; }
+
+    function keepEach_(sel, f) { Array.prototype.forEach.call(document.querySelectorAll(sel), f); }
+    function setKeepNote_(t) { keepEach_('[data-keep-note]', function (n) { n.textContent = t || ''; }); }
     function requestWakeLock_() {
       if (!KEEP.on || document.hidden || KEEP.lock) return;
       if (!keepSupported_()) { setKeepNote_(KEEP_NOTE_NG); return; }
@@ -5972,7 +5993,7 @@
     }
 
     function standbyFull_() {
-      return KEEP.on && !document.documentElement.classList.contains('sb-peek') && !!window.matchMedia && window.matchMedia('(min-width: 721px)').matches;
+      return KEEP.on && !document.documentElement.classList.contains('sb-peek');
     }
 
     function wipeRecords_() {
@@ -6000,8 +6021,7 @@
     function setKeepAwake_(on) {
       KEEP.on = !!on;
       try { window.localStorage.setItem(KEEP_STORE_KEY, KEEP.on ? '1' : '0'); } catch (e) {   }
-      var b = el('keepAwake');
-      if (b) b.setAttribute('aria-pressed', KEEP.on ? 'true' : 'false');
+      keepEach_('[data-keep-btn]', function (b) { b.setAttribute('aria-pressed', KEEP.on ? 'true' : 'false'); });
       if (!KEEP.on) { setKeepNote_(''); standbyPeek_(false); document.documentElement.classList.remove('sb-night'); }
       document.documentElement.classList.toggle('standby', KEEP.on);
       if (KEEP.on) {
@@ -7124,8 +7144,7 @@
         .sleep();
     }
     function setupKeepAwake() {
-      var b = el('keepAwake'); if (!b) return;
-      b.addEventListener('click', function () { setKeepAwake_(!KEEP.on); });
+      keepEach_('[data-keep-btn]', function (b) { b.addEventListener('click', function () { setKeepAwake_(!KEEP.on); }); });
       Array.prototype.forEach.call(document.querySelectorAll('[data-sb-peek]'), function (ex) {
         ex.addEventListener('click', function () { standbyPeek_(true); });
       });
