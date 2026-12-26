@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="ea0e73b335fb">
+  <meta name="gina-version" content="6df9c03927ec">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -701,6 +701,14 @@
     .bd-editing .wd-more { visibility: hidden; }
     .bd-editing .board .wd { outline: 2px dashed var(--band-edge); outline-offset: -2px; touch-action: pan-y; cursor: grab; transition: none; min-height: 94px; }
     .bd-editing .board .wd:focus-visible { outline: 3px solid var(--accent); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bd-editing .board .wd:not(.wd-off):not(.wd-held) { animation: wd-jig var(--jt, .15s) ease-in-out var(--jp, 0s) infinite alternate; }
+      .bd-editing .board .wd:nth-child(2n) { --jp: -.15s; }
+      .bd-editing .board .wd:nth-child(3n) { --jt: .16s; }
+      .bd-editing .board .wd:nth-child(3n+1) { --jt: .17s; }
+    }
+    @keyframes wd-jig { from { rotate: calc(var(--jr, .5deg) * -1); } to { rotate: var(--jr, .5deg); } }
     .bd-editing .board .wd-off { cursor: default; box-shadow: none; min-height: 52px; --wc: var(--line); background: var(--bg); border-color: var(--line); }
     .bd-editing .board .wd-off .wd-b, .bd-editing .board .wd-off .wd-size { display: none; }
     .bd-editing .board .wd.wd-drag { z-index: 5; opacity: .92; cursor: grabbing; box-shadow: 0 10px 28px rgba(27,30,37,.32); }
@@ -5433,7 +5441,7 @@
       nodes.forEach(function (n, i) {
         if (!was[i] || n === held || n.hidden || !n.animate) return;
         var r = n.getBoundingClientRect(), dx = was[i].left - r.left, dy = was[i].top - r.top;
-        if (dx || dy) n.flow = n.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: FLOW_MS, easing: 'ease-out' });
+        if (dx || dy) n.flow = n.animate([{ translate: dx + 'px ' + dy + 'px' }, { translate: 'none' }], { duration: FLOW_MS, easing: 'ease-out' });
       });
     }
 
@@ -6553,7 +6561,10 @@
         if (!live && at !== w) grid.insertBefore(w, at || null);
         if (BD_EDIT) wdTools_(w, p.id, cfg, i >= shown.length);
       });
+      if (BD_EDIT) put.map(function (p) { var w = el('wd-' + p.id); return [w, boardJigDeg(w.offsetWidth, w.offsetHeight)]; }).forEach(function (x) { x[0].style.setProperty('--jr', x[1] + 'deg'); });
     }
+
+    function boardJigDeg(w, h) { return Math.round(Math.min(1, 3 / Math.max(1, Math.sqrt(w * w + h * h)) * 180 / Math.PI) * 1000) / 1000; }
     var WD_SIZE_NAME = { '': '自動', S: '小', M: '中', L: '大' };
 
     function wdTools_(w, id, cfg, off) {
@@ -6961,6 +6972,7 @@
       start: function (g) {
         if (!BD_EDIT) boardEdit_(true);
         BD_LAST = g.u.id; g.w = el('wd-' + g.u.id); g.base = g.cfg = BOARD_CFG; g.placed = BOARD_PLACED;
+        g.w.classList.add('wd-held');
         var b = g.box = boardBox_(g.w); g.home = homeOf_(b, g.x0, g.y0);
         var cols = boardCols_(), gap = parseFloat(window.getComputedStyle(el('wdGrid')).columnGap) || 0;
         if (g.u.size) {
@@ -6980,7 +6992,7 @@
       end: function (g, ok) {
         var was = g.placed.indexOf(g.u.id), kept = ok && JSON.stringify(g.cfg) !== JSON.stringify(g.base);
         flow_(boardCards_(), function () {
-          g.w.classList.remove('wd-drag'); g.w.style.transform = '';
+          g.w.classList.remove('wd-drag'); g.w.classList.remove('wd-held'); g.w.style.transform = '';
           if (kept) setBoardCfg_(g.cfg); else applyBoardCfg_();
         });
         if (!ok) return;
