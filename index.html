@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="a8b134530398">
+  <meta name="gina-version" content="b123ac7150e0">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -682,6 +682,15 @@
       .wd-big .wd-v { font-size: 26px; }
       #wd-sleepNow .wd-v { font-size: clamp(18px, 15.5cqi, 26px); }
       .wd-more { padding: 1px 2px; } .wd-more-t { display: none; }
+    }
+
+    @media (max-width: 720px) and (orientation: portrait) {
+      html.standby:not(.sb-peek) .board .wd-mid .wd-b { container-type: inline-size; }
+      html.standby:not(.sb-peek) .board .wd-v { --room: 98cqi; --cap: clamp(40px, 12vw, 60px); }
+      html.standby:not(.sb-peek) .board .wd-mid .wd-v { --cap: clamp(30px, 8.6vw, 44px); }
+      html.standby:not(.sb-peek) .board .wd-wm ~ .wd-v { --room: 72cqi; }
+      html.standby:not(.sb-peek) .board :is(.wd-big, .wd-mid, #wd-sleepNow) .wd-v { white-space: normal; overflow-wrap: anywhere;
+        font-size: clamp(12px, max(var(--room) / var(--wv, 8) / var(--tz, 1), min(98cqi / var(--wv, 8) / var(--tz, 1), 15.5cqi, 26px)), var(--cap)); }
     }
     .wd-s1 .wd-more { padding: 1px 2px; } .wd-s1 .wd-more-t { display: none; }
 
@@ -6632,9 +6641,25 @@
         + '<text class="wd-ring-t" x="24" y="13.5" text-anchor="middle">0</text><text class="wd-ring-t" x="24" y="39" text-anchor="middle">12</text>'
         + '</svg>';
     }
-    function wdUnits_(escaped) { return String(escaped).replace(/(時間|分|回|mL|kg|日で)/g, '<small class="wd-u">$1</small>'); }
+    var WD_UNIT = /(時間|分|回|mL|kg|日で)/g;
+    function wdUnits_(escaped) { return String(escaped).replace(WD_UNIT, '<small class="wd-u">$1</small>'); }
+
+    function wdEm_(v) {
+      var w = function (s) { return Array.from(s).reduce(function (n, c) { return n + (/[ -~\uff61-\uff9f]/.test(c) ? 0.61 : 1); }, 0); }, em = 0;
+      var rest = String(v).replace(WD_UNIT, function (u) { em += w(u) * 0.55 + 0.13; return ''; });
+      return Math.max(1, Math.ceil((em + w(rest)) * 100) / 100);
+    }
+
+    function wdZoom_() {
+      var d = document.documentElement, p = document.createElement('div');
+      p.style.cssText = 'position:absolute;visibility:hidden;font-size:100px;line-height:1'; p.textContent = '0'; document.body.appendChild(p);
+      var z = Math.max(1, p.offsetHeight / 100); p.remove();
+      if (d.style.getPropertyValue('--tz') !== String(z)) d.style.setProperty('--tz', String(z));
+    }
+
+    function wdV_(v) { return '<span class="wd-v u-tnum" style="--wv:' + wdEm_(v) + '">' + wdUnits_(escHtml(v)) + '</span>'; }
     function wdVS_(v, s, extra) {
-      return '<span class="wd-v u-tnum">' + wdUnits_(escHtml(v)) + '</span>' + (extra || '') + (s ? '<span class="wd-s u-tnum">' + escHtml(s) + '</span>' : '');
+      return wdV_(v) + (extra || '') + (s ? '<span class="wd-s u-tnum">' + escHtml(s) + '</span>' : '');
     }
 
     function bdTileBody(t) {
@@ -6660,6 +6685,7 @@
     var WD_RECENT = {};
     function renderBoard() {
       if (!el('board')) return;
+      try { wdZoom_(); } catch (eZ) {   }
       var now = tbNowMin(), t = TODAY || {};
       var m = standbyModel(t, PRED, SLEEP, now);
       var bs = babyStatus(t, PRED, SLEEP, now), mood = BABY_MOODS[bs.key] || BABY_MOODS.happy;
@@ -6669,7 +6695,7 @@
       var bic = document.querySelector('#wd-baby .wd-ic-img'), bih = GinaAvatar.html('calm', 'icon');
       if (bic && bic.innerHTML !== bih) bic.innerHTML = bih;
       var dk = t.dateKey || todayISOLocal(), md = /^\d{4}-(\d{2})-(\d{2})/.exec(dk);
-      wdBody_('clock', '<span class="wd-v u-tnum">' + escHtml(nowHHMM_()) + '</span>' + (md ? '<span class="wd-s">' + (+md[1]) + '/' + (+md[2]) + '（' + bdWd(dk) + '）</span>' : ''));
+      wdBody_('clock', wdV_(nowHHMM_()) + (md ? '<span class="wd-s">' + (+md[1]) + '/' + (+md[2]) + '（' + bdWd(dk) + '）</span>' : ''));
 
       wdBody_('sleepNow', wdImg_(m.sleep.icon === 'sun' ? 'sun' : 'moon', 'wd-wm') + wdVS_(m.sleep.v, m.sleep.s));
       var hic = document.querySelector('#wd-sleepNow .wd-ic-img img'), hsrc = 'assets/icons/' + (m.sleep.icon === 'sun' ? 'awake' : 'asleep') + '.webp';
