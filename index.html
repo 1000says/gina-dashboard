@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="f83dfb497bdf">
+  <meta name="gina-version" content="ea0e73b335fb">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -332,29 +332,26 @@
     .sec-head[hidden] { display: none; }
     .sec-head h2 { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; margin: 0; font-size: 21px; font-weight: 900; }
     .sec-head h2.sec { font-size: 18px; font-weight: 700; }
-    .tab-panel, .sec-head h2, .set-sec { scroll-margin-top: 84px; }
-    @media (max-width: 720px) { .tab-panel, .sec-head h2, .set-sec { scroll-margin-top: 16px; } }
+    .tab-panel, .sec-head h2, .set-sec, .sec-head, .wd { scroll-margin-top: 84px; }
+    @media (max-width: 720px) { .tab-panel, .sec-head h2, .set-sec, .sec-head, .wd { scroll-margin-top: 16px; } }
     html { scroll-padding-bottom: calc(var(--tabbar-h) + 72px + env(safe-area-inset-bottom)); }
     .sec-head h2:focus { outline: none; }
     .sec-head h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     .sec-head svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .sec-head h2 svg { width: 24px; height: 24px; stroke: var(--accent); }
-    .sec-grip, .sec-up { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--sub); cursor: pointer; }
-    .sec-up { display: none; }
-    .sec-grip:focus-visible, .sec-up:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .sec-head { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
     .sec-head h2.sec { margin: 0; }
     .set-sec > .sec-head { margin: 20px 0 8px; }
     #setAccount h2.sec { font-size: 18px; margin: 20px 0 8px; }
     .sec-editing .set-sec > .sec-head { margin: 0; }
     @media (max-width: 400px) { .sec-editing .sec-head h2, .sec-editing .sec-head h2.sec { font-size: 17px; } }
-    .sec-editing .sec-up { display: inline-flex; border-color: var(--band-edge); background: var(--card); color: var(--ink); }
-    .sec-editing .sec-up[aria-disabled="true"] { color: var(--sub); border-style: dashed; cursor: default; }
-    .sec-editing .sec-grip { cursor: grab; touch-action: none; color: var(--ink); }
 
     .sec-editing .tab-panel > :not(.sec-head):not(.set-sec), .sec-editing .set-sec > :not(.sec-head), .sec-editing #setAccount, .sec-editing .pane-link { display: none; }
     .sec-editing .tab-pane > .tab-panel.tab-panel { min-height: 0; margin: 0 0 8px; padding: 0; border: 0; }
-    .sec-editing .sec-head { padding: 4px 6px 4px 14px; background: var(--card); border: 2px dashed var(--band-edge); border-radius: var(--r-md); }
+    .sec-editing .sec-head { padding: 4px 14px; cursor: grab; touch-action: pan-y; background: var(--card); border: 2px dashed var(--band-edge); border-radius: var(--r-md); }
     .sec-editing .set-sec { margin: 0 0 8px; }
+    .sec-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sec-editing .sec-drag { position: relative; z-index: 5; }
     .sec-editing .sec-drag > .sec-head { border: 2px solid var(--accent); box-shadow: var(--sh-md); }
     .fold { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .fold > summary { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px; cursor: pointer; list-style: none; }
@@ -497,12 +494,11 @@
     .av-opt input { margin: 0; accent-color: var(--accent); flex: none; width: 18px; height: 18px; }
     .av-opt .wd-pic { width: 44px; height: 44px; }
     .form-card .av-opt > span:last-child { font-weight: 400; }
-    .we-ic .av-stack { width: 28px; height: 28px; }
 
     .av-stack.st-img, .av-stack.wd-baby { -webkit-mask-image: none; mask-image: none; }
 
-    .wd-ic-img .av-stack, .we-ic .av-stack, .st-meters .av-stack { overflow: hidden; }
-    .wd-ic-img .av-layer, .we-ic .av-layer, .st-meters .av-layer { transform: scale(1.45); transform-origin: 50% 3%; }
+    .wd-ic-img .av-stack, .st-meters .av-stack { overflow: hidden; }
+    .wd-ic-img .av-layer, .st-meters .av-layer { transform: scale(1.45); transform-origin: 50% 3%; }
 
     .av-stack[data-av-outfit="cotton"] > .av-layer:last-child { -webkit-mask-image: radial-gradient(ellipse 24% 25.5% at 50% 37%, black 97%, transparent), linear-gradient(transparent 49%, black 49%); mask-image: radial-gradient(ellipse 24% 25.5% at 50% 37%, black 97%, transparent), linear-gradient(transparent 49%, black 49%); }
 
@@ -547,7 +543,7 @@
     .wd[data-cat="plan"] { --wc: var(--c-plan); } .wd[data-cat="baby"] { --wc: var(--c-baby); } .wd[data-cat="time"] { --wc: var(--c-time); }
     .board { display: flex; flex-direction: column; gap: 10px; margin: 0 0 18px; }
 
-    .wd-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; align-content: start; }
+    .wd-grid { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; align-content: start; }
     .board .wd { position: relative; grid-column: var(--gx, auto) / span var(--gw, 1); grid-row: var(--gy, auto) / span var(--gh, 1); min-width: 0;
       -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;     box-sizing: border-box; display: flex; flex-direction: column;
       background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 5px solid var(--wc); border-radius: 14px;
@@ -649,8 +645,6 @@
     #wd-r_weight .bd-cmp, #wd-r_temp .bd-cmp { white-space: normal; }
     .bd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; flex-wrap: wrap; }
     .board .bd-foot { color: var(--sub); }
-    .eye-btn.wd-edit-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; }
-    .wd-edit-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
     .bd-exit { display: none; }
     .sb-switch { gap: 8px; margin: 0; }
     .sb-switch .eye-btn { font: inherit; font-size: 15px; font-weight: 700; }
@@ -681,38 +675,44 @@
     .dt-list b { font-size: 17px; }
     .dt-goto { margin: 14px 0 4px; }
     .dt-goto .eye-btn { font: inherit; font-size: 15px; font-weight: 700; min-height: 48px; padding: 0 16px; }
-    .we-list { list-style: none; margin: 8px 0 14px; padding: 0; }
-    .we-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
-    .we-ic { flex: none; position: relative; width: 38px; height: 38px; border-radius: 11px; border: 2px solid var(--wc); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
-    .we-ic img { position: relative; width: 28px; height: 28px; object-fit: contain; }
-    .we-name { flex: 1 1 calc(100% - 60px); min-width: 0; font-size: 15px; font-weight: 700; }
-    .we-list .eye-btn { min-width: 44px; min-height: 44px; font: inherit; font-size: 16px; font-weight: 700; }
-    .we-list label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
-    .we-list input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
-    .we-off .we-name { text-decoration: line-through; color: var(--sub); }
     @media (max-width: 720px) {
       .wd-big .wd-v { font-size: 26px; }
       #wd-sleepNow .wd-v { font-size: clamp(18px, 15.5cqi, 26px); }
       .wd-more { padding: 1px 2px; } .wd-more-t { display: none; }
     }
+    .wd-s1 .wd-more { padding: 1px 2px; } .wd-s1 .wd-more-t { display: none; }
+
+    @media (min-width: 721px) {
+      html:is(:not(.standby), .sb-peek) .board .wd-big.wd-s1:not(#wd-sleepNow) { padding-top: 6px; padding-bottom: 6px; }
+      html:is(:not(.standby), .sb-peek) .board .wd-big.wd-s1:not(#wd-sleepNow) .wd-h { margin-bottom: 2px; }
+    }
 
     .wd-s1 .bd-spark, .wd-s1 .bd-axrow, .wd-s1 .bd-numrow, .wd-s1:not(#wd-r_weight):not(#wd-r_temp) .bd-cmp, .wd-s1 .wd-ring, .wd-s1 .wd-pics, .wd-s1 .wd-baby, .wd-s1 .wd-next li:not(:first-child) { display: none; }
+    @media (max-width: 360px) { .bd-cmp { white-space: normal; } }
 
-    .wd-size { display: none; }
-    .bd-editing .wd-size { display: inline-flex; align-items: center; justify-content: center; position: absolute; z-index: 1; right: 4px; top: 4px; min-width: 44px; min-height: 44px; padding: 0 4px; background: var(--card); font: inherit; font-size: 13px; font-weight: 700; }
+    .wd-size, .wd-eye { display: none; }
+    .bd-editing .board .wd-size, .bd-editing .board .wd-eye { position: absolute; z-index: 1; right: 0; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); display: flex; }
+    .bd-editing .board .wd-size { bottom: 0; align-items: flex-end; justify-content: flex-end; cursor: nwse-resize; touch-action: none; }
+    .bd-editing .board .wd-eye { top: 0; align-items: center; justify-content: center; cursor: pointer; }
+    .wd-size svg, .wd-eye svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+    .wd-size svg { width: 26px; height: 26px; stroke-width: 4; }
+    .wd-eye svg { width: 22px; height: 22px; stroke-width: 2.4; background: var(--card); border: 1.5px solid var(--band-edge); border-radius: 50%; }
+    .bd-editing .wd-size:focus-visible, .bd-editing .wd-eye:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 14px; }
     .bd-editing .wd-more { visibility: hidden; }
-    @media (min-width: 721px) { .bd-editing .board .wd-ic, .bd-editing .wd-more { display: none; } .bd-editing .board .wd-h { padding-right: 44px; } }
-    .bd-editing .board .wd { outline: 2px dashed var(--band-edge); outline-offset: -2px; touch-action: pan-y; cursor: grab; }
-    .bd-editing .board .wd.wd-to { outline: 3px solid var(--accent); }
-    .bd-editing .board .wd.wd-drag { z-index: 5; pointer-events: none; opacity: .92; box-shadow: 0 10px 28px rgba(27,30,37,.32); transition: none; }
+    .bd-editing .board .wd { outline: 2px dashed var(--band-edge); outline-offset: -2px; touch-action: pan-y; cursor: grab; transition: none; min-height: 94px; }
+    .bd-editing .board .wd:focus-visible { outline: 3px solid var(--accent); }
+    .bd-editing .board .wd-off { cursor: default; box-shadow: none; min-height: 52px; --wc: var(--line); background: var(--bg); border-color: var(--line); }
+    .bd-editing .board .wd-off .wd-b, .bd-editing .board .wd-off .wd-size { display: none; }
+    .bd-editing .board .wd.wd-drag { z-index: 5; opacity: .92; cursor: grabbing; box-shadow: 0 10px 28px rgba(27,30,37,.32); }
     :where(html[data-theme="dark"]).bd-editing .board .wd.wd-drag { box-shadow: 0 10px 28px rgba(0,0,0,.6); }
     .eye-btn.fl-btn { position: fixed; z-index: 45; bottom: calc(var(--fl-b, 16px) + env(safe-area-inset-bottom)); min-height: 48px; padding: 0 18px; background: var(--card); font: inherit; font-size: 14px; font-weight: 700; box-shadow: var(--sh-md); }
     .eye-btn.fl-btn[hidden] { display: none; }
     .bd-drag .fl-btn { pointer-events: none; }
     .fl-btn svg { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .bd-hint:empty { visibility: hidden; }
     .bd-hint { display: none; position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: calc(var(--fl-b, 16px) + 56px + env(safe-area-inset-bottom)); margin: 0; padding: 6px 14px; pointer-events: none; white-space: nowrap;
       background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--sh-sm); font-size: 13px; font-weight: 700; color: var(--ink); }
-    .bd-editing:not(.bd-drag) .bd-hint, .sec-editing .bd-hint { display: block; }
+    .bd-editing:not(.bd-drag) .bd-hint, .sec-editing:not(.bd-drag) .bd-hint { display: block; }
     #bdDone { left: 50%; transform: translateX(-50%); }
     @media (max-width: 720px) { .fl-btn, .bd-hint, .jump { --fl-b: calc(var(--tabbar-h) + 12px); } }
 
@@ -749,6 +749,7 @@
     @media (min-width: 721px) and (max-height: 720px) { html.standby:not(.sb-peek) .wd-band .b-legend { display: none; } }
     @media (min-width: 721px) and (max-width: 1199px) {
       .bd-cmp { white-space: normal; }
+      .wd-more { padding: 1px 2px; } .wd-more-t { display: none; }
       .wd-h { gap: 5px; }
       .wd-ic-img { width: 28px; height: 28px; border-radius: 9px; }
       .wd-ic-img img { width: 24px; height: 24px; }
@@ -791,13 +792,13 @@
     html.sb-night .board .wd-v { color: var(--ink); }
     html.sb-night .st-img, html.sb-night .wd-baby { filter: brightness(.6); }
     html.sb-night .wd-ic-img img, html.sb-night .wd-pic, html.sb-night .wd-wm, html.sb-night .tb-pic, html.sb-night .dt-ic { filter: brightness(.9); }
-    html.sb-night .wd-ic-img img[src*="asleep"], html.sb-night .wd-ic-img img[src*="crib"], html.sb-night .we-ic img { filter: brightness(1.2); }
+    html.sb-night .wd-ic-img img[src*="asleep"], html.sb-night .wd-ic-img img[src*="crib"] { filter: brightness(1.2); }
     html.sb-night .wd-ic-img { background: color-mix(in srgb, var(--wc) 42%, transparent); }
     .sb-back { align-items: center; gap: 14px; position: sticky; top: env(safe-area-inset-top); z-index: 31; height: var(--sb-back-h, 60px); box-sizing: border-box; padding: 8px 4px; background: var(--bg); }
 
     @media (min-width: 721px) {
       html.standby.sb-peek .tabbar { top: var(--sb-back-h, 60px); }
-      html.standby.sb-peek .tab-panel, html.standby.sb-peek .sec-head h2, html.standby.sb-peek .set-sec { scroll-margin-top: calc(var(--sb-back-h, 60px) + 72px); }
+      html.standby.sb-peek .tab-panel, html.standby.sb-peek .sec-head h2, html.standby.sb-peek .set-sec, html.standby.sb-peek .sec-head, html.standby.sb-peek .wd { scroll-margin-top: calc(var(--sb-back-h, 60px) + 72px); }
     }
     .sb-back .sb-back-btn { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; }
     .sb-back-note { font-size: 14px; }
@@ -1206,7 +1207,7 @@
       <div id="jumpMenu" class="jump-menu" role="group" aria-label="見出しへ移る" hidden></div>
       <button type="button" id="jumpBtn" class="eye-btn jump-btn" aria-expanded="false" aria-controls="jumpMenu"><span id="jumpIcon" aria-hidden="true"></span><span id="jumpName"></span><span id="jumpMore" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span></button>
     </div>
-    <p id="bdHint" class="bd-hint" aria-hidden="true">長押しで移動・角のボタンで大きさ</p>
+    <p id="bdHint" class="bd-hint" aria-hidden="true"></p>
     <button type="button" id="bdDone" class="eye-btn fl-btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>完了</button>
     <header class="page">
       <div class="page-title">
@@ -1244,7 +1245,7 @@
 
     <div id="pane-look" class="tab-pane" role="tabpanel" aria-labelledby="pane-look-tab" tabindex="0">
     <section id="tab-home" class="tab-panel" data-name="まとめ" aria-labelledby="tab-home-h">
-      <div class="sec-head"><h2 id="tab-home-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg><span>まとめ</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="まとめ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="まとめ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="まとめ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-home-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg><span>まとめ</span></h2></div>
 
       <section id="board" class="board" aria-label="ひと目ボード">
 
@@ -1271,9 +1272,6 @@
         </div>
         <div class="bd-foot">
           <span id="bdFoot" role="status"></span>
-          <button type="button" id="wdEdit" class="eye-btn wd-edit-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>並べ替え・表示</span>
-          </button>
           <span class="bd-exit sb-switch">
             <button type="button" class="eye-btn" data-sb-view="tab-status">ようすを見る</button>
             <button type="button" id="sbExit" class="eye-btn" data-sb-peek>ほかのタブも見る</button>
@@ -1285,7 +1283,7 @@
     </section>
 
     <section id="tab-sleep" class="tab-panel is-wait" data-name="睡眠" aria-labelledby="tab-sleep-h">
-      <div class="sec-head"><h2 id="tab-sleep-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>睡眠</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="睡眠 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="睡眠 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="睡眠 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-sleep-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>睡眠</span></h2></div>
       <div id="sleepState" class="empty" role="status" aria-live="polite">読み込んでいます</div>
       <div id="sleepBody" hidden>
         <p id="sleepAsOf" class="asof-note"></p>
@@ -1372,7 +1370,7 @@
     </section>
 
     <section id="tab-gina" class="tab-panel" data-name="評価" aria-labelledby="tab-gina-h">
-      <div class="sec-head"><h2 id="tab-gina-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span>評価</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="評価 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="評価 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="評価 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-gina-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span>評価</span></h2></div>
       <div class="home-cols">
       <div class="home-col">
       <h3 class="sec" id="latestHead">最新の評価（1日ごと・確定）</h3>
@@ -1478,7 +1476,7 @@
     </section>
 
     <section id="tab-care" class="tab-panel is-wait" data-name="予定・メモ" aria-labelledby="tab-care-h">
-      <div class="sec-head"><h2 id="tab-care-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>予定・メモ</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="予定・メモ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="予定・メモ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="予定・メモ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-care-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>予定・メモ</span></h2></div>
       <div id="planLoading" class="empty">読み込んでいます</div>
       <h3 class="sec">わが家の予定</h3>
 
@@ -1521,7 +1519,7 @@
     <p class="pane-link" id="calLink"><button type="button" class="eye-btn" data-goto="tab-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>カレンダー<span aria-hidden="true">›</span></button></p>
 
     <section id="tab-milk" class="tab-panel" data-name="ミルク" aria-labelledby="tab-milk-h">
-      <div class="sec-head"><h2 id="tab-milk-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/></svg><span>ミルク</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="ミルク を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="ミルク を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="ミルク の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-milk-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 3H10z"/><path d="M8 6h8l1 12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><line x1="9" y1="13" x2="15" y2="13"/></svg><span>ミルク</span></h2></div>
       <div id="careDisabled" class="empty" hidden>予測の表示は停止中です。</div>
       <div id="careEmpty" class="empty" hidden>予測に使える記録がまだありません。ぴよログ連携を設定すると、こまめな取り込みで少しずつ精度が上がります。</div>
       <h3 class="sec">つぎの見通し</h3>
@@ -1591,7 +1589,7 @@
       </details>
     </section>
     <section id="tab-diaper" class="tab-panel" data-name="おむつ" aria-labelledby="tab-diaper-h">
-      <div class="sec-head"><h2 id="tab-diaper-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0C6.5 10.5 8.600 7.5 12 3.5z"/></svg><span>おむつ</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="おむつ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="おむつ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="おむつ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-diaper-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0C6.5 10.5 8.600 7.5 12 3.5z"/></svg><span>おむつ</span></h2></div>
       <h3 class="sec">つぎの見通し</h3>
       <div id="careNextDiaper" class="week-kpi"></div>
       <h3 class="sec">1日の平均と手持ち</h3>
@@ -1599,7 +1597,7 @@
     </section>
 
     <section id="tab-food" class="tab-panel is-wait" data-name="離乳食" aria-labelledby="tab-food-h">
-      <div class="sec-head"><h2 id="tab-food-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-5.5 8.3V21h-7v-1.7A9 9 0 0 1 3 11z"/><path d="M13 11l6-8"/></svg><span>離乳食</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="離乳食 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="離乳食 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="離乳食 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-food-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-5.5 8.3V21h-7v-1.7A9 9 0 0 1 3 11z"/><path d="M13 11l6-8"/></svg><span>離乳食</span></h2></div>
       <div id="foodState" class="empty" role="status">読み込んでいます</div>
       <div id="foodBody" hidden>
         <h3 class="sec">これからの計画</h3>
@@ -1634,7 +1632,7 @@
     </section>
 
     <section id="tab-cal" class="tab-panel is-wait" data-name="カレンダー" aria-labelledby="tab-cal-h">
-      <div class="sec-head"><h2 id="tab-cal-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>カレンダー</span></h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="カレンダー を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="カレンダー を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="カレンダー の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 id="tab-cal-h" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>カレンダー</span></h2></div>
       <div id="calState" class="empty" role="status">読み込んでいます</div>
       <div id="calBody" class="cal-wrap" hidden>
         <div class="fd-card">
@@ -1657,7 +1655,7 @@
     <div id="pane-set" class="tab-pane" role="tabpanel" aria-labelledby="pane-set-tab" tabindex="0" hidden>
     <section id="tab-settings" class="tab-panel" aria-label="設定">
       <div class="set-sec" id="wizEntry" data-name="かんたん設定">
-        <div class="sec-head"><h2 class="sec">かんたん設定</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="かんたん設定 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="かんたん設定 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="かんたん設定 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+        <div class="sec-head"><h2 class="sec">かんたん設定</h2></div>
         <div class="settings-card">
           <p class="settings-note" id="wizSum" aria-live="polite">読み込んでいます</p>
           <button type="button" id="wizOpen" class="wiz-primary" hidden>かんたん設定をはじめる</button>
@@ -1665,7 +1663,7 @@
       </div>
 
       <div class="set-sec" id="advSettings" data-name="ぴよログ連携と見る人" hidden>
-        <div class="sec-head"><h2 class="sec">ぴよログ連携と見る人</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="ぴよログ連携と見る人 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="ぴよログ連携と見る人 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="ぴよログ連携と見る人 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+        <div class="sec-head"><h2 class="sec">ぴよログ連携と見る人</h2></div>
         <div class="settings-card">
           <p class="settings-note">持ち主だけに表示しています。ぴよログの URL はパスワードと同じ扱いで、保存したあとは伏せ字で表示します。<strong>URL を空にして保存すると取り込みが止まり、見る人を空にすると家族は見られなくなります</strong>。</p>
           <div id="settingsList"></div>
@@ -1673,7 +1671,7 @@
       </div>
 
       <div class="set-sec" id="setTheme" data-name="画面の明るさ">
-      <div class="sec-head"><h2 class="sec" id="themeHead">画面の明るさ</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="画面の明るさ を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="画面の明るさ を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="画面の明るさ の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 class="sec" id="themeHead">画面の明るさ</h2></div>
       <div class="form-card" id="themeCard">
         <div class="seg" role="group" aria-labelledby="themeHead" id="themeSeg">
           <button type="button" data-theme-pref="system" aria-pressed="true">端末に<wbr>合わせる</button>
@@ -1685,7 +1683,7 @@
       </div>
 
       <div class="set-sec" id="setAvatar" data-name="赤ちゃんの見た目">
-      <div class="sec-head"><h2 class="sec">赤ちゃんの見た目</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="赤ちゃんの見た目 を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="赤ちゃんの見た目 を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="赤ちゃんの見た目 の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 class="sec">赤ちゃんの見た目</h2></div>
       <div class="form-card" id="avatarCard">
         <p class="settings-note">「ようす」の赤ちゃんの顔と服を選びます。この端末にだけ保存します。</p>
         <div class="av-now" id="avNow"></div>
@@ -1696,7 +1694,7 @@
       </div>
 
       <div class="set-sec" id="setLock" data-name="Face ID で開く">
-      <div class="sec-head" id="lockHead" hidden><h2 class="sec" id="lockTitle">Face ID で開く</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="Face ID で開く を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="Face ID で開く を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="Face ID で開く の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head" id="lockHead" hidden><h2 class="sec" id="lockTitle">Face ID で開く</h2></div>
       <div class="form-card" id="lockCard" hidden>
         <p class="settings-note" id="lockNote" aria-live="polite"></p>
         <button type="button" id="lockChange" class="btn-secondary">変更する</button>
@@ -1704,7 +1702,7 @@
       </div>
 
       <div class="set-sec" id="setApp" data-name="アプリについて">
-      <div class="sec-head"><h2 class="sec">アプリについて</h2><button type="button" class="sec-up" data-sec-move="-1" aria-label="アプリについて を上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="sec-up" data-sec-move="1" aria-label="アプリについて を下へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="sec-grip" aria-label="アプリについて の場所を変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div>
+      <div class="sec-head"><h2 class="sec">アプリについて</h2></div>
       <div class="form-card" id="appCard">
         <div class="app-row" id="appInstallRow"><img src="assets/app/icon-192.png" data-brand-icon="pwa192" alt="" width="56" height="56"><p class="settings-note" id="appNote" tabindex="-1" aria-live="polite">ホーム画面から、全画面で開けます。</p></div>
         <button type="button" id="appInstall" class="btn-secondary" hidden>この端末に入れる</button>
@@ -1719,26 +1717,14 @@
     </section>
     </div>
 
-    <p class="u-sr" id="wdHint">くわしい画面を開く</p>
+    <p class="u-sr" id="wdHint">くわしい画面を開く。長押しか Shift+F10 で並べ替え</p>
+    <p class="u-sr" id="secHint">長押しか Shift+F10 で並べ替え</p>
     <dialog id="wdDetail" class="drawer" aria-labelledby="wdDetailTitle">
       <div class="drawer-head">
         <h2 id="wdDetailTitle">くわしく</h2>
         <button type="button" class="eye-btn" id="wdDetailClose">閉じる</button>
       </div>
       <div class="drawer-body" id="wdDetailBody"></div>
-    </dialog>
-
-    <dialog id="wdEditDlg" class="drawer" aria-labelledby="wdEditTitle">
-      <div class="drawer-head">
-        <h2 id="wdEditTitle">並べ替え・表示</h2>
-        <button type="button" class="eye-btn" id="wdEditClose">閉じる</button>
-      </div>
-      <div class="drawer-body">
-        <p><button type="button" class="eye-btn" id="wdEditMove">カードを動かして並べ替える</button></p>
-        <p class="u-sr" id="wdEditLive" role="status"></p>
-        <ul class="we-list" id="wdEditList"></ul>
-        <p><button type="button" class="eye-btn" id="wdEditReset">はじめの並びに戻す</button></p>
-      </div>
     </dialog>
     <dialog id="trendDrawer" class="drawer" aria-labelledby="trendTitle">
       <div class="drawer-head">
@@ -4044,6 +4030,7 @@
     }
 
     function renderHomeLive() {
+      if (grabBusy_()) return;
       try { renderTodayBand(); } catch (e) {   }
       try { renderNextChips(); } catch (e2) {   }
       try { renderTodayNumbers(); } catch (e3) {   }
@@ -5390,17 +5377,112 @@
       HOLD.ro.observe(el('pane-' + PANE));
     }
 
+    var HOLD_MS = 500, HOLD_EDIT_MS = 180, HOLD_SLOP = 10, FLOW_MS = 180;
+    var GRAB = null, GRAB_END = 0, GRAB_LATE = false;
+
+    function grabBusy_() { if (GRAB) GRAB_LATE = true; return !!GRAB; }
+
+    function grabEnd_(ok) {
+      var g = GRAB; GRAB = null;
+      if (!g) return;
+      clearTimeout(g.timer);
+      if (g.on) {
+        GRAB_END = Date.now();
+        if (g.again && g.moved) el('bdHint').textContent = '';
+        document.documentElement.classList.remove('bd-drag');
+        g.o.end(g, ok);
+      }
+      if (GRAB_LATE) { GRAB_LATE = false; renderHomeLive(); }
+    }
+    function grabStart_(g) {
+      g.on = true;
+      g.o.start(g);
+      if (GRAB !== g) return;
+      document.documentElement.classList.add('bd-drag'); renderJump_();
+      (function edge() {
+        if (GRAB !== g || g.still) return;
+        var zone = Math.min(90, window.innerHeight * 0.15), was = window.scrollY || 0;
+        var d = g.y < zone ? -8 : (g.y > window.innerHeight - zone ? 8 : 0);
+        var a = d && g.moved ? g.o.area() : null;
+        if (a && (d < 0 ? a.top < zone : a.bottom > window.innerHeight - zone)) { window.scrollBy(0, d); if ((window.scrollY || 0) !== was) g.o.move(g); }
+        window.requestAnimationFrame(edge);
+      })();
+    }
+
+    function grabOn_(root, o) {
+      root.addEventListener('pointerdown', function (e) {
+        if (standbyFull_() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        if (GRAB) { grabEnd_(false); return; }
+        var u = o.pick(e); if (!u) return;
+        var g = GRAB = { o: o, u: u, id: e.pointerId, mouse: e.pointerType === 'mouse', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, on: false, still: !!u.now, again: o.editing() };
+        if (u.now) grabStart_(g);
+        else g.timer = setTimeout(function () { if (GRAB === g) grabStart_(g); }, o.editing() ? HOLD_EDIT_MS : HOLD_MS);
+      });
+
+      root.addEventListener('touchmove', function (e) { if (e.cancelable && GRAB && GRAB.on) e.preventDefault(); }, { passive: false });
+      root.addEventListener('contextmenu', function (e) { if (GRAB || o.editing()) e.preventDefault(); });
+      root.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    }
+
+    function flow_(nodes, change, held, still) {
+      var was = nodes.map(function (n) { return n.hidden ? null : n.getBoundingClientRect(); });
+      nodes.forEach(function (n) { if (n.flow) { n.flow.cancel(); n.flow = null; } });
+      change();
+      if (still) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      nodes.forEach(function (n, i) {
+        if (!was[i] || n === held || n.hidden || !n.animate) return;
+        var r = n.getBoundingClientRect(), dx = was[i].left - r.left, dy = was[i].top - r.top;
+        if (dx || dy) n.flow = n.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: FLOW_MS, easing: 'ease-out' });
+      });
+    }
+
+    function keepSeen_(n) { n.scrollIntoView({ block: 'nearest' }); }
+    function editFinish_() { if (SEC_EDIT) secFinish_(); else boardFinish_(); }
+    function setupGrab_() {
+      window.addEventListener('pointermove', function (e) {
+        var g = GRAB; if (!g || g.id !== e.pointerId) return;
+        g.x = e.clientX; g.y = e.clientY;
+        if (Math.abs(g.x - g.x0) > HOLD_SLOP || Math.abs(g.y - g.y0) > HOLD_SLOP) g.moved = true;
+        if (!g.on && g.moved) {
+          if (g.mouse && g.o.editing()) { clearTimeout(g.timer); grabStart_(g); }
+          else { grabEnd_(false); return; }
+        }
+        if (g.on) g.o.move(g);
+      });
+      window.addEventListener('pointerup', function (e) { if (GRAB && GRAB.id === e.pointerId) grabEnd_(true); });
+
+      window.addEventListener('pointerdown', function (e) { if (GRAB && GRAB.id !== e.pointerId) grabEnd_(false); });
+      window.addEventListener('orientationchange', function () { grabEnd_(false); });
+      window.addEventListener('pointercancel', function (e) { if (GRAB && GRAB.id === e.pointerId) grabEnd_(false); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) grabEnd_(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (BD_EDIT || SEC_EDIT)) { grabEnd_(false); editFinish_(); } });
+      el('bdDone').addEventListener('click', editFinish_);
+
+      document.addEventListener('click', function (e) {
+        if (!(BD_EDIT || SEC_EDIT) || !e.detail || Date.now() - GRAB_END < 300) return;
+        var t = e.target;
+        if (!t || !t.closest || t.closest(BD_EDIT ? '#wdGrid, #bdDone' : '.sec-head, #bdDone')) return;
+        if (t.closest('.tab-btn')) { boardEdit_(false); secEdit_(false); return; }
+        e.preventDefault(); e.stopPropagation(); editFinish_();
+      }, true);
+    }
+
     function secEdit_(on) {
       if (SEC_EDIT === !!on || (on && (STATUS_OPEN || standbyFull_()))) return;
       if (on) { boardEdit_(false); holdOff_(); jumpMenu_(false); }
-      SEC_EDIT = !!on; SEC_DRAG = null;
+      else if (GRAB && GRAB.o === SEC_GRAB) grabEnd_(false);
+      SEC_EDIT = !!on;
       document.documentElement.classList.toggle('sec-editing', SEC_EDIT);
-      Array.prototype.forEach.call(document.querySelectorAll('.sec-drag'), function (n) { n.classList.remove('sec-drag'); });
       el('bdDone').hidden = !SEC_EDIT;
-      if (on) { el('bdHint').textContent = '右のつまみを上下に動かす'; window.scrollTo(0, 0); }
-      secMarks_(); renderJump_();
+      Array.prototype.forEach.call(document.querySelectorAll('.sec-head'), function (h) {
+        var u = h.closest('.set-sec, .tab-panel');
+        if (u) secHeadName_(h, u);
+      });
+      if (on) { el('bdHint').textContent = '押したまま上下に動かす'; window.scrollTo(0, 0); }
+      renderJump_();
       if (!on) { SEC_NEAR = []; syncNear_(); }
-      boardSay_(SEC_EDIT ? '並べ替え中です。上へ・下へのボタンでも動かせます' : '並べ替えを終えました');
+      boardSay_(SEC_EDIT ? '並べ替え中です。見出しを上下に動かせます' : '並べ替えを終えました');
     }
 
     function secFinish_() {
@@ -5408,24 +5490,17 @@
       secEdit_(false);
       var n = el(id); if (!n) return;
       n.scrollIntoView({ block: 'start' });
-      var g = n.querySelector('.sec-grip'); if (g) g.focus({ preventScroll: true });
+      var h = n.querySelector('.sec-head h2');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       syncNear_();
     }
-
-    function secMarks_() {
-      var ids = secUnits_(PANE);
-      ids.forEach(function (id, i) {
-        Array.prototype.forEach.call(el(id).querySelectorAll('.sec-up'), function (b) {
-          b.setAttribute('aria-disabled', (b.getAttribute('data-sec-move') === '-1' ? i === 0 : i === ids.length - 1) ? 'true' : 'false');
-        });
-      });
-    }
+    function secSave_() { try { window.localStorage.setItem(ORDER_KEY, JSON.stringify(SEC_ORDER)); } catch (e) {   } }
     function secPut_(id, target, after) {
       SEC_ORDER = Object.assign({}, SEC_ORDER);
       SEC_ORDER[PANE] = secOrderPut(SEC_ORDER[PANE], id, target, after);
       SEC_LAST = id;
-      try { window.localStorage.setItem(ORDER_KEY, JSON.stringify(SEC_ORDER)); } catch (e) {   }
-      applySections_(); secMarks_();
+      if (!SEC_DRAG) secSave_();
+      flow_(secUnits_(PANE).map(el), function () { applySections_(); if (!SEC_DRAG) keepSeen_(el(id).querySelector('.sec-head')); }, SEC_DRAG ? el(SEC_DRAG.id) : null);
       boardSay_(el(id).getAttribute('data-name') + ' を ' + (secUnits_(PANE).indexOf(id) + 1) + ' 番目へ動かしました');
     }
 
@@ -5435,35 +5510,77 @@
     }
 
     function secDragTo_(id, y) {
-      var ids = secUnits_(PANE), i = ids.indexOf(id);
-      function mid(n) { var r = el(n).getBoundingClientRect(); return (r.top + r.bottom) / 2; }
-      if (i > 0 && y < mid(ids[i - 1])) secPut_(id, ids[i - 1], false);
-      else if (i < ids.length - 1 && y > mid(ids[i + 1])) secPut_(id, ids[i + 1], true);
+      function mid(n) { return el(n).offsetTop + el(n).offsetHeight / 2; }
+      for (var k = 0; k < 20; k++) {
+        var ids = secUnits_(PANE), i = ids.indexOf(id);
+        if (i > 0 && y < mid(ids[i - 1])) secPut_(id, ids[i - 1], false);
+        else if (i < ids.length - 1 && y > mid(ids[i + 1])) secPut_(id, ids[i + 1], true);
+        else return;
+      }
+    }
+    var SEC_GRAB = {
+      editing: function () { return SEC_EDIT; },
+      pick: function (e) {
+        var h = e.target && e.target.closest ? e.target.closest('.sec-head') : null, u = h && h.closest('.set-sec, .tab-panel');
+        return u && !STATUS_OPEN && secUnits_(PANE).indexOf(u.id) >= 0 ? { id: u.id } : null;
+      },
+      area: function () {
+
+        var r = secUnits_(PANE).filter(function (id) { return !SEC_DRAG || id !== SEC_DRAG.id; }).map(function (id) { return el(id).getBoundingClientRect(); });
+        return r.length ? { top: r[0].top, bottom: r[r.length - 1].bottom } : null;
+      },
+      start: function (g) {
+        var n = g.n = el(g.u.id), was = n.querySelector('.sec-head').getBoundingClientRect().top;
+        if (!SEC_EDIT) {
+          secEdit_(true);
+          var gap = was - n.getBoundingClientRect().top;
+          g.pad = Math.max(0, gap); g.box = n.parentNode;
+          g.box.style.paddingTop = g.pad + 'px';
+          if (gap < 0) { g.box.style.paddingBottom = '100vh'; window.scrollBy(0, -gap); }
+        }
+        SEC_LAST = g.u.id; SEC_DRAG = { id: g.u.id }; g.was = SEC_ORDER;
+        g.y0 = g.y; g.s0 = window.scrollY || 0; g.top = n.offsetTop;
+        n.classList.add('sec-drag');
+      },
+      move: function (g) {
+        var want = g.top + g.y - g.y0 + (window.scrollY || 0) - g.s0;
+        secDragTo_(g.u.id, want + g.n.offsetHeight / 2);
+        g.n.style.transform = 'translateY(' + (want - g.n.offsetTop) + 'px)';
+      },
+      end: function (g, ok) {
+        SEC_DRAG = null;
+        var moved = g.was !== SEC_ORDER;
+        if (moved && ok) secSave_();
+        flow_(secUnits_(PANE).map(el), function () {
+          if (moved && !ok) { SEC_ORDER = g.was; applySections_(); }
+          g.n.style.transform = ''; g.n.classList.remove('sec-drag');
+          if (g.box) { var y = window.scrollY || 0; g.box.style.paddingTop = g.box.style.paddingBottom = ''; window.scrollTo(0, Math.max(0, y - g.pad)); }
+        });
+        if (moved && !ok) boardSay_(g.n.getAttribute('data-name') + ' を元の場所へ戻しました');
+      }
+    };
+
+    function secHeadName_(h, u) {
+      h.setAttribute('tabindex', '0'); h.setAttribute('role', 'group');
+      h.setAttribute('aria-label', u.getAttribute('data-name') + (SEC_EDIT ? '。上下の矢印キーで動かせます' : ''));
+      if (SEC_EDIT) h.removeAttribute('aria-describedby'); else h.setAttribute('aria-describedby', 'secHint');
     }
     function setupSecEdit_() {
-      function unitOf(t) { var n = t && t.closest ? t.closest('.sec-grip, .sec-up') : null, u = n && n.closest('.set-sec, .tab-panel'); return u ? u.id : ''; }
-      el('app').addEventListener('click', function (e) {
-        var id = unitOf(e.target); if (!id) return;
-        var up = e.target.closest('.sec-up');
-        if (!up) { if (!SEC_EDIT) { SEC_LAST = id; secEdit_(true); } return; }
-        secStep_(id, Number(up.getAttribute('data-sec-move')));
-        up.focus({ preventScroll: true });
+      Array.prototype.forEach.call(document.querySelectorAll('.sec-head'), function (h) {
+        var u = h.closest('.set-sec, .tab-panel');
+        grabOn_(h, SEC_GRAB);
+        if (u) secHeadName_(h, u);
       });
       el('app').addEventListener('keydown', function (e) {
-        var dir = { ArrowUp: -1, ArrowDown: 1 }[e.key], g = e.target.closest ? e.target.closest('.sec-grip') : null;
-        if (!SEC_EDIT || !dir || !g) return;
-        e.preventDefault(); secStep_(unitOf(g), dir); g.focus({ preventScroll: true });
+        var h = e.target.closest ? e.target.closest('.sec-head') : null, u = h && h.closest('.set-sec, .tab-panel');
+        if (!u) return;
+        if (!SEC_EDIT) { if (editKey_(e)) { e.preventDefault(); SEC_LAST = u.id; secEdit_(true); if (SEC_EDIT) h.focus({ preventScroll: true }); } return; }
+        var dir = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!dir) return;
+        e.preventDefault(); el('bdHint').textContent = ''; secStep_(u.id, dir); h.focus({ preventScroll: true });
       });
-      el('app').addEventListener('pointerdown', function (e) {
-        if (!SEC_EDIT || SEC_DRAG || !e.target.closest('.sec-grip') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-        SEC_DRAG = { id: unitOf(e.target), p: e.pointerId };
-        el(SEC_DRAG.id).classList.add('sec-drag');
-      });
-      window.addEventListener('pointermove', function (e) { if (SEC_DRAG && SEC_DRAG.p === e.pointerId) secDragTo_(SEC_DRAG.id, e.clientY); });
-      function drop(e) { if (!SEC_DRAG || SEC_DRAG.p !== e.pointerId) return; el(SEC_DRAG.id).classList.remove('sec-drag'); SEC_DRAG = null; }
-      window.addEventListener('pointerup', drop);
-      window.addEventListener('pointercancel', drop);
     }
+
+    function editKey_(e) { return e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey); }
 
     var JUMP_IDLE_MS = 2000;
     var JUMP_OPEN = false, JUMP_STILL = true, JUMP_TIMER = 0, NEAR_TIMER = 0;
@@ -5719,11 +5836,9 @@
       var show = !!(st && (st.available || st.enabled));
       head.hidden = card.hidden = !show;
       if (!show) return;
-
-      var sec = el('setLock'), was = sec.getAttribute('data-name'), name = st.label + ' で開く';
-      sec.setAttribute('data-name', name);
+      var name = st.label + ' で開く';
+      el('setLock').setAttribute('data-name', name);
       el('lockTitle').textContent = name;
-      Array.prototype.forEach.call(head.querySelectorAll('[aria-label]'), function (b) { b.setAttribute('aria-label', b.getAttribute('aria-label').replace(was, name)); });
       note.textContent = st.enabled
         ? '使っています。アプリを開くたびに、' + st.label + ' で本人かどうかを確かめます。'
         : '使っていません。使うと、アプリを開くたびに ' + st.label + ' で本人かどうかを確かめます。';
@@ -5831,8 +5946,7 @@
         applyPayload(p);
         applySections_();
 
-        [renderTodayBand, renderNextChips, renderTodayNumbers, renderEvalAsOf, renderDayBand,
-          renderSummary, renderTodayEval, renderWeekKpi, renderCare, renderIntake, renderStamp_, renderBoard].forEach(function (f) { try { f(); } catch (e) {   } });
+        [renderEvalAsOf, renderDayBand, renderSummary, renderTodayEval, renderWeekKpi, renderCare, renderIntake, renderStamp_, renderHomeLive].forEach(function (f) { try { f(); } catch (e) {   } });
 
         if (JSON.stringify(CHART) !== before) draw_('gina');
         if (done) done(true);
@@ -5883,7 +5997,7 @@
       if (!KEEP.on) { setKeepNote_(''); standbyPeek_(false); document.documentElement.classList.remove('sb-night'); }
       document.documentElement.classList.toggle('standby', KEEP.on);
       if (KEEP.on) {
-        try { boardEdit_(false); } catch (eBe) {   }
+        try { boardEdit_(false); secEdit_(false); } catch (eBe) {   }
         requestWakeLock_();
         try { if (!standbyViewOk_()) activateTab('tab-home'); } catch (eH) {   }
         try { renderBoard(); } catch (eR) {   }
@@ -5893,7 +6007,7 @@
             renderStandClock_();
             if (document.hidden) return;
             if (standbyExpired_()) return;
-            try { renderBoard(); } catch (eT) {   }
+            try { if (!grabBusy_()) renderBoard(); } catch (eT) {   }
             standbyIdleCheck_();
             if (Date.now() - VER_AT >= HOUR_MS) verCheck_();
             if (Date.now() - KEEP.lastFull >= HOUR_MS) loadKind_('dash');
@@ -6308,27 +6422,23 @@
       (Array.isArray(raw.order) ? raw.order : []).forEach(function (id) { if (ids.indexOf(id) >= 0 && !seen[id]) { seen[id] = 1; order.push(id); } });
       ids.forEach(function (id) { if (!seen[id]) { seen[id] = 1; order.push(id); } });
       (Array.isArray(raw.hidden) ? raw.hidden : []).forEach(function (id) { if (ids.indexOf(id) >= 0 && hidden.indexOf(id) < 0) hidden.push(id); });
+      if (hidden.length >= ids.length) hidden = [];
       ids.forEach(function (id) { if (wdSizes_(id).indexOf(rs[id]) > 0) size[id] = rs[id]; });
       return { order: order, hidden: hidden, size: size };
     }
     function boardCfgWith_(cfg, o) { return { order: o.order || cfg.order.slice(), hidden: o.hidden || cfg.hidden.slice(), size: o.size || Object.assign({}, cfg.size) }; }
 
-    function boardCfgMove(cfg, id, dir) {
-      var o = cfg.order.slice(), i = o.indexOf(id), j = i + dir;
-      if (i < 0 || j < 0 || j >= o.length) return boardCfgWith_(cfg, {});
-      var t = o[i]; o[i] = o[j]; o[j] = t;
-      return boardCfgWith_(cfg, { order: o });
-    }
     function boardCfgToggle(cfg, id) {
       var h = cfg.hidden.slice(), i = h.indexOf(id);
-      if (i >= 0) h.splice(i, 1); else h.push(id);
+      if (i >= 0) h.splice(i, 1); else if (cfg.order.length - h.length > 1) h.push(id);
       return boardCfgWith_(cfg, { hidden: h });
     }
 
-    function boardCfgMoveTo(cfg, placed, id, to) {
-      var o = placed.slice(), j = o.indexOf(to), i = o.indexOf(id);
-      if (i < 0 || j < 0 || i === j) return boardCfgWith_(cfg, {});
-      o.splice(i, 1); o.splice(j, 0, id);
+    function boardCfgMoveTo(cfg, placed, id, to, after) {
+      var o = placed.filter(function (x) { return x !== id; }), j = o.indexOf(to);
+      if (j < 0 || o.length === placed.length) return boardCfgWith_(cfg, {});
+      o.splice(j + (after ? 1 : 0), 0, id);
+      if (o.join() === placed.join()) return boardCfgWith_(cfg, {});
       cfg.order.forEach(function (h, k) { if (o.indexOf(h) < 0) o.splice(k ? o.indexOf(cfg.order[k - 1]) + 1 : 0, 0, h); });
       return boardCfgWith_(cfg, { order: o });
     }
@@ -6338,11 +6448,26 @@
     function boardCfgSize(cfg, id, dir) {
       var list = wdSizes_(id), cur = (cfg.size || {})[id] || '', i = list.indexOf(cur), size = Object.assign({}, cfg.size), next;
       if (!list.length) return boardCfgWith_(cfg, {});
-      if (!dir) next = list[(i + 1) % list.length];
-      else if (!cur) next = dir > 0 ? list[list.length - 1] : 'S';
+      if (!cur) next = dir > 0 ? list[list.length - 1] : 'S';
       else next = list[Math.max(1, Math.min(list.length - 1, i + dir))];
       if (next) size[id] = next; else delete size[id];
       return boardCfgWith_(cfg, { size: size });
+    }
+
+    function boardSizeNear(id, cur, box, w, h, cell) {
+      var best = cur, min = Math.abs(box.w - w) + Math.abs(box.h - h);
+      wdSizes_(id).forEach(function (z) {
+        if (!z || z === cur) return;
+        var p = wdSpec(id, cell.cols, z), d = Math.abs(p.w * (cell.col + cell.gap) - cell.gap - w) + Math.abs(p.h * (cell.row + cell.gap) - cell.gap - h);
+        if (d < min) { min = d; best = z; }
+      });
+      return best;
+    }
+
+    function boardPullRate(sizes, now, room) {
+      var max = Math.max.apply(null, sizes), below = sizes.concat(now).filter(function (n) { return n < max - 1; });
+      if (max <= now + 1 || !below.length) return 1;
+      return Math.max(1, ((max + Math.max.apply(null, below)) / 2 - now) / (Math.max(10, room) * 0.6));
     }
 
     function wdSpec(id, cols, size) {
@@ -6405,53 +6530,48 @@
       var mq = function (q) { return !!window.matchMedia && window.matchMedia(q).matches; };
       return mq('(min-width: 1000px)') ? 24 : (mq('(min-width: 721px)') ? 12 : 2);
     }
-    function applyBoardCfg_() {
-      var grid = el('wdGrid'); if (!grid || !BOARD_CFG) return;
-      var cols = boardCols_(), shown = BOARD_CFG.order.filter(function (id) { return el('wd-' + id) && BOARD_CFG.hidden.indexOf(id) < 0; });
+
+    function applyBoardCfg_(cfg, live) {
+      cfg = cfg || BOARD_CFG;
+      var grid = el('wdGrid'); if (!grid || !cfg) return;
+      var cols = boardCols_(), has = cfg.order.filter(function (id) { return el('wd-' + id); });
+      var off = has.filter(function (id) { return cfg.hidden.indexOf(id) >= 0; }), shown = has.filter(function (id) { return off.indexOf(id) < 0; });
       grid.style.setProperty('--cols', cols);
-      var put = boardPack(shown.map(function (id) { return wdSpec(id, cols, BOARD_CFG.size[id]); }), cols);
+      var put = boardPack(shown.map(function (id) { return wdSpec(id, cols, cfg.size[id]); }), cols);
       BOARD_PLACED = put.map(function (p) { return p.id; });
-      BOARD_CFG.hidden.forEach(function (id) { var w = el('wd-' + id); if (w) w.hidden = true; });
+      if (BD_EDIT) {
+        var end = put.reduce(function (m, p) { return Math.max(m, p.y + p.h); }, 0);
+        boardPack(off.map(function (id) { return wdSpec(id, cols, 'S'); }), cols).forEach(function (p) { p.y += end; put.push(p); });
+      } else off.forEach(function (id) { el('wd-' + id).hidden = true; });
       put.forEach(function (p, i) {
         var w = el('wd-' + p.id), at = grid.children[i];
         w.hidden = false;
         w.style.setProperty('--gx', p.x + 1); w.style.setProperty('--gy', p.y + 1);
         w.style.setProperty('--gw', p.w); w.style.setProperty('--gh', p.h);
         w.classList.toggle('wd-s1', p.h === 1);
-        if (at !== w) grid.insertBefore(w, at || null);
-        var b = w.querySelector('.wd-size'); if (b) wdSizeSync_(b, p.id);
+        w.classList.toggle('wd-off', i >= shown.length);
+        if (!live && at !== w) grid.insertBefore(w, at || null);
+        if (BD_EDIT) wdTools_(w, p.id, cfg, i >= shown.length);
       });
     }
     var WD_SIZE_NAME = { '': '自動', S: '小', M: '中', L: '大' };
-    function wdSizeName_(id) { return WD_SIZE_NAME[(BOARD_CFG && BOARD_CFG.size[id]) || '']; }
-    function wdSizeBtn_(id, name, cls) {
-      return '<button type="button" class="' + cls + '" data-wd-size="' + id + '" aria-label="' + escHtml(name) + ' の大きさ: ' + wdSizeName_(id) + '">' + (cls === 'eye-btn' ? '大きさ ' : '') + wdSizeName_(id) + '</button>';
-    }
-    function wdSizeSync_(b, id) {
-      b.textContent = wdSizeName_(id);
-      b.setAttribute('aria-label', el('wd-' + id).getAttribute('data-name') + ' の大きさ: ' + wdSizeName_(id));
-    }
 
-    function weIcon_(w) {
-      var st = w.querySelector('.wd-ic .av-stack');
-      if (st) return st.outerHTML;
-      var im = Array.prototype.slice.call(w.querySelectorAll('.wd-ic img')).pop();
-      return im ? '<img src="' + escHtml(im.getAttribute('src') || '') + '" alt="">' : GinaAvatar.html('calm', 'icon');
+    function wdTools_(w, id, cfg, off) {
+      var name = w.getAttribute('data-name'), list = wdSizes_(id), s = w.querySelector('.wd-size'), eye = w.querySelector('.wd-eye');
+      if (!s && list.length) {
+        w.insertAdjacentHTML('beforeend', '<span class="wd-size" role="slider" tabindex="0" aria-label="' + escHtml(name) + ' の大きさ" aria-valuemin="0" aria-valuemax="' + (list.length - 1) + '"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M20 8v3a9 9 0 0 1-9 9H8"/></svg></span>');
+        s = w.querySelector('.wd-size');
+      }
+      if (!eye) { w.insertAdjacentHTML('beforeend', '<button type="button" class="wd-eye"></button>'); eye = w.querySelector('.wd-eye'); }
+      if (s) { var z = cfg.size[id] || ''; s.setAttribute('aria-valuenow', list.indexOf(z)); s.setAttribute('aria-valuetext', WD_SIZE_NAME[z]); }
+      w.setAttribute('aria-label', name + (off ? '。隠しています' : '。矢印キーで動かせます'));
+      var say = name + (off ? ' を出す' : ' を隠す');
+      if (eye.getAttribute('aria-label') !== say) {
+        eye.setAttribute('aria-label', say);
+        eye.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10' + (off ? 'M12 7v10' : '') + '"/></svg>';
+      }
     }
-    function renderWdEdit() {
-      var ul = el('wdEditList'); if (!ul || !BOARD_CFG) return;
-      ul.innerHTML = BOARD_CFG.order.map(function (id, i) {
-        var w = el('wd-' + id); if (!w) return '';
-        var off = BOARD_CFG.hidden.indexOf(id) >= 0, name = w.getAttribute('data-name');
-        return '<li class="' + (off ? 'we-off' : '') + '" data-cat="' + escHtml(w.getAttribute('data-cat')) + '"><span class="we-ic wd" data-cat="' + escHtml(w.getAttribute('data-cat')) + '">' + weIcon_(w) + '</span>'
-          + '<span class="we-name">' + escHtml(name) + '</span>'
-          + '<button type="button" class="eye-btn" data-we-move="-1" data-we-id="' + id + '" aria-label="' + escHtml(name) + ' を前へ"' + (i === 0 ? ' aria-disabled="true"' : '') + '>↑</button>'
-          + '<button type="button" class="eye-btn" data-we-move="1" data-we-id="' + id + '" aria-label="' + escHtml(name) + ' を後ろへ"' + (i === BOARD_CFG.order.length - 1 ? ' aria-disabled="true"' : '') + '>↓</button>'
-          + (wdSizes_(id).length ? wdSizeBtn_(id, name, 'eye-btn') : '')
-          + '<label><input type="checkbox" data-we-show="' + id + '"' + (off ? '' : ' checked') + '>表示</label></li>';
-      }).join('');
-    }
-    function setBoardCfg_(cfg) { BOARD_CFG = cfg; saveBoardCfg_(); applyBoardCfg_(); renderWdEdit(); try { renderBoard(); } catch (e) {   } }
+    function setBoardCfg_(cfg) { BOARD_CFG = cfg; saveBoardCfg_(); applyBoardCfg_(); try { renderBoard(); } catch (e) {   } }
 
     function wdBody_(id, html) { var e = el('wdb-' + id); if (e && e.innerHTML !== html) e.innerHTML = html; }
 
@@ -6731,124 +6851,168 @@
       return h.join('');
     }
 
-    var HOLD_MS = 450, HOLD_EDIT_MS = 180, HOLD_SLOP = 10, PINCH_UP = 1.25, PINCH_DOWN = 0.8;
-    var BD_EDIT = false, BD_G = null;
+    var BD_EDIT = false, BD_LAST = '';
     function boardSay_(t) { var n = el('freshLive'); if (n) n.textContent = t; }
+    function boardCards_() { return Array.prototype.slice.call(document.querySelectorAll('#wdGrid > .wd')); }
     function boardEdit_(on) {
       if (BD_EDIT === !!on) return;
-      if (on) secEdit_(false);
+      if (on) secEdit_(false); else if (GRAB && GRAB.o === BOARD_GRAB) grabEnd_(false);
       BD_EDIT = !!on;
-      if (on) el('bdHint').textContent = '長押しで移動・角のボタンで大きさ';
-      if (!on) boardGestureEnd_(false);
+      if (on) el('bdHint').textContent = '押したまま動かす・右下を引いて大きさ';
       document.documentElement.classList.toggle('bd-editing', BD_EDIT);
       el('bdDone').hidden = !BD_EDIT;
-      Array.prototype.forEach.call(document.querySelectorAll('#wdGrid > .wd'), function (w) {
-        var id = w.getAttribute('data-wd');
+      boardCards_().forEach(function (w) {
+        var open = w.getAttribute('data-wd') !== 'clock';
 
-        if (id !== 'clock') {
-          w.setAttribute('role', BD_EDIT ? 'group' : 'button');
-          if (BD_EDIT) { w.removeAttribute('tabindex'); w.removeAttribute('aria-describedby'); w.setAttribute('aria-label', w.getAttribute('data-name')); }
-          else { w.setAttribute('tabindex', '0'); w.setAttribute('aria-describedby', 'wdHint'); w.removeAttribute('aria-label'); }
-        }
-        if (BD_EDIT && !w.querySelector('.wd-size') && wdSizes_(id).length) w.insertAdjacentHTML('beforeend', wdSizeBtn_(id, w.getAttribute('data-name'), 'eye-btn wd-size'));
+        if (BD_EDIT) { w.setAttribute('role', 'group'); w.setAttribute('tabindex', '0'); w.removeAttribute('aria-describedby'); return; }
+        w.removeAttribute('aria-label');
+        if (open) { w.setAttribute('role', 'button'); w.setAttribute('aria-describedby', 'wdHint'); } else { w.removeAttribute('role'); w.removeAttribute('tabindex'); }
       });
-      boardSay_(BD_EDIT ? '並べ替え中です。カードを動かせます' : '並べ替えを終えました');
+      applyBoardCfg_();
+      boardSay_(BD_EDIT ? '編集中です。カードを動かすか、右下のつまみで大きさを変えられます' : '編集を終えました');
+    }
+
+    function boardFinish_() {
+      boardEdit_(false);
+      var w = el('wd-' + BD_LAST);
+      if (!w || w.hidden) w = el('tab-home-h');
+      if (w.getAttribute('tabindex') === null) w.setAttribute('tabindex', '-1');
+      try { w.focus({ preventScroll: true }); } catch (e) {   }
+    }
+    function boardSaySize_(id) { boardSay_(el('wd-' + id).getAttribute('data-name') + ' の大きさ: ' + WD_SIZE_NAME[BOARD_CFG.size[id] || '']); }
+    function boardSayPlace_(id, was) {
+      var to = BOARD_PLACED.indexOf(id);
+      boardSay_(el('wd-' + id).getAttribute('data-name') + (to === was ? ' の場所は変わりませんでした' : ' を ' + (to + 1) + ' 番目へ動かしました'));
     }
     function boardSizeStep_(id, dir) {
       var next = boardCfgSize(BOARD_CFG, id, dir);
       if (JSON.stringify(next.size) === JSON.stringify(BOARD_CFG.size)) return;
-      setBoardCfg_(next);
-      boardSay_(el('wd-' + id).getAttribute('data-name') + ' の大きさ: ' + wdSizeName_(id));
+      flow_(boardCards_(), function () { setBoardCfg_(next); keepSeen_(el('wd-' + id)); }, null, true);
+      boardSaySize_(id);
     }
 
-    function boardGestureEnd_(drop) {
-      var g = BD_G; BD_G = null;
-      if (!g) return;
-      clearTimeout(g.timer);
-      if (g.w) { g.w.classList.remove('wd-drag'); g.w.style.transform = ''; document.documentElement.classList.remove('bd-drag'); }
-      if (g.to) g.to.classList.remove('wd-to');
-      if (!drop || !g.w || !g.to) return;
-      var id = g.w.getAttribute('data-wd'), was = BOARD_PLACED.indexOf(id);
-      setBoardCfg_(boardCfgMoveTo(BOARD_CFG, BOARD_PLACED, id, g.to.getAttribute('data-wd')));
-      var to = BOARD_PLACED.indexOf(id);
-      boardSay_(g.w.getAttribute('data-name') + (to === was ? ' の場所は変わりませんでした' : ' を ' + (to + 1) + ' 番目へ動かしました'));
+    function boardStep_(id, dir) {
+      var placed = BOARD_PLACED, was = placed.indexOf(id), next = BOARD_CFG;
+      if (was < 0 || !placed[was + dir]) return;
+      flow_(boardCards_(), function () {
+
+        for (var k = was + dir; placed[k]; k += dir) {
+          var c = boardCfgMoveTo(BOARD_CFG, placed, id, placed[k], dir > 0);
+          applyBoardCfg_(c, true);
+          if ((BOARD_PLACED.indexOf(id) - was) * dir > 0) { next = c; break; }
+        }
+        setBoardCfg_(next); keepSeen_(el('wd-' + id));
+      });
+      boardSayPlace_(id, was);
     }
-    function boardDragStart_(g, w) {
-      if (!BD_EDIT) boardEdit_(true);
-      g.w = w; g.sy = window.scrollY || 0;
-      var r = w.getBoundingClientRect();
-      g.home = { l: r.left, r: r.right, t: r.top + g.sy, b: r.bottom + g.sy };
-      w.classList.add('wd-drag'); document.documentElement.classList.add('bd-drag'); renderJump_();
-      (function edge() {
-        if (BD_G !== g || !g.w) return;
-        var d = g.y < 90 ? -8 : (g.y > window.innerHeight - 110 ? 8 : 0);
-        if (d && g.moved) { window.scrollBy(0, d); boardDragMove_(g); }
-        window.requestAnimationFrame(edge);
-      })();
+
+    function boardBox_(w) {
+      var r = el('wdGrid').getBoundingClientRect();
+      return { l: r.left + w.offsetLeft, t: r.top + w.offsetTop, w: w.offsetWidth, h: w.offsetHeight };
     }
-    function boardDragMove_(g) {
-      g.w.style.transform = 'translate(' + (g.x - g.x0) + 'px,' + (g.y - g.y0 + (window.scrollY || 0) - g.sy) + 'px)';
-      var hit = document.elementFromPoint(g.x, g.y), to = hit && hit.closest ? hit.closest('#wdGrid > .wd') : null;
-      var h = g.home, y = g.y + (window.scrollY || 0);
-      if (g.x >= h.l && g.x <= h.r && y >= h.t && y <= h.b) to = null;
-      else if (to === g.w || (!to && hit && hit.id === 'wdGrid')) to = to ? null : g.to;
-      if (to === g.to) return;
-      if (g.to) g.to.classList.remove('wd-to');
-      g.to = to; if (to) to.classList.add('wd-to');
+
+    function homeOf_(b, x, y) {
+      var l = Math.min(b.l, x), t = Math.min(b.t, y);
+      return { l: l, t: t + (window.scrollY || 0), w: Math.max(b.l + b.w, x) - l, h: Math.max(b.t + b.h, y) - t };
     }
+
+    function boardOver_(g) {
+      var hit = null, h = g.home, y = g.y + (window.scrollY || 0);
+      if (g.x >= h.l && g.x <= h.l + h.w && y >= h.t && y <= h.t + h.h) return { key: 'home' };
+      BOARD_PLACED.some(function (id) {
+        if (id === g.u.id) return false;
+        var b = boardBox_(el('wd-' + id));
+        if (g.x < b.l || g.x > b.l + b.w || g.y < b.t || g.y > b.t + b.h) return false;
+        hit = { id: id, after: BOARD_PLACED.indexOf(id) > BOARD_PLACED.indexOf(g.u.id), key: id };
+        return true;
+      });
+      return hit;
+    }
+    function boardPreview_(g, cfg) { g.cfg = cfg; flow_(boardCards_(), function () { applyBoardCfg_(cfg, true); }, g.u.size ? null : g.w); }
+    function boardDrag_(g) {
+      var o = g.moved ? boardOver_(g) : { key: 'home' }, k = o ? o.key : '';
+      if (k !== g.key) {
+        g.key = k;
+        var next = k === 'home' ? g.base : o ? boardCfgMoveTo(g.base, g.placed, g.u.id, o.id, o.after) : g.cfg;
+        if (next.order.join() !== g.cfg.order.join()) {
+          boardPreview_(g, next);
+          o = boardOver_(g); g.key = o ? o.key : '';
+        }
+      }
+      var b = boardBox_(g.w);
+      g.w.style.transform = 'translate(' + (g.x - g.fx * b.w - b.l) + 'px,' + (g.y - g.fy * b.h - b.t) + 'px)';
+    }
+    function boardPull_(g) {
+      var dx = g.x - g.x0, dy = g.y - g.y0;
+      var z = boardSizeNear(g.u.id, g.size, g.box, g.box.w + dx * (dx > 0 ? g.kx : 1), g.box.h + dy * (dy > 0 ? g.ky : 1), g.cell), size = Object.assign({}, g.base.size);
+      if (z === (g.cfg.size[g.u.id] || '')) return;
+      if (z) size[g.u.id] = z; else delete size[g.u.id];
+      boardPreview_(g, boardCfgWith_(g.base, { size: size }));
+    }
+    var BOARD_GRAB = {
+      editing: function () { return BD_EDIT; },
+      pick: function (e) {
+        var t = e.target, w = t && t.closest ? t.closest('#wdGrid > .wd') : null;
+        if (!w || t.closest('.wd-eye') || w.classList.contains('wd-off')) return null;
+        var size = !!t.closest('.wd-size');
+        return { id: w.getAttribute('data-wd'), size: size, now: size };
+      },
+      area: function () { return el('wdGrid').getBoundingClientRect(); },
+      start: function (g) {
+        if (!BD_EDIT) boardEdit_(true);
+        BD_LAST = g.u.id; g.w = el('wd-' + g.u.id); g.base = g.cfg = BOARD_CFG; g.placed = BOARD_PLACED;
+        var b = g.box = boardBox_(g.w); g.home = homeOf_(b, g.x0, g.y0);
+        var cols = boardCols_(), gap = parseFloat(window.getComputedStyle(el('wdGrid')).columnGap) || 0;
+        if (g.u.size) {
+          var rows = Number(g.w.style.getPropertyValue('--gh')) || 1;
+          g.size = BOARD_CFG.size[g.u.id] || '';
+          g.cell = { cols: cols, gap: gap, col: (el('wdGrid').offsetWidth - gap * (cols - 1)) / cols, row: (b.h - gap * (rows - 1)) / rows };
+          var spec = wdSizes_(g.u.id).filter(Boolean).map(function (z) { return wdSpec(g.u.id, cols, z); });
+          g.kx = boardPullRate(spec.map(function (p) { return p.w * (g.cell.col + gap) - gap; }), b.w, document.documentElement.clientWidth - g.x0);
+          g.ky = boardPullRate(spec.map(function (p) { return p.h * (g.cell.row + gap) - gap; }), b.h, window.innerHeight - g.y0);
+          return;
+        }
+        g.fx = Math.max(0, Math.min(1, (g.x - b.l) / b.w)); g.fy = Math.max(0, Math.min(1, (g.y - b.t) / b.h));
+        g.key = '';
+        g.w.classList.add('wd-drag');
+      },
+      move: function (g) { if (g.u.size) boardPull_(g); else boardDrag_(g); },
+      end: function (g, ok) {
+        var was = g.placed.indexOf(g.u.id), kept = ok && JSON.stringify(g.cfg) !== JSON.stringify(g.base);
+        flow_(boardCards_(), function () {
+          g.w.classList.remove('wd-drag'); g.w.style.transform = '';
+          if (kept) setBoardCfg_(g.cfg); else applyBoardCfg_();
+        });
+        if (!ok) return;
+        if (g.u.size) { if (kept) boardSaySize_(g.u.id); } else if (g.moved) boardSayPlace_(g.u.id, was);
+      }
+    };
     function setupBoardEdit_() {
       var grid = el('wdGrid'); if (!grid) return;
-      function dist(g) { var k = Object.keys(g.pts), a = g.pts[k[0]], b = g.pts[k[1]]; return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 1; }
-      grid.addEventListener('pointerdown', function (e) {
-        if (standbyFull_() || (e.pointerType === 'mouse' && e.button !== 0)) return;
-        var w = e.target.closest ? e.target.closest('#wdGrid > .wd') : null;
-        if (!w || e.target.closest('.wd-size')) return;
-        if (BD_G && !BD_G.w && BD_EDIT && Object.keys(BD_G.pts).length === 1) {
-          clearTimeout(BD_G.timer);
-          BD_G.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
-          BD_G.pinch = dist(BD_G);
-          return;
-        }
-        if (BD_G) { boardGestureEnd_(false); return; }
-        var g = BD_G = { id: e.pointerId, pts: {}, card: w, w: null, to: null, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, pinch: 0 };
-        g.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
-        g.timer = setTimeout(function () { if (BD_G === g) boardDragStart_(g, w); }, BD_EDIT ? HOLD_EDIT_MS : HOLD_MS);
-      });
-      window.addEventListener('pointermove', function (e) {
-        var g = BD_G; if (!g || !g.pts[e.pointerId]) return;
-        g.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
-        if (g.pinch) {
-          var r = dist(g) / g.pinch, dir = r >= PINCH_UP ? 1 : (r <= PINCH_DOWN ? -1 : 0);
-          if (dir) { g.pinch = dist(g); boardSizeStep_(g.card.getAttribute('data-wd'), dir); }
-          return;
-        }
-        g.x = e.clientX; g.y = e.clientY;
-        if (Math.abs(g.x - g.x0) > HOLD_SLOP || Math.abs(g.y - g.y0) > HOLD_SLOP) g.moved = true;
-        if (g.w) boardDragMove_(g);
-        else if (g.moved) boardGestureEnd_(false);
-      });
-      window.addEventListener('pointerup', function (e) { if (BD_G && BD_G.pts[e.pointerId]) boardGestureEnd_(!!BD_G.w); });
-      window.addEventListener('pointercancel', function (e) { if (BD_G && BD_G.pts[e.pointerId]) boardGestureEnd_(false); });
-      document.addEventListener('visibilitychange', function () { if (document.hidden) boardGestureEnd_(false); });
-
-      grid.addEventListener('touchmove', function (e) { if (e.cancelable && BD_G && (BD_G.w || BD_G.pinch)) e.preventDefault(); }, { passive: false });
-      grid.addEventListener('contextmenu', function (e) { if (BD_G || BD_EDIT) e.preventDefault(); });
-      grid.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      grabOn_(grid, BOARD_GRAB);
       grid.addEventListener('click', function (e) {
-        var b = e.target.closest ? e.target.closest('.wd-size') : null; if (!b) return;
-        boardSizeStep_(b.getAttribute('data-wd-size'), 0);
-        try { b.focus({ preventScroll: true }); } catch (eF) {   }
+        var b = e.target.closest ? e.target.closest('.wd-eye') : null; if (!b || !BD_EDIT) return;
+        var w = b.closest('#wdGrid > .wd'), id = w.getAttribute('data-wd'), next = boardCfgToggle(BOARD_CFG, id), now = next.hidden.indexOf(id) >= 0;
+        if (next.hidden.length === BOARD_CFG.hidden.length) { boardSay_('最後の 1 枚は隠せません'); return; }
+        if (!e.detail) el('bdHint').textContent = '';
+        flow_(boardCards_(), function () { setBoardCfg_(next); if (!e.detail) keepSeen_(w); });
+        boardSay_(w.getAttribute('data-name') + (now ? ' を隠しました' : ' を出しました'));
+        b.focus({ preventScroll: true });
       });
-      function finish() {
-        if (SEC_EDIT) { secFinish_(); return; }
-        boardEdit_(false); try { el('wdEdit').focus({ preventScroll: true }); } catch (eF) {   }
-      }
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (BD_EDIT || SEC_EDIT)) finish(); });
-      el('bdDone').addEventListener('click', finish);
+      grid.addEventListener('keydown', function (e) {
+        var w = e.target.closest ? e.target.closest('#wdGrid > .wd') : null; if (!w) return;
+        var id = w.getAttribute('data-wd');
+        if (!BD_EDIT) { if (editKey_(e) && !standbyFull_()) { e.preventDefault(); BD_LAST = id; boardEdit_(true); w.focus({ preventScroll: true }); } return; }
+        var dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key], s = e.target.closest('.wd-size');
+        if (!dir || w.classList.contains('wd-off')) return;
+        e.preventDefault(); BD_LAST = id; el('bdHint').textContent = '';
+        if (s) boardSizeStep_(id, e.key === 'ArrowUp' ? 1 : (e.key === 'ArrowDown' ? -1 : dir)); else boardStep_(id, dir);
+        (s || w).focus({ preventScroll: true });
+      });
 
       ['(min-width: 721px)', '(min-width: 1000px)'].forEach(function (q) {
         var m = window.matchMedia ? window.matchMedia(q) : null;
-        if (m && m.addEventListener) m.addEventListener('change', function () { boardGestureEnd_(false); if (standbyFull_()) boardEdit_(false); applyBoardCfg_(); });
+        if (m && m.addEventListener) m.addEventListener('change', function () { grabEnd_(false); if (standbyFull_()) { boardEdit_(false); secEdit_(false); } applyBoardCfg_(); });
       });
     }
     function openWdDetail(id) {
@@ -6869,6 +7033,7 @@
       try { if (!dlg.open) dlg.showModal(); } catch (e2) { dlg.setAttribute('open', ''); }
     }
     function setupBoard() {
+      setupGrab_();
       DEFAULT_WD_IDS = wdIds_();
       BOARD_CFG = loadBoardCfg_();
       applyBoardCfg_();
@@ -6882,7 +7047,7 @@
           var id = hit(e); if (id) { e.preventDefault(); openWdDetail(id); }
         });
       }
-      var dlg = el('wdDetail'), ed = el('wdEditDlg');
+      var dlg = el('wdDetail');
       function close(d) { try { d.close(); } catch (e) { d.removeAttribute('open'); } }
       if (dlg) {
         el('wdDetailClose').addEventListener('click', function () { close(dlg); });
@@ -6893,30 +7058,6 @@
           close(dlg);
           if (KEEP.on) standbyPeek_(true);
           try { activateTab(b.getAttribute('data-dt-goto'), true); } catch (e2) {   }
-        });
-      }
-      if (ed) {
-        el('wdEdit').addEventListener('click', function () { renderWdEdit(); try { ed.showModal(); } catch (e) { ed.setAttribute('open', ''); } });
-        el('wdEditClose').addEventListener('click', function () { close(ed); });
-        el('wdEditMove').addEventListener('click', function () { close(ed); boardEdit_(true); try { el('wdGrid').scrollIntoView({ block: 'start' }); el('bdDone').focus({ preventScroll: true }); } catch (eM) {   } });
-        el('wdEditReset').addEventListener('click', function () { setBoardCfg_(boardCfgNormalize(null, DEFAULT_WD_IDS)); });
-        ed.addEventListener('click', function (e) {
-          if (e.target === ed) { close(ed); return; }
-          var sz = e.target && e.target.closest ? e.target.closest('[data-wd-size]') : null;
-          if (sz) { boardSizeStep_(sz.getAttribute('data-wd-size'), 0); try { ed.querySelector('[data-wd-size="' + sz.getAttribute('data-wd-size') + '"]').focus(); } catch (eZ) {   } return; }
-          var b = e.target && e.target.closest ? e.target.closest('[data-we-move]') : null;
-          if (b && b.getAttribute('aria-disabled') !== 'true') {
-            var mid = b.getAttribute('data-we-id'), dir = Number(b.getAttribute('data-we-move'));
-            setBoardCfg_(boardCfgMove(BOARD_CFG, mid, dir));
-
-            var lv = el('wdEditLive'), wn = el('wd-' + mid);
-            if (lv && wn) lv.textContent = wn.getAttribute('data-name') + ' を ' + (BOARD_CFG.order.indexOf(mid) + 1) + ' 番目へ動かしました';
-            var nb = ed.querySelector('[data-we-id="' + mid + '"][data-we-move="' + dir + '"]'); if (nb) { try { nb.focus(); } catch (eF) {   } }
-          }
-        });
-        ed.addEventListener('change', function (e) {
-          var id = e.target && e.target.getAttribute ? e.target.getAttribute('data-we-show') : null;
-          if (id) setBoardCfg_(boardCfgToggle(BOARD_CFG, id));
         });
       }
     }
@@ -6963,7 +7104,7 @@
           var ok = !!(p && p.ok === true);
           if (ok && !p.empty) {
             SLEEP = p;
-            if (STARTED) { AS_OF.sleep = sleepReadAt_(p) || at || BOOT_AT; try { renderStamp_(); renderBoard(); showSleep_(); } catch (e) {   } }
+            if (STARTED) { AS_OF.sleep = sleepReadAt_(p) || at || BOOT_AT; try { renderStamp_(); if (!grabBusy_()) renderBoard(); showSleep_(); } catch (e) {   } }
           }
           end(ok);
         })
