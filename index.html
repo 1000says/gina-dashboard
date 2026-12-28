@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="b123ac7150e0">
+  <meta name="gina-version" content="a1dc08dbbade">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -623,6 +623,9 @@
     .wd-next { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
     .wd-next li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; font-size: 14px; }
     .wd-next b { font-size: 20px; }
+    .wd-next .wd-q { overflow-wrap: anywhere; }
+    .st-facts b, .dt-list b { word-break: keep-all; overflow-wrap: anywhere; }
+    .st-facts b { text-align: right; }
     .wd-band .band-card { margin: 0; padding: 0; background: transparent; box-shadow: none; border: 0; }
     .wd-band .b-lead, .wd-band .b-title { display: none; }
     .wd-band .b-legend { font-size: 12px; margin-top: 4px; }
@@ -783,6 +786,7 @@
       html.standby:not(.sb-peek) .wd-big .wd-s { font-size: 18px; }
       html.standby:not(.sb-peek) .wd-next li { font-size: 17px; }
       html.standby:not(.sb-peek) .wd-next b { font-size: 26px; }
+      html.standby:not(.sb-peek) .wd-next .wd-q { font-size: 14px; line-height: 1.3; }
       html.standby:not(.sb-peek) .wd-mid .wd-v { font-size: clamp(22px, min(2.3vw, 3.7vh), 30px); }
       html.standby:not(.sb-peek) .wd-mid .wd-s { font-size: 14px; }
       html.standby:not(.sb-peek) .wd-tile .wd-v { font-size: clamp(17px, 1.75vw, 22px); }
@@ -933,7 +937,7 @@
 
     .wiz-primary { background: var(--btn-bg); color: #fff; border: 0; border-radius: var(--r-sm);
       padding: 10px 22px; font: inherit; font-weight: 700; cursor: pointer; min-height: 48px; }
-    .wiz-primary:disabled { opacity: .55; cursor: default; }
+    .wiz-primary[aria-disabled="true"] { cursor: default; }
     .wiz-primary:focus-visible, .wiz-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .wiz-link { background: transparent; border: 0; color: var(--accent); font: inherit; font-size: 14px; font-weight: 700;
       text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 8px; }
@@ -954,7 +958,9 @@
     .wiz-preview { margin: 0; font-size: 15px; }
     .wiz-preview b { font-size: 18px; }
     .wiz-sumlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-    .wiz-sumlist li { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; font-size: 15px; align-items: baseline; }
+    .wiz-sumlist li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; font-size: 15px; align-items: baseline; }
+    .wiz-sumlist b { overflow-wrap: anywhere; }
+    #wizSum, #wizMsg { font-size: 14px; }
     .wiz-sumlist li span { color: var(--sub); font-size: 14px; }
     .wiz-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
     .wiz-actions .eye-btn, .wiz-redo { font-size: 14px; }
@@ -2726,6 +2732,7 @@
     var WIZ_LATER_MAX = 3;
     var WIZ_NAME_MAX = 20;
     var WIZ = null;
+    var WIZ_SLOW_MS = 20000;
 
     function wizNameError(v) {
       var t = String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
@@ -2799,6 +2806,7 @@
       if (!d || !st || !st.canWrite) return;
       WIZ = { st: st, step: 0, name: st.nameNow || '', birth: '', saving: false };
       wizRender();
+      if (!el('gate').hidden) { gateHeldPush_(d, null); return; }
       if (typeof d.showModal === 'function') { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } } else d.setAttribute('open', '');
       wizFocus_();
     }
@@ -2820,18 +2828,20 @@
       var showBack = (w.step === 1 || w.step === 2), showLater = (w.step <= 2);
       if (w.step === 0) {
         head = '赤ちゃんの呼び名は？';
-        lead = 'ふだん呼んでいる名前で大丈夫です。設定に記録として残すだけで、アプリの名前には使いません。';
+        lead = '設定の画面に出る名前です。ふだんの呼び方で大丈夫です。アプリの名前には使いません。';
         body = '<label for="wizInput">呼び名（' + WIZ_NAME_MAX + ' 文字まで）</label>'
-          + '<input id="wizInput" type="text" autocomplete="off" maxlength="' + WIZ_NAME_MAX + '" aria-describedby="wizLead" value="' + escHtml(w.name) + '">';
+          + '<input id="wizInput" type="text" autocomplete="off" maxlength="' + WIZ_NAME_MAX + '" aria-describedby="wizStep wizLead" value="' + escHtml(w.name) + '">';
       } else if (w.step === 1) {
         head = '生まれた日は？';
         lead = '月齢に合わせた見方に使います。保存したあとは画面に表示しません。';
         body = '<label for="wizInput">生まれた日</label>'
-          + '<input id="wizInput" type="date" autocomplete="off" min="2015-01-01" max="' + escHtml(today) + '" aria-describedby="wizLead wizAge" value="' + escHtml(w.birth) + '">'
+          + '<input id="wizInput" type="date" autocomplete="off" min="2015-01-01" max="' + escHtml(today) + '" aria-describedby="wizStep wizLead wizAge" value="' + escHtml(w.birth) + '">'
           + '<p class="wiz-hint" id="wizAge">' + escHtml(w.birth ? wizAgeText(w.birth, today) : (st.birthSet ? '設定済みです。変えるときだけ入れてください。' : '')) + '</p>';
       } else if (w.step === 2) {
         head = 'これで保存します';
-        lead = 'まちがいがなければ「保存する」を押してください。';
+        lead = w.saving ? '入れた内容を送っています。'
+          : (w.unsure ? '前の保存ができたかは、まだ分かりません。同じ内容で、もう一度保存できます。'
+            : 'まだ保存していません。まちがいがなければ「保存する」を押してください。');
         var birthTxt = w.birth ? (w.birth.replace(/^(\d{4})-(\d{2})-(\d{2})$/, function (m, y, mo, da) { return y + ' 年 ' + (+mo) + ' 月 ' + (+da) + ' 日'; }) + '（' + wizAgeText(w.birth, today) + '）')
           : 'いまの設定のまま';
         body = '<ul class="wiz-sumlist">'
@@ -2851,13 +2861,17 @@
       el('wizHead').textContent = head;
       el('wizLead').textContent = lead;
       el('wizBody').innerHTML = body;
-      el('wizMsg').textContent = ''; el('wizMsg').className = 'setting-msg';
-      el('wizBack').hidden = !showBack;
+      el('wizMsg').textContent = w.saving ? 'そのままお待ちください。' : ''; el('wizMsg').className = 'setting-msg';
+      el('wizBack').hidden = !showBack || !!w.saving;
       el('wizLater').hidden = !showLater || !!w.saving;
-      el('wizLater').textContent = (w.step === 1 || w.step === 2) ? 'やめる' : 'あとで';
+      el('wizLater').textContent = (w.step === 1 || w.step === 2 || (w.step === 0 && st.nameSet)) ? 'やめる' : 'あとで';
       el('wizNext').textContent = next;
-      el('wizNext').disabled = !!w.saving;
+      el('wizNext').setAttribute('aria-disabled', String(!!w.saving));
       var inp = el('wizInput');
+      if (inp) inp.addEventListener('input', function () {
+        if (inp.getAttribute('aria-invalid') !== 'true') return;
+        inp.removeAttribute('aria-invalid'); el('wizMsg').textContent = ''; el('wizMsg').className = 'setting-msg';
+      });
       if (inp && w.step === 1) inp.addEventListener('input', function () { var ag = el('wizAge'); if (ag) ag.textContent = wizAgeText(inp.value, todayISOLocal()); });
     }
     function wizError_(text) {
@@ -2891,13 +2905,21 @@
       }
       if (w.step === 2) {
         w.saving = true; wizRender();
+
+        setTimeout(function () {
+          if (WIZ !== w || !w.saving) return;
+          el('wizLater').textContent = '閉じる'; el('wizLater').hidden = false;
+          el('wizMsg').textContent = '時間がかかっています。閉じても、保存は続きます。';
+        }, WIZ_SLOW_MS);
         google.script.run
           .withSuccessHandler(function (res) {
-            if (!WIZ) return;
-            WIZ.saving = false;
+            w.saving = false;
             if (res && res.ok) {
-              WIZ.st.nameSet = true; WIZ.st.nameNow = WIZ.name; if (WIZ.birth) WIZ.st.birthSet = true;
-              renderWizEntry(WIZ.st);
+              w.unsure = false; w.st.nameSet = true; w.st.nameNow = w.name; if (w.birth) w.st.birthSet = true;
+              renderWizEntry(w.st);
+            }
+            if (WIZ !== w) { if (!(res && res.ok)) el('wizSum').textContent = '前の保存はできませんでした。もう一度お試しください。'; return; }
+            if (res && res.ok) {
               WIZ.step = 3; wizRender(); wizFocus_();
             } else {
               var back = (res && res.field === 'birth') ? 1 : ((res && res.field === 'name') ? 0 : 2);
@@ -2906,9 +2928,10 @@
             }
           })
           .withFailureHandler(function () {
-            if (!WIZ) return;
-            WIZ.saving = false; wizRender();
-            wizError_('保存できませんでした（通信）。もう一度「保存する」を押してください。何も保存していません。');
+            w.saving = false; w.unsure = true;
+            if (WIZ !== w) { el('wizSum').textContent = '前の保存ができたか確かめられませんでした（通信）。もう一度お試しください。'; return; }
+            wizRender();
+            wizError_('保存できたか確かめられませんでした（通信）。もう一度「保存する」を押してください。');
           })
           .saveProfile({ name: w.name, birth: w.birth || null });
         return;
@@ -2941,7 +2964,7 @@
         });
 
         d.addEventListener('cancel', function (ev) {
-          if (WIZ && WIZ.saving) { ev.preventDefault(); return; }
+          if (WIZ && WIZ.saving && el('wizLater').hidden) { ev.preventDefault(); return; }
           if (WIZ && WIZ.step === 0) wizSave_(wizLaterNext(wizLoad_(), Date.now()));
           WIZ = null;
         });
@@ -5732,7 +5755,7 @@
     var VER_TOUCH = 0, VER_AT = Date.now(), VER_RETRY_MS = 600000;
 
     function verBusy_() {
-      return WIPED || document.hidden || BD_EDIT || SEC_EDIT || JUMP_OPEN || !!document.querySelector('dialog[open]') || foodBusy || foodQueue.length > 0 || planBusy > 0 || typing_() || hasDraft_();
+      return WIPED || document.hidden || BD_EDIT || SEC_EDIT || JUMP_OPEN || !!document.querySelector('dialog[open]') || GATE_HELD.length > 0 || foodBusy || foodQueue.length > 0 || planBusy > 0 || typing_() || hasDraft_();
     }
     function verCheck_() {
       var m = document.querySelector('meta[name="gina-version"]'), mine = m ? m.getAttribute('content') : '', asked = VER_AT = Date.now();
@@ -6140,16 +6163,26 @@
       n.hidden = !t;
     }
 
+    function nextPrepMl_(pred) {
+      var nm = (pred || {}).nextFeedMl, pm = (pred || {}).prepMl;
+      if (!nm || nm.source !== 'learned' || nm.confidence === 'low') return null;
+      return (pm && typeof pm.ml === 'number' && isFinite(pm.ml) && pm.ml > 0) ? pm.ml : null;
+    }
+
+    function nextText_(x) { return x.v + ' ' + x.s + (x.q || ''); }
+
     function boardNext(t, pred, nowMin) {
       t = t || {}; pred = pred || {};
       var out = [], off = (pred.enabled === false);
-      function add(label, nf) {
+      function add(label, nf, ml) {
         if (off || !nf) return;
         var abs = (typeof nf.absMinutes === 'number') ? nf.absMinutes : nf.minutes;
         if (nowMin != null && abs != null && nowMin > abs) return;
-        out.push({ k: label, v: careTime(nf.minutes, (nf.absMinutes || 0) >= 1440 ? 1 : 0), s: 'ごろ' });
+        var x = { k: label, v: careTime(nf.minutes, (nf.absMinutes || 0) >= 1440 ? 1 : 0), s: 'ごろ' };
+        if (ml != null) x.q = '（作る量\u00a0' + ml + 'mL）';
+        out.push(x);
       }
-      add('ミルク', pred.nextFeed);
+      add('ミルク', pred.nextFeed, nextPrepMl_(pred));
       add('おしっこ', pred.nextPee);
 
       var ns = pred.nextSleep;
@@ -6388,7 +6421,7 @@
       }).join(''));
       var m = standbyModel(t, PRED, SLEEP, now), nx = boardNext(t, PRED, now);
       var facts = [['ねむり', m.sleep.v, m.sleep.icon === 'sun' ? 'sun' : 'moon'], ['前回のミルク', m.feed.v + (m.feed.s ? '（' + m.feed.s + '）' : ''), 'bottle']];
-      nx.forEach(function (x) { facts.push(['つぎの' + x.k, x.v + ' ' + x.s, nextIcon_(x.k)]); });
+      nx.forEach(function (x) { facts.push(['つぎの' + x.k, nextText_(x), nextIcon_(x.k)]); });
       bdSet_('stFacts', facts.map(function (f) { return '<li><span class="st-k">' + wdImg_(f[2], 'wd-pic') + escHtml(f[0]) + '</span><b class="u-tnum">' + escHtml(f[1] || '') + '</b></li>'; }).join(''));
     }
 
@@ -6704,7 +6737,7 @@
       var nx = boardNext(t, PRED, now);
       wdBody_('next', '<ul class="wd-next">' + (nx.length ? nx.map(function (x) {
         var ic = nextIcon_(x.k);
-        return '<li>' + wdImg_(ic, 'wd-pic') + '<span>' + escHtml(x.k) + '</span><b class="u-tnum">' + escHtml(x.v) + '</b><span>' + escHtml(x.s) + '</span></li>';
+        return '<li>' + wdImg_(ic, 'wd-pic') + '<span>' + escHtml(x.k) + '</span><b class="u-tnum">' + escHtml(x.v) + '</b><span>' + escHtml(x.s) + '</span>' + (x.q ? '<span class="wd-q u-tnum">' + escHtml(x.q) + '</span>' : '') + '</li>';
       }).join('') : '<li>記録が入ると、つぎの見込みが出ます</li>') + '</ul>');
       var tt = boardToday(t, SLEEP), cn = t.counts || {};
       var ln = null, dl = (SLEEP && SLEEP.daily) || [];
@@ -6900,7 +6933,7 @@
           h.push('<h3>今日のおむつ</h3>' + dtList_(ds.map(function (d) { return [minToHHMM(d[0]), d[1], d[1] === 'うんち' ? 'poop' : 'drop']; })));
         }
       } else if (id === 'next') {
-        var nx = boardNext(t, PRED, now).map(function (x) { return [x.k, x.v + ' ' + x.s, nextIcon_(x.k)]; });
+        var nx = boardNext(t, PRED, now).map(function (x) { return [x.k, nextText_(x), nextIcon_(x.k)]; });
         var po = (PRED && PRED.enabled !== false) ? PRED.nextPoop : null;
         if (po && po.q25 != null && po.q75 != null) nx.push(['うんち', careTime(po.q25, 0) + '〜' + careTime(po.q75, 0) + ' ごろ', 'poop']);
         h.push(dtList_(nx) + '<p class="trend-note">見込みは記録からの推定です。</p>');
@@ -7235,6 +7268,26 @@
     };
     var GATE_PREV_FOCUS = null;
 
+    var GATE_HELD = [];
+    function gateHeldPush_(d, back) {
+      if (!GATE_HELD.some(function (h) { return h.d === d; })) GATE_HELD.push({ d: d, back: back });
+    }
+    function gateHoldDialogs_() {
+      Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), function (d) {
+        if (typeof d.close === 'function') d.close(); else d.removeAttribute('open');
+        gateHeldPush_(d, document.activeElement);
+      });
+    }
+    function gateReopenDialogs_() {
+      var held = GATE_HELD; GATE_HELD = [];
+      held.forEach(function (h) {
+        var d = h.d;
+        if (d.open || !document.contains(d)) return;
+        if (h.back && h.back.focus) { try { h.back.focus(); } catch (eB) {   } }
+        try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+      });
+    }
+
     var GATE_AUTO_TIMER = null;
     var GATE_AUTO_DELAY_MS = 300;
     function gateCancelAuto() { clearTimeout(GATE_AUTO_TIMER); GATE_AUTO_TIMER = null; }
@@ -7253,6 +7306,7 @@
       gateCancelAuto();
       authStatus(false);
       if (g.hidden) GATE_PREV_FOCUS = document.activeElement;
+      gateHoldDialogs_();
       m.textContent = GATE_TEXT[kind] + (extra ? '（' + extra + '）' : '');
       g.classList.toggle('is-error', kind === 'denied' || kind === 'gis' || kind === 'config' || kind === 'load' || kind === 'limited');
       g.classList.remove('is-loading');
@@ -7319,6 +7373,7 @@
       g.hidden = true;
       g.removeAttribute('aria-busy');
       el('app').inert = false;
+      gateReopenDialogs_();
       var f = GATE_PREV_FOCUS; GATE_PREV_FOCUS = null;
       if (f && f !== document.body && document.contains(f) && typeof f.focus === 'function') { try { f.focus(); } catch (eF) {   } }
     }
