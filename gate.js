@@ -25,9 +25,6 @@
   var NATIVE_LOCKED_RETRY_MS = 1500;
   var NATIVE_LOCKED_MAX = 20;
 
-  var NATIVE_FAILED_RETRY_MS = 2000;
-  var NATIVE_FAILED_MAX = 3;
-
   function b64urlDecode(s) {
     var b64 = s.replace(/-/g, '+').replace(/_/g, '/');
     while (b64.length % 4) b64 += '=';
@@ -122,11 +119,6 @@
     return 'button';
   }
 
-  function nativeAgainMs(token, nowSec) {
-    var left = (readClaims(token) || {}).exp - nowSec;
-    return left > 350 ? (left - 290) * 1000 : 60000;
-  }
-
   function isLocalPreview(hostname) {
     return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
   }
@@ -157,7 +149,7 @@
   var state = { token: null, waiters: [], ui: null, gis: null, channel: null, refreshTimer: null,
     signingIn: false, fallbackTimer: null, promptPending: false, sub: null, rejected: [], refreshedFor: null,
     lockRelease: null, lastPromptAt: 0, retryTimer: null, buttonShown: false, waiting: {},
-    native: false, nativeAsk: null, nativeWaits: 0, nativeFails: 0, expiryTimer: null };
+    native: false, nativeAsk: null, nativeWaits: 0 };
 
   function postNative(msg) {
     try { return root.webkit.messageHandlers.ginaNative.postMessage(msg); } catch (e) { return null; }
@@ -165,18 +157,17 @@
 
   function askNative(reason, again) {
     state.nativeAsk = reason;
-    if (!again) { state.nativeWaits = 0; state.nativeFails = 0; if (reason !== 'interactive') { markPrompt(); count('attempt'); } }
+    if (!again) { state.nativeWaits = 0; if (reason !== 'interactive') { markPrompt(); count('attempt'); } }
     var p = postNative({ t: 'token', reason: reason });
     if (!p || typeof p.then !== 'function') { state.nativeAsk = null; if (state.signingIn) showButton(); return; }
     p.then(function (r) {
       r = (r && typeof r === 'object') ? r : {};
-      nativeToken(typeof r.token === 'string' ? r.token : null, typeof r.reason === 'string' ? r.reason : 'failed', reason);
-    }, function () { nativeToken(null, 'failed', reason); });
+      nativeToken(typeof r.token === 'string' ? r.token : null, typeof r.reason === 'string' ? r.reason : 'failed');
+    }, function () { nativeToken(null, 'failed'); });
   }
 
-  function nativeToken(token, reason, from) {
+  function nativeToken(token, reason) {
     if (!state.native || !state.nativeAsk) return;
-    if (state.nativeAsk === 'interactive' && from !== 'interactive' && !token) return;
     var asked = state.nativeAsk;
     var v = nativeVerdict(token, reason, nowSec(), trustCtx());
     if (v === 'wait' && state.nativeWaits < NATIVE_LOCKED_MAX) {
@@ -185,31 +176,14 @@
       setTimeout(function () { if (state.nativeAsk === asked) askNative(asked, true); }, NATIVE_LOCKED_RETRY_MS);
       return;
     }
-    if (!token && reason === 'failed' && asked !== 'interactive' && state.nativeFails < NATIVE_FAILED_MAX) {
-      state.nativeFails++;
-      setTimeout(function () { if (state.nativeAsk === asked) askNative(asked, true); }, NATIVE_FAILED_RETRY_MS);
-      return;
-    }
     state.nativeAsk = null;
     if (v === 'accept') {
       count(asked === 'interactive' ? 'button' : 'auto');
       acceptToken(token, false);
       return;
     }
-    if (typeof token === 'string' && token) {
-      var left = (readClaims(token) || {}).exp - nowSec();
-      if (left > 0 && left <= 120 && asked !== 'interactive') askAfterExpiry(left);
-      else rejectToken(token, false);
-    }
+    if (typeof token === 'string' && token) rejectToken(token, false);
     if (state.signingIn) showButton();
-  }
-
-  function askAfterExpiry(left) {
-    clearTimeout(state.expiryTimer);
-    state.expiryTimer = setTimeout(function () {
-      if (state.nativeAsk || tokenUsable(loadToken(), nowSec())) return;
-      if (!(root.document && root.document.visibilityState === 'hidden')) promptSilently();
-    }, (left + 5) * 1000);
   }
 
   function renderNativeButton(buttonEl) {
@@ -334,10 +308,7 @@
 
   function promptSilently() {
     if (manualOnly()) { if (state.signingIn) showButton(); return; }
-    if (state.native) {
-      if (state.nativeAsk !== 'interactive') askNative(state.signingIn || 'refresh');
-      return;
-    }
+    if (state.native) { askNative(state.signingIn || 'refresh'); return; }
     if (!state.gis) { state.promptPending = true; return; }
     state.promptPending = false;
 
@@ -385,7 +356,6 @@
     clearTimeout(state.refreshTimer);
     var ms = refreshDelayMs(token, nowSec());
     if (ms === null) return;
-    if (ms === 0 && state.native) ms = nativeAgainMs(token, nowSec());
     state.refreshTimer = setTimeout(function () {
       var doc = root.document;
       if (doc && doc.visibilityState === 'hidden') return;
@@ -395,7 +365,7 @@
 
   function refreshOnce() {
     var t = loadToken();
-    if (!t || (state.refreshedFor === t && !state.native)) return;
+    if (!t || state.refreshedFor === t) return;
     state.refreshedFor = t;
     promptSilently();
     armRetry();
@@ -577,7 +547,7 @@
 
   var api = {
     readClaims: readClaims, tokenUsable: tokenUsable, classifyResponse: classifyResponse, buildRequest: buildRequest,
-    isLocalPreview: isLocalPreview, isNativeShell: isNativeShell, nativeVerdict: nativeVerdict, nativeAgainMs: nativeAgainMs,
+    isLocalPreview: isLocalPreview, isNativeShell: isNativeShell, nativeVerdict: nativeVerdict,
     nativeCaps: nativeCaps, nativeRequest: nativeRequest, lockState: lockState,
     isNative: function () { return state.native; }, shouldAdopt: shouldAdopt, tokenTrusted: tokenTrusted, refreshDelayMs: refreshDelayMs,
     bumpStats: bumpStats, RETRY_MS: RETRY_MS, EXP_MARGIN_SEC: EXP_MARGIN_SEC, REFRESH_LEAD_SEC: REFRESH_LEAD_SEC,
