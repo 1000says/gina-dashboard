@@ -9,7 +9,7 @@
   var DEFAULT_MOOD = 'happy';
   var SINGLE_DIR = 'assets/baby/';
   var AVATAR_DIR = 'assets/avatar/';
-  var DEFAULT_SEL = { face: 'classic', outfit: 'none' };
+  var DEFAULT_SEL = { face: 'classic', outfit: 'tee' };
 
   var CATALOG = {
 
@@ -24,6 +24,7 @@
       { id: 'curl', label: 'くるりん', perMood: true }
     ],
     outfits: [
+      { id: 'tee', label: 'ボーダーT', perMood: false, body: true },
       { id: 'none', label: 'はだぎ', perMood: false, none: true },
       { id: 'romper', label: 'ロンパース', perMood: false, body: true },
       { id: 'bib', label: 'よだれかけ', perMood: false, body: true },
