@@ -99,6 +99,89 @@
     return out;
   }
 
+  function outdatedShell(r, latest) {
+    if (!isNativeShell(r) || nativeCaps(r).indexOf('update') >= 0) return null;
+    var p = r.GINA_NATIVE.platform;
+    if ((p !== 'ios' && p !== 'android') || !latest || typeof latest !== 'object') return null;
+    return (p === 'ios' ? typeof latest.ios === 'string' && latest.ios : typeof latest.android === 'number' && latest.android > 0) ? p : null;
+  }
+
+  function checkShell() {
+    if (!isNativeShell(root) || nativeCaps(root).indexOf('update') >= 0 || typeof root.fetch !== 'function') return;
+    root.fetch('app-version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      var p = outdatedShell(root, v);
+      if (p && !state.outdated) { state.outdated = true; showOutdated(p); }
+      else if (state.outdated && v && v[root.GINA_NATIVE.platform] === null) root.location.reload();
+    }).catch(function () {   });
+  }
+
+  function showOutdated(platform) {
+    var d = root.document, ios = platform === 'ios', app = (root.GINA_BRAND && root.GINA_BRAND.shortName) || 'このアプリ';
+    var el = function (tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    var icon = function (size, path) {
+      var s = el('span'); s.style.cssText = 'display:inline-flex;flex:none'; s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+      return s;
+    };
+
+    var line = function (tag, text) {
+      var n = el(tag, 'gate-msg');
+      text.split('／').forEach(function (w) { var s = el('span', '', w); s.style.display = 'inline-block'; n.appendChild(s); });
+      return n;
+    };
+    var box = el('div', 'gate'), card = el('div', 'gate-card'), body = el('div'), css = el('style');
+    box.id = 'updateGate';
+    box.style.zIndex = '2147483647';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'updateGateTitle');
+    box.setAttribute('aria-describedby', 'updateGateBody');
+
+    css.textContent = 'html.outdated body > :not(#updateGate) { display: none !important; }';
+    box.appendChild(css);
+    var mark = icon(44, 'M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4');
+    mark.style.color = 'var(--accent)';
+    mark.style.marginBottom = '12px';
+    card.appendChild(mark);
+    var h = el('h1', '', '新しい版があります');
+    h.id = 'updateGateTitle';
+    h.tabIndex = -1;
+    h.style.outline = 'none';
+    card.appendChild(h);
+    body.id = 'updateGateBody';
+    body.appendChild(line('p', '更新すると、／記録の画面を／開けます。'));
+    if (ios) {
+      var ol = el('ol', 'gate-msg');
+      ol.style.cssText = 'margin:12px 0 0;padding-left:1.5em';
+      ol.appendChild(line('li', 'ホーム画面の／「TestFlight」を／開く'));
+      ol.appendChild(line('li', '「' + app + '」の／「アップデート」を／押す'));
+      body.appendChild(ol);
+    } else body.appendChild(line('p', 'Google Play で／「更新」を／押してください。'));
+    card.appendChild(body);
+    if (!ios) {
+      var a = el('a', 'wiz-primary');
+      a.href = 'https://play.google.com/store/apps/details?id=com.thousandsays.ikujilog';
+      a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;margin-top:20px;text-decoration:none;border:1px solid var(--accent)';
+      a.appendChild(el('span', '', 'Google Play を開く'));
+      a.appendChild(icon(18, 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'));
+      card.appendChild(a);
+    }
+    var hint = line('p', '「' + (ios ? 'アップデート' : '更新') + '」が／出ないときは、／少し待って／開き直してください。');
+    hint.style.cssText = 'margin-top:16px;font-size:13px;color:var(--sub)';
+    card.appendChild(hint);
+    box.appendChild(card);
+
+    Array.prototype.forEach.call(d.querySelectorAll('dialog[open]'), function (n) { try { n.close(); } catch (e) { n.removeAttribute('open'); } });
+    if (root.HTMLDialogElement) root.HTMLDialogElement.prototype.showModal = function () {};
+
+    var html = d.documentElement, unstand = function () { if (html.classList.contains('standby')) html.classList.remove('standby'); };
+    html.classList.add('outdated');
+    unstand();
+    if (root.MutationObserver) new root.MutationObserver(unstand).observe(html, { attributes: true, attributeFilter: ['class'] });
+    d.body.appendChild(box);
+    h.focus();
+  }
+
   function nativeRequest(msg) {
     var t = msg && msg.t;
     if ((t !== 'theme' && t !== 'lock') || nativeCaps(root).indexOf(t) < 0) return null;
@@ -156,15 +239,18 @@
 
   var state = { token: null, waiters: [], ui: null, gis: null, channel: null, refreshTimer: null,
     signingIn: false, fallbackTimer: null, promptPending: false, sub: null, rejected: [], refreshedFor: null,
-    lockRelease: null, lastPromptAt: 0, retryTimer: null, buttonShown: false, waiting: {},
+    lockRelease: null, lastPromptAt: 0, outdated: false, retryTimer: null, buttonShown: false, waiting: {},
     native: false, nativeAsk: null, nativeWaits: 0, nativeFails: 0, expiryTimer: null };
 
   function postNative(msg) {
     try { return root.webkit.messageHandlers.ginaNative.postMessage(msg); } catch (e) { return null; }
   }
 
+  function steadyShell() { return nativeCaps(root).indexOf('update') >= 0; }
+
   function askNative(reason, again) {
     state.nativeAsk = reason;
+    if (!again) checkShell();
     if (!again) { state.nativeWaits = 0; state.nativeFails = 0; if (reason !== 'interactive') { markPrompt(); count('attempt'); } }
     var p = postNative({ t: 'token', reason: reason });
     if (!p || typeof p.then !== 'function') { state.nativeAsk = null; if (state.signingIn) showButton(); return; }
@@ -176,7 +262,7 @@
 
   function nativeToken(token, reason, from) {
     if (!state.native || !state.nativeAsk) return;
-    if (state.nativeAsk === 'interactive' && from !== 'interactive' && !token) return;
+    if (steadyShell() && state.nativeAsk === 'interactive' && from !== 'interactive' && !token) return;
     var asked = state.nativeAsk;
     var v = nativeVerdict(token, reason, nowSec(), trustCtx());
     if (v === 'wait' && state.nativeWaits < NATIVE_LOCKED_MAX) {
@@ -185,7 +271,7 @@
       setTimeout(function () { if (state.nativeAsk === asked) askNative(asked, true); }, NATIVE_LOCKED_RETRY_MS);
       return;
     }
-    if (!token && reason === 'failed' && asked !== 'interactive' && state.nativeFails < NATIVE_FAILED_MAX) {
+    if (steadyShell() && !token && reason === 'failed' && asked !== 'interactive' && state.nativeFails < NATIVE_FAILED_MAX) {
       state.nativeFails++;
       setTimeout(function () { if (state.nativeAsk === asked) askNative(asked, true); }, NATIVE_FAILED_RETRY_MS);
       return;
@@ -198,7 +284,7 @@
     }
     if (typeof token === 'string' && token) {
       var left = (readClaims(token) || {}).exp - nowSec();
-      if (left > 0 && left <= 120 && asked !== 'interactive') askAfterExpiry(left);
+      if (steadyShell() && left > 0 && left <= 120 && asked !== 'interactive') askAfterExpiry(left);
       else rejectToken(token, false);
     }
     if (state.signingIn) showButton();
@@ -335,7 +421,7 @@
   function promptSilently() {
     if (manualOnly()) { if (state.signingIn) showButton(); return; }
     if (state.native) {
-      if (state.nativeAsk !== 'interactive') askNative(state.signingIn || 'refresh');
+      if (!steadyShell() || state.nativeAsk !== 'interactive') askNative(state.signingIn || 'refresh');
       return;
     }
     if (!state.gis) { state.promptPending = true; return; }
@@ -385,7 +471,7 @@
     clearTimeout(state.refreshTimer);
     var ms = refreshDelayMs(token, nowSec());
     if (ms === null) return;
-    if (ms === 0 && state.native) ms = nativeAgainMs(token, nowSec());
+    if (ms === 0 && state.native && steadyShell()) ms = nativeAgainMs(token, nowSec());
     state.refreshTimer = setTimeout(function () {
       var doc = root.document;
       if (doc && doc.visibilityState === 'hidden') return;
@@ -395,7 +481,7 @@
 
   function refreshOnce() {
     var t = loadToken();
-    if (!t || (state.refreshedFor === t && !state.native)) return;
+    if (!t || (state.refreshedFor === t && !(state.native && steadyShell()))) return;
     state.refreshedFor = t;
     promptSilently();
     armRetry();
@@ -421,6 +507,7 @@
   function onVisible() {
     var doc = root.document;
     if (!doc || doc.visibilityState !== 'visible') return;
+    checkShell();
     var t = loadToken();
     var ms = refreshDelayMs(t, nowSec());
     if (state.signingIn) { if ((state.native || !tooSoon()) && !manualOnly()) promptSilently(); return; }
@@ -525,6 +612,7 @@
       state.native = true;
       installRunner();
       renderNativeButton(buttonEl);
+      checkShell();
       var tn = loadToken();
       if (tokenUsable(tn, nowSec())) scheduleRefresh(tn);
       if (root.document && root.document.addEventListener) root.document.addEventListener('visibilitychange', onVisible);
@@ -577,7 +665,7 @@
 
   var api = {
     readClaims: readClaims, tokenUsable: tokenUsable, classifyResponse: classifyResponse, buildRequest: buildRequest,
-    isLocalPreview: isLocalPreview, isNativeShell: isNativeShell, nativeVerdict: nativeVerdict, nativeAgainMs: nativeAgainMs,
+    isLocalPreview: isLocalPreview, isNativeShell: isNativeShell, nativeVerdict: nativeVerdict, nativeAgainMs: nativeAgainMs, outdatedShell: outdatedShell,
     nativeCaps: nativeCaps, nativeRequest: nativeRequest, lockState: lockState,
     isNative: function () { return state.native; }, shouldAdopt: shouldAdopt, tokenTrusted: tokenTrusted, refreshDelayMs: refreshDelayMs,
     bumpStats: bumpStats, RETRY_MS: RETRY_MS, EXP_MARGIN_SEC: EXP_MARGIN_SEC, REFRESH_LEAD_SEC: REFRESH_LEAD_SEC,
