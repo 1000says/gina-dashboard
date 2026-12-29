@@ -157,7 +157,7 @@
   var state = { token: null, waiters: [], ui: null, gis: null, channel: null, refreshTimer: null,
     signingIn: false, fallbackTimer: null, promptPending: false, sub: null, rejected: [], refreshedFor: null,
     lockRelease: null, lastPromptAt: 0, retryTimer: null, buttonShown: false, waiting: {},
-    native: false, nativeAsk: null, nativeWaits: 0, nativeFails: 0 };
+    native: false, nativeAsk: null, nativeWaits: 0, nativeFails: 0, expiryTimer: null };
 
   function postNative(msg) {
     try { return root.webkit.messageHandlers.ginaNative.postMessage(msg); } catch (e) { return null; }
@@ -170,12 +170,13 @@
     if (!p || typeof p.then !== 'function') { state.nativeAsk = null; if (state.signingIn) showButton(); return; }
     p.then(function (r) {
       r = (r && typeof r === 'object') ? r : {};
-      nativeToken(typeof r.token === 'string' ? r.token : null, typeof r.reason === 'string' ? r.reason : 'failed');
-    }, function () { nativeToken(null, 'failed'); });
+      nativeToken(typeof r.token === 'string' ? r.token : null, typeof r.reason === 'string' ? r.reason : 'failed', reason);
+    }, function () { nativeToken(null, 'failed', reason); });
   }
 
-  function nativeToken(token, reason) {
+  function nativeToken(token, reason, from) {
     if (!state.native || !state.nativeAsk) return;
+    if (state.nativeAsk === 'interactive' && from !== 'interactive' && !token) return;
     var asked = state.nativeAsk;
     var v = nativeVerdict(token, reason, nowSec(), trustCtx());
     if (v === 'wait' && state.nativeWaits < NATIVE_LOCKED_MAX) {
@@ -195,8 +196,20 @@
       acceptToken(token, false);
       return;
     }
-    if (typeof token === 'string' && token) rejectToken(token, false);
+    if (typeof token === 'string' && token) {
+      var left = (readClaims(token) || {}).exp - nowSec();
+      if (left > 0 && left <= 120 && asked !== 'interactive') askAfterExpiry(left);
+      else rejectToken(token, false);
+    }
     if (state.signingIn) showButton();
+  }
+
+  function askAfterExpiry(left) {
+    clearTimeout(state.expiryTimer);
+    state.expiryTimer = setTimeout(function () {
+      if (state.nativeAsk || tokenUsable(loadToken(), nowSec())) return;
+      if (!(root.document && root.document.visibilityState === 'hidden')) promptSilently();
+    }, (left + 5) * 1000);
   }
 
   function renderNativeButton(buttonEl) {
@@ -321,7 +334,10 @@
 
   function promptSilently() {
     if (manualOnly()) { if (state.signingIn) showButton(); return; }
-    if (state.native) { askNative(state.signingIn || 'refresh'); return; }
+    if (state.native) {
+      if (state.nativeAsk !== 'interactive') askNative(state.signingIn || 'refresh');
+      return;
+    }
     if (!state.gis) { state.promptPending = true; return; }
     state.promptPending = false;
 
