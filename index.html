@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="7ef96bbf0d90">
+  <meta name="gina-version" content="139f7bda5975">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -508,8 +508,7 @@
     .st-img { width: 100%; height: 100%; object-fit: contain; display: block; animation: st-breathe 4s ease-in-out infinite; transform-origin: 50% 90%; }
     .st-figure[data-mood="sleeping"] .st-img { animation-duration: 6s; }
     @keyframes st-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.012); } }
-    .st-zz { position: absolute; right: 12%; top: 8%; font-size: 34px; font-weight: 800; display: none; }
-    .st-figure:has(.av-stack) .st-zz { right: 2%; top: 0; }
+    .st-zz { position: absolute; right: 2%; top: 0; font-size: 34px; font-weight: 800; display: none; }
     .st-zz span { display: inline-block; margin-left: 2px; }
     .st-figure[data-mood="sleeping"] .st-zz { display: block; animation: st-zz 3s ease-in-out infinite; }
     @keyframes st-zz { 0% { opacity: 0; transform: translate(0, 8px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -14px); } }
@@ -535,7 +534,7 @@
       html.standby:not(.sb-peek) .st-meters li { font-size: 24px; grid-template-columns: 5em 1fr; }
       html.standby:not(.sb-peek) .st-dots i { width: 30px; height: 30px; }
       html.standby:not(.sb-peek) .st-facts li { font-size: 19px; padding: 4px 0; }
-      html.standby:not(.sb-peek) .st-facts b { font-size: 24px; }
+      html.standby:not(.sb-peek) .st-facts b { font-size: clamp(20px, 2.8vw, 24px); }
     }
 
     #tab-food, #tab-cal, .board, dialog.drawer { --c-sleep: #3b3f8c; --c-milk: #a8530a; --c-diaper: #0f6b78; --c-weight: #1d7a4d; --c-temp: #8c4a46; --c-plan: #7a3b8c; --c-baby: #b03a6a; --c-time: #4a5568; }
@@ -623,9 +622,18 @@
     .wd-next { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
     .wd-next li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; font-size: 14px; }
     .wd-next b { font-size: 20px; }
+    .wd-next .wd-nx { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; }
+    .wd-next .wd-at, .nx-at { white-space: nowrap; }
+    .wd-s1 .wd-next .wd-nx { container-type: inline-size; }
+    .wd-s1 .wd-next .is-long b { font-size: clamp(14px, calc((100cqi - 36px) / 5.1), 20px); }
+    @media (min-width: 1000px) { .wd-s1 .wd-next .wd-pic { display: none; } }
     .wd-next .wd-q { overflow-wrap: anywhere; }
+    .nx-at { display: inline-block; }
+    .nx-q { display: inline-block; font-size: .85em; font-weight: 500; }
     .st-facts b, .dt-list b { word-break: keep-all; overflow-wrap: anywhere; }
-    .st-facts b { text-align: right; }
+    .st-facts .st-k { flex: none; white-space: nowrap; }
+    .st-facts li { flex-wrap: wrap; gap: 0 6px; }
+    .st-facts b { flex: 1 1 min-content; min-width: 0; text-align: right; }
     .wd-band .band-card { margin: 0; padding: 0; background: transparent; box-shadow: none; border: 0; }
     .wd-band .b-lead, .wd-band .b-title { display: none; }
     .wd-band .b-legend { font-size: 12px; margin-top: 4px; }
@@ -743,6 +751,7 @@
     html.standby:not(.sb-peek) #app > header.page, html.standby:not(.sb-peek) #app > nav.tabbar,
     html.standby:not(.sb-peek) #app > .jump, html.standby:not(.sb-peek) #app > footer.page, html.standby:not(.sb-peek) .st-back,
     html.standby:not(.sb-peek) .tab-panel:not(#tab-home):not(#tab-status), html.standby:not(.sb-peek) #tab-home > :not(#board) { display: none; }
+    .feed-notice { white-space: pre-line; }
     html.standby:not(.sb-peek) #app:has(#tab-home:not([hidden])) .feed-notice { display: none; }
     html.standby:not(.sb-peek) .wrap { padding-bottom: 12px; padding-top: 12px; }
     html.standby:not(.sb-peek) #tab-home.tab-panel { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -786,7 +795,9 @@
       html.standby:not(.sb-peek) .wd-big .wd-s { font-size: 18px; }
       html.standby:not(.sb-peek) .wd-next li { font-size: 17px; }
       html.standby:not(.sb-peek) .wd-next b { font-size: 26px; }
-      html.standby:not(.sb-peek) .wd-next .wd-q { font-size: 14px; line-height: 1.3; }
+      html.standby:not(.sb-peek) .wd-next .wd-nx { container-type: inline-size; }
+      html.standby:not(.sb-peek) .wd-next .is-long b { font-size: clamp(14px, calc((100cqi - 40px) / 5.1), 26px); }
+      html.standby:not(.sb-peek) .wd-next .wd-q { font-size: clamp(13px, calc(100cqi / 8.6), 16px); line-height: 1.3; }
       html.standby:not(.sb-peek) .wd-mid .wd-v { font-size: clamp(22px, min(2.3vw, 3.7vh), 30px); }
       html.standby:not(.sb-peek) .wd-mid .wd-s { font-size: 14px; }
       html.standby:not(.sb-peek) .wd-tile .wd-v { font-size: clamp(17px, 1.75vw, 22px); }
@@ -811,6 +822,7 @@
         --grid-line: #262a36; --btn-bg: #3b3f8c;
     }
     html.sb-night .board .wd { color: var(--sub); }
+    html.sb-night .board .wd-next b { color: var(--ink); }
     html.sb-night .board .wd-v { color: var(--ink); }
     html.sb-night .st-img, html.sb-night .wd-baby { filter: brightness(.6); }
     html.sb-night .wd-ic-img img, html.sb-night .wd-pic, html.sb-night .wd-wm, html.sb-night .tb-pic, html.sb-night .dt-ic { filter: brightness(.9); }
@@ -914,6 +926,7 @@
     .setting-row label { flex: 1 1 150px; font-size: 13px; font-weight: 700; }
     .setting-row .status { font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
     .setting-row .status.set { color: var(--good); }
+    .setting-row .status.set::before { content: ""; display: inline-block; width: 5px; height: 9px; margin: 0 7px 1px 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .setting-row .status.unset { color: var(--sub); }
 
     .setting-row input { min-height: 44px; border-color: var(--sub); }
@@ -958,13 +971,14 @@
     .wiz-preview { margin: 0; font-size: 15px; }
     .wiz-preview b { font-size: 18px; }
     .wiz-sumlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-    .wiz-sumlist li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; font-size: 15px; align-items: baseline; }
+    .wiz-sumlist li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 8px; font-size: 15px; align-items: baseline; }
     .wiz-sumlist b { overflow-wrap: anywhere; }
+    .wiz-day { display: inline-block; word-break: keep-all; }
     #wizSum, #wizMsg { font-size: 14px; }
     #wizSum { overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; }
     #wizMsg { margin: 0; }
     #wizSum.err { color: var(--bad); }
-    .wiz-sumlist li span { color: var(--sub); font-size: 14px; }
+    .wiz-sumlist li > span { color: var(--sub); font-size: 14px; }
 
     .wiz-line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
     .wiz-line > p, .wiz-line > h2 { flex: 1 1 auto; min-width: 0; }
@@ -2803,6 +2817,13 @@
       var face = el('wizFace');
       if (isErr) face.setAttribute('hidden', ''); else face.removeAttribute('hidden');
     }
+    var WIZ_CONT = '続きを開く';
+    var WIZ_AWAY = '';
+    function wizAway_(what, w) {
+      WIZ_AWAY = what ? 'かんたん設定: ' + what + '設定タブから、もう一度お試しください。' : '';
+      if (what) { w.st.keep = w; wizEntryMsg_(what + 'もう一度お試しください。', true); el('wizOpen').textContent = WIZ_CONT; }
+      try { renderFeedNotice(); } catch (e) {   }
+    }
     function renderWizEntry(st) {
       var sum = el('wizSum'), btn = el('wizOpen');
       if (!sum || !btn) return;
@@ -2825,14 +2846,24 @@
       var d = el('wizDlg');
       if (!d || !st || !st.canWrite) return;
 
-      WIZ = st.pend || { st: st, step: 0, name: st.nameNow || '', birth: '', saving: false, unsure: !!st.unsure };
+      wizAway_('');
+      WIZ = st.pend || st.keep || { st: st, step: 0, name: st.nameNow || '', birth: '', saving: false, unsure: false };
       wizRender();
       if (!el('gate').hidden) { gateHeldPush_(d, null); return; }
       if (typeof d.showModal === 'function') { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } } else d.setAttribute('open', '');
       wizFocus_();
     }
+
+    function wizLeft_(w) {
+      if (!w || !w.st) return;
+      if (!w.saving && w.st.keep !== w) return;
+      if (w.saving) wizEntryMsg_('保存の返事を待っています。', false);
+      else wizEntryMsg_(w.unsure ? '前の保存ができたかは、まだ分かりません。もう一度保存できます。' : '前の保存はできませんでした。もう一度お試しください。', true);
+      el('wizOpen').textContent = WIZ_CONT;
+    }
     function closeWizard() {
       var d = el('wizDlg');
+      wizLeft_(WIZ);
       if (d) { if (typeof d.close === 'function' && d.open) d.close(); else d.removeAttribute('open'); }
       WIZ = null;
     }
@@ -2861,13 +2892,15 @@
       } else if (w.step === 2) {
         head = 'これで保存します';
         lead = w.saving ? '入れた内容を送っています。'
+          : w.lost ? '入れた内容は、このまま残っています。'
           : (w.unsure ? '前の保存ができたかは、まだ分かりません。もう一度保存できます。'
             : 'まだ保存していません。まちがいがなければ「保存する」を押してください。');
-        var birthTxt = w.birth ? (w.birth.replace(/^(\d{4})-(\d{2})-(\d{2})$/, function (m, y, mo, da) { return y + ' 年 ' + (+mo) + ' 月 ' + (+da) + ' 日'; }) + '（' + wizAgeText(w.birth, today) + '）')
-          : 'いまの設定のまま';
+        var birthHtml = !w.birth ? 'いまの設定のまま'
+          : [w.birth.replace(/^(\d{4})-(\d{2})-(\d{2})$/, function (m, y, mo, da) { return y + ' 年 ' + (+mo) + ' 月 ' + (+da) + ' 日'; }), '（' + wizAgeText(w.birth, today) + '）']
+            .map(function (t) { return '<span class="wiz-day">' + escHtml(t).replace(/(\d) /g, '$1\u00a0') + '</span>'; }).join('');
         body = '<ul class="wiz-sumlist">'
           + '<li><span>呼び名</span><b>' + escHtml(w.name.replace(/^\s+|\s+$/g, '')) + '</b></li>'
-          + '<li><span>生まれた日</span><b>' + escHtml(birthTxt) + '</b></li></ul>';
+          + '<li><span>生まれた日</span><b>' + birthHtml + '</b></li></ul>';
         next = w.saving ? '保存しています…' : '保存する';
       } else {
         head = '保存しました';
@@ -2877,6 +2910,7 @@
         next = needFeed ? 'ぴよログとつなぐ' : '閉じる';
         showLater = needFeed;
       }
+      w.lost = false;
       var stepTxt = (w.step <= 2) ? (w.step + 1) + ' / 3' : '';
       el('wizStep').textContent = stepTxt;
       el('wizHead').textContent = head;
@@ -2927,30 +2961,32 @@
       }
       if (w.step === 2) {
         w.saving = true; w.slow = false; w.st.pend = w; wizRender();
+        var turn = w.turn = (w.turn || 0) + 1;
 
         setTimeout(function () {
-          if (!w.saving) return;
+          if (!w.saving || w.turn !== turn) return;
           w.slow = true; if (WIZ === w) wizRender();
         }, WIZ_SLOW_MS);
         google.script.run
           .withSuccessHandler(function (res) {
             w.saving = false; w.st.pend = null;
             if (res && res.ok) {
-              w.unsure = w.st.unsure = false; w.st.nameSet = true; w.st.nameNow = w.name; if (w.birth) w.st.birthSet = true;
+              w.unsure = false; w.st.keep = null; w.st.nameSet = true; w.st.nameNow = w.name; if (w.birth) w.st.birthSet = true;
               renderWizEntry(w.st);
             }
-            if (WIZ !== w) { if (!(res && res.ok)) wizEntryMsg_('前の保存はできませんでした。もう一度お試しください。', true); return; }
+            if (WIZ !== w) { if (!(res && res.ok)) wizAway_('前の保存はできませんでした。', w); return; }
             if (res && res.ok) {
               WIZ.step = 3; wizRender(); wizFocus_();
             } else {
+              w.st.keep = w;
               var back = (res && res.field === 'birth') ? 1 : ((res && res.field === 'name') ? 0 : 2);
               WIZ.step = back; wizRender(); wizFocus_();
               wizError_(WIZ_SAVE_ERR[(res && res.reason) || ''] || '保存できませんでした。もう一度お試しください。');
             }
           })
           .withFailureHandler(function () {
-            w.saving = false; w.st.pend = null; w.unsure = w.st.unsure = true;
-            if (WIZ !== w) { wizEntryMsg_('前の保存ができたか確かめられませんでした（通信）。もう一度お試しください。', true); return; }
+            w.saving = false; w.st.pend = null; w.unsure = true; w.st.keep = w; w.lost = (WIZ === w);
+            if (WIZ !== w) { wizAway_('前の保存ができたか確かめられませんでした（通信）。', w); return; }
             wizRender();
             wizError_('保存できたか確かめられませんでした（通信）。もう一度「保存する」を押してください。');
           })
@@ -2987,6 +3023,7 @@
         d.addEventListener('cancel', function (ev) {
           if (WIZ && WIZ.saving && el('wizLater').hidden) { ev.preventDefault(); return; }
           if (WIZ && WIZ.step === 0) wizSave_(wizLaterNext(wizLoad_(), Date.now()));
+          wizLeft_(WIZ);
           WIZ = null;
         });
         el('wizOpen').addEventListener('click', function () { openWizard(d.__st); });
@@ -3009,7 +3046,7 @@
       lab.textContent = (meta && meta.label) || key;
       var status = document.createElement('span');
       status.className = 'status ' + (meta && meta.set ? 'set' : 'unset');
-      status.textContent = (meta && meta.set) ? '設定済み ✅' : '未設定';
+      status.textContent = (meta && meta.set) ? '設定済み' : '未設定';
 
       if (!canWrite) {
         var ro = document.createElement('span'); ro.className = 'setting-msg';
@@ -3033,7 +3070,7 @@
         input.autocomplete = 'off'; input.setAttribute('autocapitalize', 'off'); input.spellcheck = false;
 
         input.placeholder = 'ぴよログで発行した URL を貼り付け';
-        if (meta && meta.masked) { status.textContent = '設定済み ✅ ' + meta.masked; status.className = 'status set'; }
+        if (meta && meta.masked) { status.textContent = '設定済み ' + meta.masked; status.className = 'status set'; }
 
         var eye = document.createElement('button');
         eye.type = 'button'; eye.className = 'eye-btn'; eye.textContent = '表示';
@@ -3095,7 +3132,7 @@
 
               var maskedNow = (res && res.masked) ? res.masked : '';
               status.className = nowSet ? 'status set' : 'status';
-              status.textContent = nowSet ? ('設定済み ✅' + (maskedNow ? ' ' + maskedNow : '')) : '未設定';
+              status.textContent = nowSet ? ('設定済み' + (maskedNow ? ' ' + maskedNow : '')) : '未設定';
 
               msg.textContent = (type === 'secret')
                 ? (nowSet ? '保存しました。次の取り込み（' + feedNextIngestText_() + '）から反映されます。' : '解除しました。取り込みを停止します。')
@@ -6185,7 +6222,7 @@
     function renderFeedNotice() {
       var n = el('feedNotice'), adv = el('advSettings');
       if (!n) return;
-      var t = feedNotice_((DIAG || {}).feed, !!(adv && !adv.hidden));
+      var t = [WIZ_AWAY, feedNotice_((DIAG || {}).feed, !!(adv && !adv.hidden))].filter(Boolean).join('\n');
       if (n.textContent !== t) n.textContent = t;
       n.hidden = !t;
     }
@@ -6197,6 +6234,10 @@
     }
 
     function nextText_(x) { return x.v + ' ' + x.s + (x.q || ''); }
+
+    function nextHtml_(x) {
+      return (x.v + ' ' + x.s).replace(/〜/g, '〜\n').split('\n').map(function (t) { return '<span class="nx-at">' + escHtml(t) + '</span>'; }).join('') + (x.q ? '<span class="nx-q">' + escHtml(x.q) + '</span>' : '');
+    }
 
     function boardNext(t, pred, nowMin) {
       t = t || {}; pred = pred || {};
@@ -6448,8 +6489,8 @@
       }).join(''));
       var m = standbyModel(t, PRED, SLEEP, now), nx = boardNext(t, PRED, now);
       var facts = [['ねむり', m.sleep.v, m.sleep.icon === 'sun' ? 'sun' : 'moon'], ['前回のミルク', m.feed.v + (m.feed.s ? '（' + m.feed.s + '）' : ''), 'bottle']];
-      nx.forEach(function (x) { facts.push(['つぎの' + x.k, nextText_(x), nextIcon_(x.k)]); });
-      bdSet_('stFacts', facts.map(function (f) { return '<li><span class="st-k">' + wdImg_(f[2], 'wd-pic') + escHtml(f[0]) + '</span><b class="u-tnum">' + escHtml(f[1] || '') + '</b></li>'; }).join(''));
+      nx.forEach(function (x) { facts.push(['つぎの' + x.k, '', nextIcon_(x.k), nextHtml_(x)]); });
+      bdSet_('stFacts', facts.map(function (f) { return '<li><span class="st-k">' + wdImg_(f[2], 'wd-pic') + escHtml(f[0]) + '</span><b class="u-tnum">' + (f[3] || escHtml(f[1] || '')) + '</b></li>'; }).join(''));
     }
 
     try { GinaAvatar.wireFallback(document); } catch (eAv) {   }
@@ -6764,7 +6805,7 @@
       var nx = boardNext(t, PRED, now);
       wdBody_('next', '<ul class="wd-next">' + (nx.length ? nx.map(function (x) {
         var ic = nextIcon_(x.k);
-        return '<li>' + wdImg_(ic, 'wd-pic') + '<span>' + escHtml(x.k) + '</span><b class="u-tnum">' + escHtml(x.v) + '</b><span>' + escHtml(x.s) + '</span>' + (x.q ? '<span class="wd-q u-tnum">' + escHtml(x.q) + '</span>' : '') + '</li>';
+        return '<li>' + wdImg_(ic, 'wd-pic') + '<span class="wd-nx"><span>' + escHtml(x.k) + '</span><span class="wd-at' + (String(x.v).length > 5 ? ' is-long' : '') + '"><b class="u-tnum">' + escHtml(x.v) + '</b> ' + escHtml(x.s) + '</span>' + (x.q ? '<span class="wd-q u-tnum">' + escHtml(x.q) + '</span>' : '') + '</span></li>';
       }).join('') : '<li>記録が入ると、つぎの見込みが出ます</li>') + '</ul>');
       var tt = boardToday(t, SLEEP), cn = t.counts || {};
       var ln = null, dl = (SLEEP && SLEEP.daily) || [];
@@ -6824,7 +6865,7 @@
     }
 
     function dtList_(rows) {
-      return rows.length ? '<ul class="dt-list">' + rows.map(function (r) { return '<li><span class="st-k">' + wdImg_(r[2], 'wd-pic') + escHtml(r[0]) + '</span>' + (r[3] != null ? '<span class="dt-bar"><i style="width:' + Math.round(r[3]) + '%"></i></span>' : '') + '<b class="u-tnum">' + escHtml(r[1]) + '</b></li>'; }).join('') + '</ul>'
+      return rows.length ? '<ul class="dt-list">' + rows.map(function (r) { return '<li><span class="st-k">' + wdImg_(r[2], 'wd-pic') + escHtml(r[0]) + '</span>' + (r[3] != null ? '<span class="dt-bar"><i style="width:' + Math.round(r[3]) + '%"></i></span>' : '') + '<b class="u-tnum">' + (r[4] || escHtml(r[1])) + '</b></li>'; }).join('') + '</ul>'
         : '<p class="trend-note">まだ記録がありません</p>';
     }
     function dtBoxes_(list) {
@@ -6960,9 +7001,9 @@
           h.push('<h3>今日のおむつ</h3>' + dtList_(ds.map(function (d) { return [minToHHMM(d[0]), d[1], d[1] === 'うんち' ? 'poop' : 'drop']; })));
         }
       } else if (id === 'next') {
-        var nx = boardNext(t, PRED, now).map(function (x) { return [x.k, nextText_(x), nextIcon_(x.k)]; });
+        var nx = boardNext(t, PRED, now).map(function (x) { return [x.k, '', nextIcon_(x.k), null, nextHtml_(x)]; });
         var po = (PRED && PRED.enabled !== false) ? PRED.nextPoop : null;
-        if (po && po.q25 != null && po.q75 != null) nx.push(['うんち', careRange(po) + ' ごろ', 'poop']);
+        if (po && po.q25 != null && po.q75 != null) nx.push(['うんち', '', 'poop', null, nextHtml_({ v: careRange(po), s: 'ごろ' })]);
         h.push(dtList_(nx) + '<p class="trend-note">見込みは記録からの推定です。</p>');
       }
       return h.join('');
