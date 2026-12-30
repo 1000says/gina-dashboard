@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="gina-version" content="382f334bd5f9">
+  <meta name="gina-version" content="7ef96bbf0d90">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/chart.js@4.4.1/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 
@@ -912,7 +912,7 @@
     .plan-card details > summary { cursor: pointer; font-size: 13px; font-weight: 700; padding: 12px 0; }
     .setting-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--line); }
     .setting-row label { flex: 1 1 150px; font-size: 13px; font-weight: 700; }
-    .setting-row .status { font-size: 12px; font-weight: 700; }
+    .setting-row .status { font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
     .setting-row .status.set { color: var(--good); }
     .setting-row .status.unset { color: var(--sub); }
 
@@ -961,8 +961,20 @@
     .wiz-sumlist li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; font-size: 15px; align-items: baseline; }
     .wiz-sumlist b { overflow-wrap: anywhere; }
     #wizSum, #wizMsg { font-size: 14px; }
+    #wizSum { overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; }
+    #wizMsg { margin: 0; }
+    #wizSum.err { color: var(--bad); }
     .wiz-sumlist li span { color: var(--sub); font-size: 14px; }
-    .wiz-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+
+    .wiz-line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+    .wiz-line > p, .wiz-line > h2 { flex: 1 1 auto; min-width: 0; }
+    .wiz-ico { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wiz-ico[hidden] { display: none; }
+    .wiz-ico.is-entry { width: 24px; height: 24px; color: var(--accent); }
+    .wiz-ico.is-done { width: 28px; height: 28px; margin-top: 1px; color: var(--good); }
+    .wiz-ico.is-err { display: none; order: -1; width: 20px; height: 20px; margin-top: 1px; color: var(--bad); }
+    .err + .wiz-ico.is-err { display: block; }
+    .wiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
     .wiz-actions .eye-btn, .wiz-redo { font-size: 14px; }
     .wiz-msg { font-size: 14px; }
     .wiz-actions .wiz-primary { margin-left: auto; }
@@ -1691,7 +1703,7 @@
       <div class="set-sec" id="wizEntry" data-name="かんたん設定">
         <div class="sec-head"><h2 class="sec">かんたん設定</h2></div>
         <div class="settings-card">
-          <p class="settings-note" id="wizSum" aria-live="polite">読み込んでいます</p>
+          <div class="wiz-line"><svg class="wiz-ico is-entry" id="wizFace" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg><p class="settings-note" id="wizSum" aria-live="polite">読み込んでいます</p><svg class="wiz-ico is-err" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg></div>
           <button type="button" id="wizOpen" class="wiz-primary" hidden>かんたん設定をはじめる</button>
         </div>
       </div>
@@ -1787,10 +1799,10 @@
     <dialog id="wizDlg" class="wiz" aria-labelledby="wizHead" aria-describedby="wizLead">
       <form id="wizForm" novalidate>
         <p class="wiz-step u-tnum" id="wizStep"></p>
-        <h2 id="wizHead" tabindex="-1"></h2>
+        <div class="wiz-line"><svg class="wiz-ico is-done" id="wizDone" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h2 id="wizHead" tabindex="-1"></h2></div>
         <p class="wiz-lead" id="wizLead"></p>
         <div class="wiz-body" id="wizBody"></div>
-        <p class="setting-msg wiz-msg" id="wizMsg" role="alert"></p>
+        <div class="wiz-line"><p class="setting-msg wiz-msg" id="wizMsg" role="alert"></p><svg class="wiz-ico is-err" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg></div>
         <div class="wiz-actions">
           <button type="button" id="wizBack" class="eye-btn">戻る</button>
           <button type="button" id="wizLater" class="wiz-link">あとで</button>
@@ -2701,10 +2713,10 @@
     function setupSettings() {
       var box = el('settingsList'), adv = el('advSettings');
       if (!box || !adv) return;
-      function stop(text) {
+      function stop(text, notErr) {
         adv.hidden = true;
         try { renderWizEntry(null); } catch (eW) {   }
-        if (text) el('wizSum').textContent = text;
+        if (text) wizEntryMsg_(text, !notErr);
       }
       if (!(window.google && google.script && google.script.run)) { stop('設定を取得できませんでした。'); return; }
       google.script.run
@@ -2722,7 +2734,8 @@
         })
         .withFailureHandler(function (e) {
 
-          stop((e && e.reason === 'readonly') ? 'このアカウントは閲覧だけです。設定・予定・メモは、登録された人だけが使えます。' : '設定を取得できませんでした。');
+          var ro = !!(e && e.reason === 'readonly');
+          stop(ro ? 'このアカウントは閲覧だけです。設定・予定・メモは、登録された人だけが使えます。' : '設定を取得できませんでした。', ro);
         })
         .getSettingsStatus();
     }
@@ -2758,7 +2771,7 @@
       if (!t) return alreadySet ? '' : '生まれた日を入れてください';
       if (!/^\d{4}-\d{2}-\d{2}$/.test(t) || !wizAgeText(t, t)) return '日付の形が読めません';
       if (t > String(today || '')) return '今日より後の日は選べません';
-      if (t < '2015-01-01') return '日付が古すぎます';
+      if (t < '2015-01-01') return '2015 年以降の日を選んでください';
       return '';
     }
 
@@ -2778,24 +2791,31 @@
 
     function wizStateOf(res) {
       var s = (res && res.settings) || {};
-      var nm = s.CHILD_NAME || {}, bd = s.CHILD_BIRTH_DATE || {}, lg = s.DASHBOARD_TITLE || {}, fu = s.PIYOLOG_FEED_URL || {};
+      var nm = s.CHILD_NAME || {}, bd = s.CHILD_BIRTH_DATE || {}, fu = s.PIYOLOG_FEED_URL || {};
       return { canWrite: !!(res && res.canWrite), isOwner: !!(res && res.isOwner),
         nameSet: !!nm.set, nameNow: String(nm.value || ''), birthSet: !!bd.set,
-        legacyTitle: String(lg.value || ''), feedSet: !!fu.set };
+        feedSet: !!fu.set };
+    }
+
+    function wizEntryMsg_(text, isErr) {
+      var sum = el('wizSum'); if (!sum) return;
+      sum.textContent = text; sum.className = 'settings-note' + (isErr ? ' err' : '');
+      var face = el('wizFace');
+      if (isErr) face.setAttribute('hidden', ''); else face.removeAttribute('hidden');
     }
     function renderWizEntry(st) {
       var sum = el('wizSum'), btn = el('wizOpen');
       if (!sum || !btn) return;
       el('wizEntry').hidden = !!(st && !st.canWrite);
       if (!st || !st.canWrite) {
-        sum.textContent = '設定は持ち主が行います。';
+        wizEntryMsg_('設定は持ち主が行います。', false);
         btn.hidden = true;
         return;
       }
       var parts = [];
       parts.push(st.nameSet ? '呼び名: ' + st.nameNow : '呼び名: まだありません');
       parts.push('生まれた日: ' + (st.birthSet ? '設定済み' : 'まだありません'));
-      sum.textContent = parts.join('　／　');
+      wizEntryMsg_(parts.join('\n'), false);
       var done = !!(st.nameSet && st.birthSet);
       btn.textContent = done ? 'かんたん設定をやり直す' : 'かんたん設定をはじめる';
       btn.className = done ? 'eye-btn wiz-redo' : 'wiz-primary';
@@ -2804,7 +2824,8 @@
     function openWizard(st) {
       var d = el('wizDlg');
       if (!d || !st || !st.canWrite) return;
-      WIZ = { st: st, step: 0, name: st.nameNow || '', birth: '', saving: false };
+
+      WIZ = st.pend || { st: st, step: 0, name: st.nameNow || '', birth: '', saving: false, unsure: !!st.unsure };
       wizRender();
       if (!el('gate').hidden) { gateHeldPush_(d, null); return; }
       if (typeof d.showModal === 'function') { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } } else d.setAttribute('open', '');
@@ -2840,7 +2861,7 @@
       } else if (w.step === 2) {
         head = 'これで保存します';
         lead = w.saving ? '入れた内容を送っています。'
-          : (w.unsure ? '前の保存ができたかは、まだ分かりません。同じ内容で、もう一度保存できます。'
+          : (w.unsure ? '前の保存ができたかは、まだ分かりません。もう一度保存できます。'
             : 'まだ保存していません。まちがいがなければ「保存する」を押してください。');
         var birthTxt = w.birth ? (w.birth.replace(/^(\d{4})-(\d{2})-(\d{2})$/, function (m, y, mo, da) { return y + ' 年 ' + (+mo) + ' 月 ' + (+da) + ' 日'; }) + '（' + wizAgeText(w.birth, today) + '）')
           : 'いまの設定のまま';
@@ -2859,12 +2880,13 @@
       var stepTxt = (w.step <= 2) ? (w.step + 1) + ' / 3' : '';
       el('wizStep').textContent = stepTxt;
       el('wizHead').textContent = head;
+      if (w.step > 2) el('wizDone').removeAttribute('hidden'); else el('wizDone').setAttribute('hidden', '');
       el('wizLead').textContent = lead;
       el('wizBody').innerHTML = body;
-      el('wizMsg').textContent = w.saving ? 'そのままお待ちください。' : ''; el('wizMsg').className = 'setting-msg';
+      el('wizMsg').textContent = !w.saving ? '' : (w.slow ? '時間がかかっています。閉じても、保存は続きます。' : 'そのままお待ちください。'); el('wizMsg').className = 'setting-msg';
       el('wizBack').hidden = !showBack || !!w.saving;
-      el('wizLater').hidden = !showLater || !!w.saving;
-      el('wizLater').textContent = (w.step === 1 || w.step === 2 || (w.step === 0 && st.nameSet)) ? 'やめる' : 'あとで';
+      el('wizLater').hidden = !showLater || (!!w.saving && !w.slow);
+      el('wizLater').textContent = w.saving ? '閉じる' : (w.step === 1 || w.step === 2 || (w.step === 0 && st.nameSet)) ? 'やめる' : 'あとで';
       el('wizNext').textContent = next;
       el('wizNext').setAttribute('aria-disabled', String(!!w.saving));
       var inp = el('wizInput');
@@ -2887,7 +2909,7 @@
     var WIZ_SAVE_ERR = {
       write_forbidden: '保存できるのは登録した方だけです。', rate_limited: '保存が続きました。少し待ってからお試しください。',
       name_required: '呼び名を入れてください。', invalid_name: '呼び名は 20 文字まで・記号の < > なしで入れてください。',
-      format: '生まれた日の形が読めません。', invalid_date: 'ない日付です。', future: '今日より後の日は選べません。', too_old: '日付が古すぎます。'
+      format: '生まれた日の形が読めません。', invalid_date: 'ない日付です。', future: '今日より後の日は選べません。', too_old: '2015 年以降の日を選んでください。'
     };
     function wizSubmit_() {
       if (!WIZ || WIZ.saving) return;
@@ -2904,21 +2926,20 @@
         w.birth = v1; w.step = 2; wizRender(); wizFocus_(); return;
       }
       if (w.step === 2) {
-        w.saving = true; wizRender();
+        w.saving = true; w.slow = false; w.st.pend = w; wizRender();
 
         setTimeout(function () {
-          if (WIZ !== w || !w.saving) return;
-          el('wizLater').textContent = '閉じる'; el('wizLater').hidden = false;
-          el('wizMsg').textContent = '時間がかかっています。閉じても、保存は続きます。';
+          if (!w.saving) return;
+          w.slow = true; if (WIZ === w) wizRender();
         }, WIZ_SLOW_MS);
         google.script.run
           .withSuccessHandler(function (res) {
-            w.saving = false;
+            w.saving = false; w.st.pend = null;
             if (res && res.ok) {
-              w.unsure = false; w.st.nameSet = true; w.st.nameNow = w.name; if (w.birth) w.st.birthSet = true;
+              w.unsure = w.st.unsure = false; w.st.nameSet = true; w.st.nameNow = w.name; if (w.birth) w.st.birthSet = true;
               renderWizEntry(w.st);
             }
-            if (WIZ !== w) { if (!(res && res.ok)) el('wizSum').textContent = '前の保存はできませんでした。もう一度お試しください。'; return; }
+            if (WIZ !== w) { if (!(res && res.ok)) wizEntryMsg_('前の保存はできませんでした。もう一度お試しください。', true); return; }
             if (res && res.ok) {
               WIZ.step = 3; wizRender(); wizFocus_();
             } else {
@@ -2928,8 +2949,8 @@
             }
           })
           .withFailureHandler(function () {
-            w.saving = false; w.unsure = true;
-            if (WIZ !== w) { el('wizSum').textContent = '前の保存ができたか確かめられませんでした（通信）。もう一度お試しください。'; return; }
+            w.saving = false; w.st.pend = null; w.unsure = w.st.unsure = true;
+            if (WIZ !== w) { wizEntryMsg_('前の保存ができたか確かめられませんでした（通信）。もう一度お試しください。', true); return; }
             wizRender();
             wizError_('保存できたか確かめられませんでした（通信）。もう一度「保存する」を押してください。');
           })
@@ -3092,7 +3113,6 @@
                 invalid_url: 'URL の形式が不正です（https://… を空白なしで入力。空で解除）。',
                 invalid_feed_url: 'ぴよログのフィード URL の形式ではありません（アプリの設定で発行された URL をそのまま貼り付けてください。空で解除）。',
                 invalid_feed_paused: '1（停止）または 0（通常）を入力してください。',
-                invalid_title: '30 文字以内で、記号の < > を使わずに入力してください（空で既定の名前に戻ります）。',
                 rate_limited: '短時間に保存が集中しました。しばらく待ってからお試しください。'
               };
               var r = (res && res.reason) || 'unknown';
@@ -3189,7 +3209,12 @@
       if (min == null) return '—';
       var m = ((Math.round(min) % 1440) + 1440) % 1440;
       var t = ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
-      return (dayOffset > 0 ? '明日 ' : '') + t;
+      return (dayOffset > 2 ? Math.floor(dayOffset) + ' 日後 ' : dayOffset === 2 ? 'あさって ' : dayOffset > 0 ? '明日 ' : '') + t;
+    }
+
+    function careRange(po) {
+      var a = Math.floor((po.absQ25 || 0) / 1440), b = Math.floor((po.absQ75 || 0) / 1440);
+      return careTime(po.q25, a) + '〜' + careTime(po.q75, b === a ? 0 : b);
     }
 
     var CARE_CONF_TEXT = {
@@ -3443,7 +3468,7 @@
                    nf.fallback ? '時間帯を分けない間隔のほうが近い日が続いているため、その間隔で出しています' : '',
                    nf.intervalMin ? 'およそ ' + nf.intervalMin + ' 分間隔' : '',
 
-                   nf.overdue ? '前の目安の時刻を回ったので、その次の見通しです' : '']),
+                   nf.overdue ? '前の目安の時刻を回ったので、見積もり直しました' : '']),
           nf.confidence === 'low' ? 'unknown' : 'ok'));
       }
       var nm = p.nextFeedMl;
@@ -3470,12 +3495,12 @@
       var po = p.nextPoop;
       if (po && po.q50 != null) {
         dc.push(careCard('つぎのうんち',
-          careTime(po.q25, Math.floor((po.absQ25 || 0) / 1440)) + '〜' + careTime(po.q75, Math.floor((po.absQ75 || 0) / 1440)),
+          careRange(po),
           careSub(['まんなかは ' + careTime(po.q50, po.dayOffsetQ50),
                    po.peakBand ? careTime(po.peakBand.fromMin, 0) + '〜' + careTime(po.peakBand.toMin, 0) + ' が多め' : '']),
           'ok'));
       } else if (po) {
-        dc.push(careCard('つぎのうんち', '—', 'まだ記録が少なめです（4 回ぶんたまると出せます）', 'unknown'));
+        dc.push(careCard('つぎのうんち', '—', po.reason === 'few_samples' ? 'まだ記録が少なめです（4 回ぶんたまると出せます）' : '記録が入ると出ます', 'unknown'));
       }
       d2.innerHTML = dc.join('');
 
@@ -3493,7 +3518,9 @@
           t.confidence === 'low' ? 'unknown' : 'ok'));
       } else {
         tcards.push(careCard('今日の合計（見通し）', '—',
-          '量の記録がないため出していません（母乳のみの記録では量が入りません）', 'unknown'));
+          t.reason === 'no_next_feed'
+            ? careSub([t.actualFeeds ? 'いま ' + t.actualMl + ' mL（' + t.actualFeeds + ' 回）' : '', 'つぎのミルクの見込みが無いため、見通しは出していません'])
+            : '量の記録がないため出していません（母乳のみの記録では量が入りません）', 'unknown'));
       }
       if (av.mean != null) {
         tcards.push(careCard('1 回あたりの平均', av.mean + ' mL',
@@ -4002,14 +4029,14 @@
       box.innerHTML = [
         nextChip('tab-milk', ['つぎの', 'ミルク'],
           nf ? careTime(nf.minutes, (nf.absMinutes || 0) >= 1440 ? 1 : 0) : '—',
-          [off ? '予測の表示は停止中' : (nf ? 'ごろ（見通し）' : 'まだ記録が少なめです'), lastFeedText(t)]),
+          [off ? '予測の表示は停止中' : (nf ? 'ごろ（見通し）' : '記録が入ると出ます'), lastFeedText(t)]),
         nextChip('tab-diaper', ['つぎの', 'おしっこ'],
           pe ? careTime(pe.minutes, (pe.absMinutes || 0) >= 1440 ? 1 : 0) : '—',
-          [off ? '予測の表示は停止中' : (pe ? 'ごろ（見通し）' : 'まだ記録が少なめです')]),
+          [off ? '予測の表示は停止中' : (pe ? 'ごろ（見通し）' : '記録が入ると出ます')]),
 
         nextChip('tab-sleep', wake ? ['つぎの', 'おめざめ'] : ['つぎの', 'ねんね'],
           ns ? careTime(ns.minutes, (ns.absMinutes || 0) >= 1440 ? 1 : 0) : '—',
-          [off ? '予測の表示は停止中' : (ns ? 'ごろ（見通し）' : 'まだ記録が少なめです')])
+          [off ? '予測の表示は停止中' : (ns ? 'ごろ（見通し）' : '記録が入ると出ます')])
       ].join('');
     }
 
@@ -6935,7 +6962,7 @@
       } else if (id === 'next') {
         var nx = boardNext(t, PRED, now).map(function (x) { return [x.k, nextText_(x), nextIcon_(x.k)]; });
         var po = (PRED && PRED.enabled !== false) ? PRED.nextPoop : null;
-        if (po && po.q25 != null && po.q75 != null) nx.push(['うんち', careTime(po.q25, 0) + '〜' + careTime(po.q75, 0) + ' ごろ', 'poop']);
+        if (po && po.q25 != null && po.q75 != null) nx.push(['うんち', careRange(po) + ' ごろ', 'poop']);
         h.push(dtList_(nx) + '<p class="trend-note">見込みは記録からの推定です。</p>');
       }
       return h.join('');
